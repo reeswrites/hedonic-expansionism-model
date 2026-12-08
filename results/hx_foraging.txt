@@ -1,0 +1,100 @@
+Pleasure foraging: a leave rule versus a return rule, and what an engineered feed does to both.
+Acquired-taste fit reused: A1=3.00 s1=1.46 a0=0.157
+Invented parameters: RHO=0.3, EPS=0.005, H=3000, EMA=0.02, SW=0.1, N_TRY=12, GAP=4, P0=0.6, C0=0.8, SG=0.5, A_FEED=0.05, PI=0.5, SAL=1.6, SENS=0.2, ETA=0.5, WDECAY=0.1, FAM_L0=0.3, FAM_K=0.5, CAND_K=6, CAND_L0=0.6
+Habitat: 3 familiar + 4 complex candidates, 20 seeds (each seed redraws the sources)
+  seed 0 sources: K=0.5 0.6 0.5 4.0 6.2 3.9 4.4  l0=+0.38 +0.32 +0.41 -0.87 -0.37 -0.32 -1.04
+
+1. Leave rule vs return rule, no feed, calm forager (s=0); means over seeds
+  A MVT leave rule   acquired 0.05/4  pleasure +0.481  late +0.473  feed share   0%
+  B return N times   acquired 2.80/4  pleasure +1.130  late +1.131  feed share   0%
+  C continue-prob    acquired 1.25/4  pleasure +0.760  late +0.742  feed share   0%
+  B - A, acquired tastes: +2.750 ± 0.123 (SE, 20 paired seeds)
+  B - A, long-run pleasure (last third): +0.657 ± 0.045 (SE, 20 paired seeds)
+  B - A, pleasure, whole horizon: +0.649 ± 0.043 (SE, 20 paired seeds)
+  C - A, acquired tastes: +1.200 ± 0.200 (SE, 20 paired seeds)
+
+1b. B's number of tries N (gap fixed), calm forager: acquired / long-run pleasure
+  N= 1: acquired 0.05  late +0.473  whole +0.481
+  N= 3: acquired 0.40  late +0.528  whole +0.536
+  N= 6: acquired 1.80  late +0.858  whole +0.861
+  N=12: acquired 2.80  late +1.131  whole +1.130
+  N=24: acquired 3.50  late +1.258  whole +1.256
+  N=48: acquired 3.75  late +1.278  whole +1.280
+
+1c. Habitat richness without a feed: familiar sources' baseline liking FAM_L0 (calm)
+  FAM_L0=-0.6: A acquired 1.35 late +0.342 | B acquired 3.05 late +1.096
+  FAM_L0=-0.3: A acquired 0.90 late +0.224 | B acquired 3.05 late +1.097
+  FAM_L0=+0.0: A acquired 0.35 late +0.284 | B acquired 2.95 late +1.094
+  FAM_L0=+0.3: A acquired 0.05 late +0.473 | B acquired 2.80 late +1.131
+  FAM_L0=+0.6: A acquired 0.00 late +0.707 | B acquired 1.35 late +1.017
+
+2. Engineered feed: raise its value F, in two habitats and three versions of the feed
+   pure    = first draft: mild satiation, novelty never wears, chosen by its true value
+   adapted = satiates and wears like any K=0 source, recovers with rest
+   wanted  = adapted, and half the time (PI) scored by wanting SAL*(cached value + sensitization)
+             instead of its true next value (the default feed from here on)
+  default habitat (FAM_L0=+0.3)
+   feed     F     | A: acquired  late   feed% | B: acquired  late   feed% | C: acquired late | B-A late
+   -        none  |   0.05   +0.473    0% |   2.80   +1.131    0% |   1.25  +0.742 | +0.657
+   pure      0.6  |   0.00   +0.527   10% |   2.80   +1.131    0% |   1.25  +0.747 | +0.604
+   pure      1.0  |   0.00   +0.748   57% |   2.80   +1.131    0% |   1.20  +0.877 | +0.383
+   pure      1.4  |   0.00   +0.902   72% |   2.30   +1.224   25% |   1.10  +1.083 | +0.322
+   pure      1.8  |   0.00   +1.009   79% |   1.85   +1.381   55% |   0.90  +1.248 | +0.372
+   pure      2.4  |   0.00   +1.136   85% |   1.40   +1.565   71% |   0.80  +1.459 | +0.429
+   adapted   0.6  |   0.00   +0.498    0% |   2.80   +1.131    0% |   1.25  +0.742 | +0.633
+   adapted   1.0  |   0.00   +0.516    6% |   2.80   +1.131    0% |   1.25  +0.750 | +0.615
+   adapted   1.4  |   0.00   +0.540   12% |   2.75   +1.114    1% |   1.25  +0.771 | +0.574
+   adapted   1.8  |   0.00   +0.557   17% |   2.75   +1.137    4% |   1.20  +0.791 | +0.580
+   adapted   2.4  |   0.00   +0.579   22% |   2.65   +1.150    9% |   1.15  +0.819 | +0.571
+   wanted    0.6  |   0.00   +0.497    1% |   2.80   +1.131    0% |   1.45  +0.768 | +0.633
+   wanted    1.0  |   0.00   +0.507   12% |   2.80   +1.131    0% |   1.45  +0.781 | +0.624
+   wanted    1.4  |   0.00   +0.522   19% |   2.75   +1.115    2% |   1.45  +0.796 | +0.593
+   wanted    1.8  |   0.00   +0.535   22% |   2.75   +1.132    8% |   1.35  +0.803 | +0.596
+   wanted    2.4  |   0.00   +0.555   27% |   2.65   +1.128   14% |   1.30  +0.817 | +0.572
+  poor habitat (FAM_L0=-0.3)
+   feed     F     | A: acquired  late   feed% | B: acquired  late   feed% | C: acquired late | B-A late
+   -        none  |   0.90   +0.224    0% |   3.05   +1.097    0% |   1.30  +0.342 | +0.873
+   pure      0.6  |   0.10   +0.358   73% |   3.05   +1.097    0% |   1.25  +0.562 | +0.739
+   pure      1.0  |   0.05   +0.478   83% |   2.95   +1.107    2% |   1.25  +0.775 | +0.629
+   pure      1.4  |   0.05   +0.573   87% |   2.40   +1.223   25% |   1.10  +0.986 | +0.651
+   pure      1.8  |   0.05   +0.648   90% |   2.00   +1.412   52% |   1.00  +1.166 | +0.764
+   pure      2.4  |   0.05   +0.745   92% |   1.40   +1.578   71% |   0.95  +1.383 | +0.833
+   adapted   0.6  |   0.60   +0.203   23% |   3.05   +1.097    0% |   1.25  +0.390 | +0.893
+   adapted   1.0  |   0.65   +0.267   22% |   3.05   +1.097    0% |   1.25  +0.427 | +0.830
+   adapted   1.4  |   0.60   +0.289   28% |   3.00   +1.100    1% |   1.25  +0.465 | +0.811
+   adapted   1.8  |   0.50   +0.280   35% |   2.95   +1.121    4% |   1.25  +0.501 | +0.841
+   adapted   2.4  |   0.35   +0.244   43% |   2.85   +1.164    9% |   1.25  +0.546 | +0.919
+   wanted    0.6  |   0.60   +0.229   29% |   3.05   +1.097    0% |   1.50  +0.479 | +0.868
+   wanted    1.0  |   0.65   +0.290   28% |   3.05   +1.098    0% |   1.50  +0.517 | +0.808
+   wanted    1.4  |   0.55   +0.286   33% |   2.95   +1.095    3% |   1.50  +0.549 | +0.810
+   wanted    1.8  |   0.40   +0.222   42% |   2.95   +1.122    8% |   1.45  +0.571 | +0.900
+   wanted    2.4  |   0.35   +0.247   46% |   2.85   +1.150   13% |   1.45  +0.608 | +0.903
+   Best liking the candidates could reach (fresh l0 + A_K, mean over seeds): 1.95
+
+3. Forager state: distress s (learned gain x(1 - SG s); C's try/continue x(1 - s))
+  feed none:
+   s=0.00  acquired A 0.05 B 2.80 C 1.25 | late A +0.473 B +1.131 C +0.742 | B-A late +0.657
+   s=0.25  acquired A 0.05 B 2.60 C 0.40 | late A +0.397 B +0.936 C +0.513 | B-A late +0.538
+   s=0.50  acquired A 0.05 B 1.70 C 0.05 | late A +0.338 B +0.651 C +0.347 | B-A late +0.313
+   s=0.75  acquired A 0.00 B 0.55 C 0.00 | late A +0.333 B +0.419 C +0.333 | B-A late +0.086
+  feed 1.0:
+   s=0.00  acquired A 0.00 B 2.80 C 1.45 | late A +0.507 B +1.131 C +0.781 | B-A late +0.624
+   s=0.25  acquired A 0.00 B 2.55 C 0.50 | late A +0.465 B +0.935 C +0.555 | B-A late +0.469
+   s=0.50  acquired A 0.00 B 1.95 C 0.10 | late A +0.412 B +0.682 C +0.420 | B-A late +0.270
+   s=0.75  acquired A 0.00 B 0.75 C 0.00 | late A +0.352 B +0.445 C +0.353 | B-A late +0.092
+
+4. Robustness: invented parameters redrawn log-uniformly within 3x (hx_stats.sweep); effect per world = mean over 4 seeds; feed = wanted unless marked PURE
+   Redrawn: H, EMA, SW, N_TRY, GAP, SG, A_FEED, PI, SAL, SENS, ETA, WDECAY, FAM_L0, FAM_K, CAND_K, CAND_L0, RHO, EPS (the acquired-taste fit held fixed)
+   B acquires more than A (no feed)                        median +2.000, middle half +0.500 to +2.812, holds (>0) in 85% of 40 worlds, ties (=0) 15%
+   B long-run pleasure > A (no feed)                       median +0.304, middle half +0.151 to +0.511, holds (>0) in 90% of 40 worlds, ties (=0) 2%
+   B long-run pleasure > A (feed F=1.0)                    median +0.407, middle half +0.153 to +0.658, holds (>0) in 95% of 40 worlds, ties (=0) 0%
+   A acquires more in a poor habitat than default          median +0.875, middle half +0.500 to +1.500, holds (>0) in 95% of 40 worlds, ties (=0) 5%
+   poor habitat: feed F=1.0 cuts A's acquisitions          median +0.375, middle half +0.188 to +0.750, holds (>0) in 75% of 40 worlds, ties (=0) 25%
+   poor habitat: feed F=1.0 cuts B's acquisitions          median +0.000, middle half +0.000 to +0.500, holds (>0) in 32% of 40 worlds, ties (=0) 65%
+   poor habitat: feed cuts A's acquisitions more than B's  median +0.250, middle half +0.000 to +0.500, holds (>0) in 70% of 40 worlds, ties (=0) 15%
+   poor habitat: B long-run pleasure > A (feed F=1.0)      median +0.649, middle half +0.432 to +1.173, holds (>0) in 100% of 40 worlds, ties (=0) 0%
+   poor habitat: PURE feed F=1.0 cuts A's acquisitions     median +1.000, middle half +0.750 to +1.500, holds (>0) in 95% of 40 worlds, ties (=0) 5%
+   poor habitat: feed F=1.0 lowers A's long-run pleasure   median +0.064, middle half -0.055 to +0.159, holds (>0) in 62% of 40 worlds, ties (=0) 0%
+   feed F=1.0 widens B's lead over A (else narrows)        median +0.000, middle half -0.027 to +0.031, holds (>0) in 55% of 40 worlds, ties (=0) 2%
+   distress s=0.5 shrinks B's long-run edge over A         median +0.144, middle half +0.042 to +0.352, holds (>0) in 82% of 40 worlds, ties (=0) 0%
+   B beats C on acquisitions at s=0.5                      median +0.750, middle half +0.250 to +2.000, holds (>0) in 82% of 40 worlds, ties (=0) 18%

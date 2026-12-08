@@ -9,21 +9,22 @@ Most accounts of well-being, in economics and in philosophy, take a person's tas
 ## The core idea: depth, breadth and expansion
 
 - **Depth is where lasting growth comes from.**
-  - Noticing and appreciating more in something you already like doesn't compete for your limited time the way new activities do.
+  - Noticing and appreciating more in something you already like doesn't compete for your limited time the way new activities do (it may still compete for the capacity to keep skills; see below).
   - Skill-like, complex pleasures take longer to acquire but resist adaptation; in the models they were the expansion that kept paying most.
   - Depth needs calm: noticing more also reveals more to dislike, and grading everything dulls feeling.
 - **Breadth is a safety net.**
   - More favorites don't keep raising how good life feels; they give each one time to recover and protect you when you lose one.
   - The robust result is that *narrow* lives do worst, whether built on one activity or one person.
 - **They're the same move at different scales.** Noticing finer detail splits one thing into many likable parts, so depth is breadth inside an activity.
+  - **But if keeping a learned taste costs upkeep, they compete.** In a model where skills draw on a limited capacity and fade when unused, depth and breadth spend the same budget: the deeper your pursuits, the fewer you can keep (finding 14). "Same move" then survives only as "same currency"; it no longer means depth escapes the competition breadth faces. Losing favourites now and then adds to the competition, because a lost deep taste takes its skill with it. Whether people have such a budget is untested.
 - **Expansion is a process, not a stockpile.** People adapt to what they have; what keeps paying is continuing to learn and grow. So expand activities, skills and capacities, not purchases or statuses, and other people's tastes are one of the best routes in.
-- **In practice:** a few deep, skill-like pursuits for growth, plus enough unrelated breadth for safety and rotation.
+- **In practice:** a few deep, skill-like pursuits for growth, plus enough unrelated breadth for safety and rotation; if skills cost upkeep, keep that breadth light, and give a complex new taste a fixed number of spaced tries before judging it (findings 13–14). In the budget model, mixing shallow breadth into deep pursuits did not pay unless losses were heavy, and then pure breadth did better still, so the case for "plus breadth" rests on the resilience result (finding 1), not on this model.
 
 This repository contains:
 
 - **[docs/theory.md](docs/theory.md)**: the theory: motivation, thesis, value commitments, sub-claims, content constraints, relation to prior work, objections and open problems, with each claim linked to the model that tests it.
 - **[docs/assumptions.md](docs/assumptions.md)**: every assumption, including implicit ones, marked as normative, evidence-backed, argued, or invented, with what changes if it's wrong.
-- **[model/](model/)**: 27 small simulation scripts (Python, numpy only).
+- **[model/](model/)**: 33 small simulation scripts and a statistics helper (Python; numpy, plus scipy for the acquired-taste fit).
 - **[proofs/](proofs/)**: proofs of the results that can be proved, with their limits.
 - **[results/](results/)**: saved output of every script.
 - **[prior-art/](prior-art/)**: literature checks (habituation and adaptation, wanting and liking, evolutionary grounding, adaptation by kind of good, stimulation and arousal, meaning), with each citation tagged by how well it was verified.
@@ -98,6 +99,21 @@ What kind of claim each one is (true for all values, true when one term outweigh
     - **Try:** keep a general calm practice; adding some deliberate reflection on finitude helped in default settings, but less reliably.
     - **Exception:** setting dread aside the rest of the time helps only if it actually works for you; plain suppression tends to come back and keeps you from getting used to it. Reflection on death pays mainly if it makes you savor more, and that evidence is thin.
     - *Research-backed; simulated.*
+13. **Return past the point where you'd normally leave.**
+    - Treat pleasures as patches that wear down with use and regrow with rest. The textbook foraging rule (leave anything once it falls below your usual average, the marginal value theorem) almost never acquires a complex taste, because a taste you don't like yet is below average at first, by definition. Committing to a set number of spaced returns before judging acquired about 2.8 of 4 candidate tastes against almost none, and raised long-run pleasure (+0.66 per slot).
+    - A higher average shuts the leave rule down further. In a richer life it stopped acquiring altogether. An engineered feed (always there, nothing to learn, wears off with use like anything else, and chosen half the time by an urge that overstates it) cut the leave rule's acquisitions in a poor habitat from 0.9 to between 0.65 and 0.35, lower as the feed got stronger. Committed returns barely noticed the feed.
+    - **Try:** before dropping something complex, give it a fixed number of spaced tries (around ten, every few days), then judge it; and don't judge it against your feed.
+    - **Exception:** under heavy distress the returns barely paid (the edge fell from +0.66 to +0.09), so relief comes first (finding 3).
+    - *Simulated with invented parameters (the acquired-taste curve is calibrated). Across worlds with parameters redrawn within 3×: returns acquired more in 85% (the rest tied) and gave more long-run pleasure in 90% (95% with a feed); a poorer habitat made the leave rule acquire more in 95%; the feed cut its acquisitions in 75% of poor-habitat worlds (the rest tied); distress shrank the edge in 82%.* [results](results/hx_foraging.txt)
+    - *Changed from the first draft:* the first draft's feed never wore off and was chosen only by its true value. That feed cut the leave rule's acquisitions harder (95% of worlds, 0.9 → 0.1), but it also raised the leave rule's pleasure, which narrowed the returns' lead. The realistic feed is weaker on both counts: the leave rule takes it in at most about 45% of slots rather than up to 90%, it no longer makes the leave rule's life clearly better (62% of worlds), and the returns' lead no longer narrows (55%, a coin flip).
+14. **Depth and breadth compete once skills cost upkeep.**
+    - If each learned taste costs upkeep from a limited capacity and fades when unused (as foraging skills do in Tinker, Mangel and Estes's model of specialist predators), the deeper your pursuits, the fewer you can keep: for the deepest kinds the best number fell from 4–8 with no budget to 2–3.
+    - Going from 2 to 8 deep pursuits went from helping (+0.6 per slot) to hurting (−0.2 to −0.5); going from 2 to 8 light, shallow ones still helped (+0.7).
+    - Losing a favourite now and then, with grief that grows faster than its share (as in finding 1), adds competition even without a budget: a lost deep taste takes its skill with it and must be relearned.
+    - **Try:** keep a few deep pursuits; let extra breadth be light things that need little upkeep; notice when a new deep interest is crowding out an old one.
+    - **Exception:** it depends on what the budget counts. If it counts skills however deep, depth is cheaper than breadth; if it counts units of skill, they cost the same and simply compete. Whether there is a budget at all is untested. Mixing shallow breadth into deep pursuits almost never paid (0–2% of worlds). Breadth won only when losses were frequent and grief heavy (4× the default loss rate and grief), and then pure shallow breadth beat every mix.
+    - *Simulated with invented parameters. With loss risk on: under a budget, depth and breadth competed in 95–100% of redrawn worlds; without one, in 78% (from losses alone); the budget made the competition stronger in 90–100%.* [results](results/hx_digestion_budget.txt)
+    - *Changed from the first draft:* the first draft had no loss risk. Adding it left the budget result standing and made depth and breadth compete even without a budget (78% of worlds, was 38%). It did not rescue mixes: they still lost to pure depth at the default loss rate, and lost to pure breadth when loss was heavy.
 
 ### Putting it together: what this says about routine
 
