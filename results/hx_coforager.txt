@@ -1,0 +1,90 @@
+Co-foragers: what other people's feed use does to someone who does not use the feed.
+Acquired-taste fit reused: A1=3.00 s1=1.46 a0=0.157
+Parameters: RHO=0.3, EPS=0.005, H=3000, EMA=0.02, SW=0.1, N_TRY=12, GAP=4, SG=0.5, FAM_L0=0.3, FAM_K=0.5, CAND_K=6, CAND_L0=0.6, CROWD=1, N_PART=8, BASE_ATT=0.6, THR=2, HILL=4, ADJ=0.02, TEACH=0.5, TEND_N=2, TEND_GAP=6, ANCHOR=3, REG_W=24
+Habitat: 4 familiar + 4 complex candidates; mix w = share of each that is shared; 20 seeds. The focal person never uses the feed; others use it a share p of their time.
+
+0. The two mechanisms on their own (mean field, no forager)
+   p      rival q_r | shared turnout a* and patch quality q_s: casual visitor (weight 1) | host (weight 3)
+   0.0    1.00      |   a*=0.61  q_s=1.02            |   a*=0.62  q_s=1.03
+   0.2    1.11      |   a*=0.48  q_s=1.00            |   a*=0.49  q_s=1.02
+   0.4    1.25      |   a*=0.34  q_s=0.95            |   a*=0.37  q_s=1.02
+   0.6    1.43      |   a*=0.04  q_s=0.16            |   a*=0.24  q_s=1.00
+   0.8    1.67      |   a*=0.01  q_s=0.08            |   a*=0.12  q_s=0.97
+   0.9    1.82      |   a*=0.00  q_s=0.07            |   a*=0.06  q_s=0.92
+
+1. Focal long-run pleasure (last third) by others' feed use p, mix w and policy; means over seeds
+   [acquired candidates /4 in brackets; turnout = partners' mean share attending at the end]
+  A leave rule
+   w=0.00  +0.564 [0.05]  +0.632 [0.00]  +0.745 [0.00]  +0.856 [0.00]  +1.009 [0.00]
+   w=0.25  +0.559 [0.05]  +0.626 [0.05]  +0.671 [0.05]  +0.765 [0.05]  +0.897 [0.05]  turnout p=0 0.60 -> p=.8 0.00
+   w=0.50  +0.565 [0.00]  +0.625 [0.05]  +0.630 [0.05]  +0.627 [0.10]  +0.788 [0.25]  turnout p=0 0.60 -> p=.8 0.00
+   w=0.75  +0.567 [0.00]  +0.616 [0.05]  +0.592 [0.15]  +0.457 [0.25]  +0.547 [0.30]  turnout p=0 0.60 -> p=.8 0.00
+   w=1.00  +0.584 [0.05]  +0.599 [0.05]  +0.549 [0.05]  +0.145 [0.05]  +0.032 [0.00]  turnout p=0 0.60 -> p=.8 0.00
+  B return rule
+   w=0.00  +1.052 [2.65]  +1.234 [2.90]  +1.459 [3.05]  +1.751 [3.10]  +2.153 [3.15]
+   w=0.25  +1.054 [2.75]  +1.183 [2.70]  +1.301 [2.55]  +1.634 [2.80]  +2.017 [2.85]  turnout p=0 0.60 -> p=.8 0.00
+   w=0.50  +1.079 [2.85]  +1.130 [2.65]  +1.097 [2.00]  +1.307 [2.00]  +1.590 [2.00]  turnout p=0 0.60 -> p=.8 0.00
+   w=0.75  +1.088 [2.90]  +1.069 [2.50]  +0.731 [1.25]  +0.647 [1.00]  +0.780 [1.00]  turnout p=0 0.60 -> p=.8 0.00
+   w=1.00  +1.104 [2.90]  +1.034 [2.55]  +0.637 [1.55]  +0.072 [0.65]  +0.027 [0.00]  turnout p=0 0.60 -> p=.8 0.00
+  T B + tend 2
+   w=0.00  +1.052 [2.65]  +1.234 [2.90]  +1.459 [3.05]  +1.751 [3.10]  +2.153 [3.15]
+   w=0.25  +1.040 [2.50]  +1.169 [2.85]  +1.314 [3.10]  +1.087 [3.15]  +1.338 [3.25]  turnout p=0 0.61 -> p=.8 0.01
+   w=0.50  +1.014 [2.15]  +1.046 [2.05]  +1.081 [1.85]  +1.035 [1.85]  +1.327 [1.95]  turnout p=0 0.61 -> p=.8 0.00
+   w=0.75  +1.026 [2.20]  +1.021 [2.10]  +0.803 [1.05]  +0.681 [1.00]  +0.818 [1.00]  turnout p=0 0.61 -> p=.8 0.00
+   w=1.00  +1.029 [2.20]  +0.957 [2.05]  +0.609 [0.80]  +0.110 [0.65]  +0.013 [0.00]  turnout p=0 0.61 -> p=.8 0.00
+  H B + host 2
+   w=0.00  +1.052 [2.65]  +1.234 [2.90]  +1.459 [3.05]  +1.751 [3.10]  +2.153 [3.15]
+   w=0.25  +1.045 [2.50]  +1.175 [2.80]  +1.351 [3.10]  +1.505 [3.10]  +1.756 [3.25]  turnout p=0 0.62 -> p=.8 0.11
+   w=0.50  +1.016 [2.15]  +1.052 [2.05]  +1.098 [1.85]  +1.261 [1.85]  +1.546 [1.95]  turnout p=0 0.61 -> p=.8 0.06
+   w=0.75  +1.028 [2.20]  +1.026 [2.10]  +0.823 [1.05]  +0.905 [1.00]  +1.041 [1.00]  turnout p=0 0.61 -> p=.8 0.04
+   w=1.00  +1.032 [2.20]  +0.963 [2.05]  +0.633 [0.75]  +0.406 [0.10]  +0.385 [0.00]  turnout p=0 0.61 -> p=.8 0.03
+   columns: p = 0.0, 0.2, 0.4, 0.6, 0.8
+
+2. Effect of others' feed use (p = 0 -> 0.6) on the focal person, paired over seeds
+  A leave rule   w=0.00  long-run pleasure +0.292 ± 0.018 (SE, 20 paired seeds), +52% of baseline; acquired -0.050 ± 0.050 (SE, 20 paired seeds)
+  A leave rule   w=0.50  long-run pleasure +0.063 ± 0.025 (SE, 20 paired seeds), +11% of baseline; acquired +0.100 ± 0.069 (SE, 20 paired seeds)
+  A leave rule   w=1.00  long-run pleasure -0.439 ± 0.023 (SE, 20 paired seeds), -75% of baseline; acquired +0.000 ± 0.000 (SE, 20 paired seeds)
+  B return rule  w=0.00  long-run pleasure +0.698 ± 0.021 (SE, 20 paired seeds), +66% of baseline; acquired +0.450 ± 0.114 (SE, 20 paired seeds)
+  B return rule  w=0.50  long-run pleasure +0.228 ± 0.040 (SE, 20 paired seeds), +21% of baseline; acquired -0.850 ± 0.109 (SE, 20 paired seeds)
+  B return rule  w=1.00  long-run pleasure -1.031 ± 0.031 (SE, 20 paired seeds), -93% of baseline; acquired -2.250 ± 0.239 (SE, 20 paired seeds)
+  T B + tend 2   w=0.00  long-run pleasure +0.698 ± 0.021 (SE, 20 paired seeds), +66% of baseline; acquired +0.450 ± 0.114 (SE, 20 paired seeds)
+  T B + tend 2   w=0.50  long-run pleasure +0.021 ± 0.041 (SE, 20 paired seeds), +2% of baseline; acquired -0.300 ± 0.147 (SE, 20 paired seeds)
+  T B + tend 2   w=1.00  long-run pleasure -0.919 ± 0.029 (SE, 20 paired seeds), -89% of baseline; acquired -1.550 ± 0.153 (SE, 20 paired seeds)
+  H B + host 2   w=0.00  long-run pleasure +0.698 ± 0.021 (SE, 20 paired seeds), +66% of baseline; acquired +0.450 ± 0.114 (SE, 20 paired seeds)
+  H B + host 2   w=0.50  long-run pleasure +0.244 ± 0.040 (SE, 20 paired seeds), +24% of baseline; acquired -0.300 ± 0.147 (SE, 20 paired seeds)
+  H B + host 2   w=1.00  long-run pleasure -0.626 ± 0.033 (SE, 20 paired seeds), -61% of baseline; acquired -2.100 ± 0.161 (SE, 20 paired seeds)
+
+3. Which dominates: the mix w* at which the effect of p on the focal person's long-run pleasure
+   changes sign (positive below w*: crowding relief wins; negative above: co-forager loss wins)
+  A leave rule   p=0.2: w*=none  p=0.4: w*=0.85  p=0.6: w*=0.59  p=0.8: w*=0.73
+  B return rule  p=0.2: w*=0.68  p=0.4: w*=0.51  p=0.6: w*=0.59  p=0.8: w*=0.66
+  T B + tend 2   p=0.2: w*=0.71  p=0.4: w*=0.56  p=0.6: w*=0.51  p=0.8: w*=0.65
+  H B + host 2   p=0.2: w*=0.73  p=0.4: w*=0.57  p=0.6: w*=0.67  p=0.8: w*=0.75
+
+4. Does tending offset the loss? All-shared (w=1) and half-shared (w=0.5) habitats
+  w=1.00 p=0.4: loss from p  B +0.466  T +0.420  H +0.399 | level vs B at p=0: T -0.494  H -0.471 | turnout on the 2 tendable patches B 0.06 T 0.34 H 0.37
+  w=1.00 p=0.6: loss from p  B +1.031  T +0.919  H +0.626 | level vs B at p=0: T -0.994  H -0.698 | turnout on the 2 tendable patches B 0.01 T 0.04 H 0.24
+  w=1.00 p=0.8: loss from p  B +1.077  T +1.015  H +0.647 | level vs B at p=0: T -1.090  H -0.719 | turnout on the 2 tendable patches B 0.00 T 0.01 H 0.12
+  w=1.00 p=0.6: T - B long-run pleasure +0.038 ± 0.011 (SE, 20 paired seeds)
+  w=1.00 p=0.6: H - B long-run pleasure +0.334 ± 0.018 (SE, 20 paired seeds)
+  w=0.50 p=0.4: loss from p  B -0.018  T -0.067  H -0.082 | level vs B at p=0: T +0.001  H +0.019 | turnout on the 2 tendable patches B 0.00 T 0.34 H 0.37
+  w=0.50 p=0.6: loss from p  B -0.228  T -0.021  H -0.244 | level vs B at p=0: T -0.044  H +0.182 | turnout on the 2 tendable patches B 0.00 T 0.03 H 0.24
+  w=0.50 p=0.8: loss from p  B -0.511  T -0.314  H -0.530 | level vs B at p=0: T +0.248  H +0.467 | turnout on the 2 tendable patches B 0.00 T 0.01 H 0.11
+  w=0.50 p=0.6: T - B long-run pleasure -0.271 ± 0.044 (SE, 20 paired seeds)
+  w=0.50 p=0.6: H - B long-run pleasure -0.046 ± 0.042 (SE, 20 paired seeds)
+
+5. Robustness: new and reused invented parameters redrawn log-uniformly within 3x (hx_stats.sweep);
+   40 worlds; effect per world = mean over 3 seeds; policy B unless named; p = 0 -> 0.6
+   Redrawn: CROWD, N_PART, BASE_ATT, THR, HILL, ADJ, TEACH, TEND_GAP, ANCHOR, REG_W, EMA, SW, N_TRY, GAP, FAM_L0, FAM_K, CAND_K, CAND_L0, RHO, EPS (the acquired-taste fit held fixed; H held at 3000 for run time)
+   all rival: others' feed use raises focal pleasure          median +0.638, middle half +0.456 to +1.001, holds (>0) in 100% of 40 worlds, ties (=0) 0%
+   all shared: others' feed use lowers focal pleasure         median +0.387, middle half +0.003 to +1.332, holds (>0) in 85% of 40 worlds, ties (=0) 12%
+   all shared: others' feed use cuts acquired tastes          median +0.667, middle half -0.000 to +2.000, holds (>0) in 70% of 40 worlds, ties (=0) 28%
+   half shared: net effect positive (relief dominates)        median +0.072, middle half -0.017 to +0.317, holds (>0) in 68% of 40 worlds, ties (=0) 0%
+   half shared: net effect positive at p = 0.8                median +0.281, middle half +0.097 to +0.613, holds (>0) in 80% of 40 worlds, ties (=0) 2%
+   all shared: tending (T) shrinks the loss                   median +0.056, middle half +0.000 to +0.199, holds (>0) in 72% of 40 worlds, ties (=0) 5%
+   all shared: hosting (H) shrinks the loss                   median +0.043, middle half +0.000 to +0.482, holds (>0) in 68% of 40 worlds, ties (=0) 10%
+   all shared: hosting shrinks the loss more than tending     median +0.007, middle half +0.000 to +0.108, holds (>0) in 85% of 40 worlds, ties (=0) 5%
+   all shared: host at p=.6 >= B at p=0 (full offset)         median -0.406, middle half -1.406 to -0.176, holds (>0) in 5% of 40 worlds, ties (=0) 0%
+   all shared: hosting keeps tended patches' turnout higher   median +0.112, middle half +0.001 to +0.263, holds (>0) in 90% of 40 worlds, ties (=0) 10%
+   all shared: tending alone keeps their turnout higher       median +0.020, middle half +0.000 to +0.134, holds (>0) in 100% of 40 worlds, ties (=0) 0%
+   crossover mix w* (p=.6, B): median 0.62, middle half 0.48 to 0.81; relief wins at every mix in 2% of worlds, loss wins at every mix in 0%

@@ -1,0 +1,16 @@
+Co-foragers: what other people's feed use does to someone who does not use the feed.
+LIKED (>= 10 uses; mean experienced value of the last 10 > max(0, l0 + 0.5)) vs old 'acquired' (liked at end and used in the last quarter); 20 seeds, of 4 candidates
+  w=0.0 A  p=0.0: 0.05 (old 0.05) | p=0.4: 0.00 (old 0.00) | p=0.6: 0.00 (old 0.00)
+  w=0.0 B  p=0.0: 3.90 (old 2.65) | p=0.4: 4.00 (old 3.05) | p=0.6: 4.00 (old 3.10)
+  w=0.0 T  p=0.0: 3.90 (old 2.65) | p=0.4: 4.00 (old 3.05) | p=0.6: 4.00 (old 3.10)
+  w=0.0 H  p=0.0: 3.90 (old 2.65) | p=0.4: 4.00 (old 3.05) | p=0.6: 4.00 (old 3.10)
+  w=0.5 A  p=0.0: 0.00 (old 0.00) | p=0.4: 0.05 (old 0.05) | p=0.6: 0.10 (old 0.10)
+  w=0.5 B  p=0.0: 3.90 (old 2.85) | p=0.4: 4.00 (old 2.00) | p=0.6: 3.95 (old 2.00)
+  w=0.5 T  p=0.0: 3.90 (old 2.15) | p=0.4: 4.00 (old 1.85) | p=0.6: 3.85 (old 1.85)
+  w=0.5 H  p=0.0: 3.90 (old 2.15) | p=0.4: 4.00 (old 1.85) | p=0.6: 3.85 (old 1.85)
+  w=1.0 A  p=0.0: 0.05 (old 0.05) | p=0.4: 0.05 (old 0.05) | p=0.6: 0.00 (old 0.05)
+  w=1.0 B  p=0.0: 4.00 (old 2.90) | p=0.4: 3.90 (old 1.55) | p=0.6: 2.70 (old 0.65)
+  w=1.0 T  p=0.0: 4.00 (old 2.20) | p=0.4: 3.90 (old 0.80) | p=0.6: 3.15 (old 0.65)
+  w=1.0 H  p=0.0: 4.00 (old 2.20) | p=0.4: 3.90 (old 0.75) | p=0.6: 3.75 (old 0.10)
+  B, w=0.5, p 0 -> 0.6, change in LIKED: +0.050 ± 0.088 (SE, 20 paired seeds); old: -0.850 ± 0.109 (SE, 20 paired seeds)
+  B, w=1.0, p 0 -> 0.6, change in LIKED: -1.300 ± 0.193 (SE, 20 paired seeds); old: -2.250 ± 0.239 (SE, 20 paired seeds)
