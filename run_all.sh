@@ -36,4 +36,6 @@ run hx_effects.py
 run hx_assumption_checks.py
 run hx_pair.py
 run hx_acquired_taste.py
+run hx_foraging.py
+run hx_digestion_budget.py
 echo done

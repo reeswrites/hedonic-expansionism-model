@@ -1,0 +1,86 @@
+Does digestion have a budget? Depth versus breadth when learned capital costs upkeep.
+Acquired-taste fit reused: A1=3.00 s1=1.46 a0=0.157
+Invented parameters: RHO=0.3, EPS=0.005, H=3000, LAM0=0.002, LAMB=0.02, CAP_U=40, CAP_N=3, S_SKILL=5
+K -> ceiling A_K, capital scale sig_K: K=0.5: 1.00, 2.2  K=1: 1.50, 2.9  K=2: 2.00, 4.4  K=4: 2.40, 7.3  K=8: 2.67, 13.1  K=16: 2.82, 24.8
+
+1. Named portfolios, equal time (round robin): long-run pleasure per slot
+                                   no budget    budget: units   budget: skills   capital held (no budget / units / skills)
+   shallow-many (8 x K=1)              0.933            0.887            0.841   568 / 66 / 49
+   shallow-some (4 x K=1)              0.632            0.630            0.632   659 / 66 / 123
+   deep-few (2 x K=8)                  1.465            1.356            1.465   949 / 67 / 949
+   deep-three (3 x K=8)                1.896            1.561            1.896   736 / 66 / 736
+   mix (1 x K=8 + 4 x K=1)             1.033            0.873            0.895   619 / 66 / 74
+   mix (2 x K=8 + 4 x K=1)             1.307            0.982            0.954   595 / 66 / 60
+   mix (2 x K=8 + 2 x K=1)             1.364            1.079            1.267   659 / 66 / 123
+   best named portfolio, no budget: deep-three (3 x K=8)
+   best named portfolio, budget: units: deep-three (3 x K=8)
+   best named portfolio, budget: skills: deep-three (3 x K=8)
+
+2. Grid: n sources (rows) x complexity K (columns), long-run pleasure
+  no budget: best n=6, K=16 (2.544)
+     n\K    0.5      1      2      4      8     16
+       1  0.000  0.000  0.000  0.000  0.000  0.000
+       2  0.130  0.268  0.527  0.939  1.465  1.987
+       3  0.252  0.484  0.862  1.368  1.896  2.331
+       4  0.342  0.632  1.068  1.596  2.095  2.468
+       6  0.465  0.820  1.306  1.833  2.281  2.544
+       8  0.543  0.933  1.438  1.954  2.360  2.494
+      12  0.636  1.061  1.578  2.071  2.377  2.262
+     best n for each K: K=0.5:12 K=1:12 K=2:12 K=4:12 K=8:12 K=16:6
+  budget: units: best n=3, K=8 (1.561)
+     n\K    0.5      1      2      4      8     16
+       1  0.000  0.000  0.000  0.000  0.000  0.000
+       2  0.130  0.268  0.527  0.930  1.356  1.485
+       3  0.252  0.483  0.857  1.307  1.561  1.400
+       4  0.342  0.630  1.047  1.444  1.527  1.233
+       6  0.463  0.804  1.213  1.457  1.336  0.967
+       8  0.534  0.887  1.245  1.368  1.157  0.791
+      12  0.596  0.926  1.180  1.167  0.904  0.583
+     best n for each K: K=0.5:12 K=1:12 K=2:8 K=4:6 K=8:3 K=16:2
+  budget: skills: best n=3, K=16 (2.331)
+     n\K    0.5      1      2      4      8     16
+       1  0.000  0.000  0.000  0.000  0.000  0.000
+       2  0.130  0.268  0.527  0.939  1.465  1.987
+       3  0.252  0.484  0.862  1.368  1.896  2.331
+       4  0.342  0.632  1.067  1.574  1.902  1.771
+       6  0.461  0.798  1.190  1.405  1.265  0.903
+       8  0.519  0.841  1.131  1.180  0.954  0.632
+      12  0.539  0.802  0.962  0.895  0.661  0.413
+     best n for each K: K=0.5:12 K=1:8 K=2:6 K=4:4 K=8:4 K=16:3
+
+3. Do depth and breadth compete? I = V(8 deep) - V(2 deep) - V(8 shallow) + V(2 shallow)
+   (deep K=8, shallow K=1; I < 0: breadth is worth less when sources are deep)
+   no budget       I = +0.231   breadth gain when deep +0.895, when shallow +0.665
+   budget: units   I = -0.818   breadth gain when deep -0.199, when shallow +0.619
+   budget: skills  I = -1.084   breadth gain when deep -0.511, when shallow +0.573
+
+4. Does a budget treat deep-few and shallow-many alike? ratio V(2 x K=8) / V(8 x K=1)
+   no budget       1.570
+   budget: units   1.528
+   budget: skills  1.742
+
+5. Budget tightness (skills budget CAP_N; units budget CAP_U): best named portfolio
+   CAP_N=   1: best deep-few (2 x K=8)         deep-few 1.238  shallow-many 0.613  mix(1+4) 0.633
+   CAP_N=   2: best deep-three (3 x K=8)       deep-few 1.465  shallow-many 0.757  mix(1+4) 0.788
+   CAP_N=   3: best deep-three (3 x K=8)       deep-few 1.465  shallow-many 0.841  mix(1+4) 0.895
+   CAP_N=   5: best deep-three (3 x K=8)       deep-few 1.465  shallow-many 0.919  mix(1+4) 1.033
+   CAP_N=   8: best deep-three (3 x K=8)       deep-few 1.465  shallow-many 0.933  mix(1+4) 1.033
+   CAP_U=  10: best deep-three (3 x K=8)       deep-few 0.964  shallow-many 0.687  mix(1+4) 0.674
+   CAP_U=  20: best deep-three (3 x K=8)       deep-few 1.181  shallow-many 0.802  mix(1+4) 0.780
+   CAP_U=  40: best deep-three (3 x K=8)       deep-few 1.356  shallow-many 0.887  mix(1+4) 0.873
+   CAP_U=  80: best deep-three (3 x K=8)       deep-few 1.445  shallow-many 0.926  mix(1+4) 0.953
+   CAP_U= 160: best deep-three (3 x K=8)       deep-few 1.464  shallow-many 0.933  mix(1+4) 1.009
+
+6. Robustness: invented parameters redrawn log-uniformly within 3x (hx_stats.sweep)
+   Redrawn: H, LAM0, LAMB, CAP_U, CAP_N, S_SKILL, RHO, EPS (the acquired-taste fit held fixed)
+   no budget: depth and breadth compete (I < 0)             median -0.145, middle half -0.329 to +0.072, holds in 38% of 40 worlds
+   units budget: depth and breadth compete (I < 0)          median +0.723, middle half +0.379 to +0.942, holds in 92% of 40 worlds
+   skills budget: depth and breadth compete (I < 0)         median +0.832, middle half +0.549 to +1.231, holds in 88% of 40 worlds
+   units budget: competition stronger than no budget        median +0.901, middle half +0.714 to +1.046, holds in 100% of 40 worlds
+   skills budget: competition stronger than no budget       median +1.091, middle half +0.835 to +1.308, holds in 98% of 40 worlds
+   units budget shifts the deep/shallow ratio toward deep   median -0.051, middle half -0.100 to -0.024, holds in 0% of 40 worlds
+   skills budget shifts the deep/shallow ratio toward deep  median +0.027, middle half +0.000 to +0.307, holds in 85% of 40 worlds
+   deep-few beats shallow-many, no budget                   median +0.560, middle half +0.452 to +0.659, holds in 100% of 40 worlds
+   deep-few beats shallow-many, skills budget               median +0.595, middle half +0.453 to +0.778, holds in 100% of 40 worlds
+   mix(1+4) beats both pure portfolios, no budget           median -0.432, middle half -0.569 to -0.275, holds in 0% of 40 worlds
+   mix(1+4) beats both pure portfolios, skills budget       median -0.494, middle half -0.643 to -0.401, holds in 0% of 40 worlds
