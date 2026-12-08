@@ -10,8 +10,13 @@ recovers for one slot. Experienced value of a use of source i (as in hx_acquired
 
 The habitat. FAM familiar sources (already learned, liked), CAND complex candidates (low or
 negative initial liking l0, capital 0, high K), optionally a FEED: always available, no switch
-cost, immediate value F, no capital (K = 0, nothing to learn), novelty engineered to never wear
-off (m = 1), mild fast satiation A_FEED.
+cost, immediate value F, no capital (K = 0, nothing to learn). Three versions:
+  pure     (first draft) novelty never wears off (m = 1), mild satiation A_FEED.
+  adapted  satiates and wears like any K = 0 source (a = a0, d = a0/5), recovers with rest.
+  wanted   (default) adapted, and with probability PI the urge steers: the feed is scored by the
+           wanting signal of hx_combined.py, SAL * (cached value + sensitization), where the
+           cached value tracks experienced value at rate ETA and sensitization grows SENS per use
+           and decays WDECAY per slot. Wanting overstates the feed's experienced value.
 
 Policies. All three first sample every source once. Then:
   A  MVT / Charnov: track the habitat average rate E (running mean of experienced value, rate
@@ -48,13 +53,17 @@ P = dict(
     N_TRY=12.0, GAP=4.0,      # policy B/C: tries and spacing [assumed; "every few days"]
     P0=0.6, C0=0.8,           # policy C: try and continue probabilities (hx_acquired_taste)
     SG=0.5,                   # distress scales the learned gain by 1 - SG*s (hx_acquired_taste option)
-    A_FEED=0.05,              # feed satiation per use [assumed]
+    A_FEED=0.05,              # "pure" feed's satiation per use [assumed]
+    PI=0.5,                   # "wanted" feed: chance the urge steers a choice (hx_combined DEFAULT pi)
+    SAL=1.6, SENS=0.2,        # feed salience and sensitization per use (hx_combined SAL/SENS for feed)
+    ETA=0.5, WDECAY=0.1,      # cached-value learning rate, sensitization decay per slot (hx_combined)
     FAM_L0=0.3,               # familiar sources' mean baseline liking, spread +-50% [assumed]
     FAM_K=0.5,                # familiar sources' complexity (fresh liking l0 + A_K ~ 1.3) [assumed]
     CAND_K=6.0,               # candidates' median complexity [assumed]
     CAND_L0=0.6,              # candidates' mean initial dislike |l0|, spread x0.25-1.75 [assumed]
 )
 FAM, CAND = 3, 4
+FEED_MODE = "wanted"   # default feed: adapts and is chosen by an inflated wanting signal
 
 
 def habitat(seed):
@@ -68,7 +77,8 @@ def habitat(seed):
     return K, l0, S0
 
 
-def run(policy, F=None, s=0.0, seed=0, full=False):
+def run(policy, F=None, s=0.0, seed=0, full=False, fm=None):
+    fm = fm or FEED_MODE
     K, l0, S = habitat(seed)
     S = S.copy()
     n = len(K)
@@ -76,9 +86,12 @@ def run(policy, F=None, s=0.0, seed=0, full=False):
     A, sig, a, d = par.T
     A = A * (1 - P["SG"] * s)
     feed = F is not None
-    if feed:   # feed is the last source: value F*h from the first use (nothing to learn), no novelty loss
+    if feed:   # feed is the last source: value F*h*m from the first use (nothing to learn, no capital)
+        # "pure": mild satiation, novelty never wears. "adapted"/"wanted": satiates and wears like a
+        # K=0 source (a = a0, d = a0/5) and recovers with rest like every other source.
+        fa = P["A_FEED"] if fm == "pure" else AT.A0
         A, sig = np.r_[A, F], np.r_[sig, 1e-9]
-        a, d = np.r_[a, P["A_FEED"]], np.r_[d, 0.0]
+        a, d = np.r_[a, fa], np.r_[d, 0.0 if fm == "pure" else fa / 5]
         l0, S, K = np.r_[l0, 0.0], np.r_[S, 0.0], np.r_[K, 0.0]
         n += 1
     cand = np.zeros(n, bool)
@@ -99,6 +112,8 @@ def run(policy, F=None, s=0.0, seed=0, full=False):
                 banned[i], trial_open[i] = True, False
     late_use = np.zeros(n, int)
     vals = np.empty(H)
+    wanted = feed and fm == "wanted"
+    fv, fw = (F if feed else 0.0), 0.0          # feed's cached value and sensitization (hx_combined)
 
     def predict():
         Sn = S + 1
@@ -111,6 +126,8 @@ def run(policy, F=None, s=0.0, seed=0, full=False):
             i = order[t]
         else:
             pred = predict()
+            if wanted and rng.random() < P["PI"]:      # the urge steers: the feed is scored by wanting
+                pred[-1] = P["SAL"] * (fv + fw)
             due = np.where(trial_open & (t - last >= gap))[0]
             if len(due):
                 i = due[np.argmin(last[due])]
@@ -146,8 +163,13 @@ def run(policy, F=None, s=0.0, seed=0, full=False):
         rec[i] = False
         h[rec] = 1 - (1 - h[rec]) * rh
         m[rec] = 1 - (1 - m[rec]) * rm
-        if feed:
+        if feed and fm == "pure":
             m[-1] = 1.0
+        if wanted:
+            if i == n - 1:
+                fv += P["ETA"] * (v - fv)
+                fw += P["SENS"]
+            fw *= 1 - P["WDECAY"]
     fresh = l0 + A * (1 - np.exp(-S / sig))
     acq = int((cand & (fresh > 0) & (late_use > 0)).sum())
     out = dict(acq=acq, pl=vals.mean(), late=vals[-H // 3:].mean(),
@@ -209,17 +231,25 @@ if __name__ == "__main__":
               f"B acquired {rb['acq']:.2f} late {rb['late']:+.3f}")
     P["FAM_L0"] = old
 
-    print("\n2. Engineered feed: raise its value F (and so the habitat average), in two habitats")
+    print("\n2. Engineered feed: raise its value F, in two habitats and three versions of the feed")
+    print("   pure    = first draft: mild satiation, novelty never wears, chosen by its true value")
+    print("   adapted = satiates and wears like any K=0 source, recovers with rest")
+    print("   wanted  = adapted, and half the time (PI) scored by wanting SAL*(cached value + sensitization)")
+    print("             instead of its true next value (the default feed from here on)")
     for hab, fl in [("default habitat (FAM_L0=+0.3)", P["FAM_L0"]), ("poor habitat (FAM_L0=-0.3)", -P["FAM_L0"])]:
         old = P["FAM_L0"]
         P["FAM_L0"] = fl
         print(f"  {hab}")
-        print("   F     | A: acquired  late   feed% | B: acquired  late   feed% | C: acquired late | B-A late")
-        for F in FS:
-            ra, rb, rc = (avg(p, SEEDS, F=F) for p in "ABC")
-            lab = "none " if F is None else f"{F:4.1f} "
-            print(f"   {lab} |   {ra['acq']:.2f}   {ra['late']:+.3f}  {ra['feed']:4.0%} |   {rb['acq']:.2f}   "
-                  f"{rb['late']:+.3f}  {rb['feed']:4.0%} |   {rc['acq']:.2f}  {rc['late']:+.3f} | {rb['late'] - ra['late']:+.3f}")
+        print("   feed     F     | A: acquired  late   feed% | B: acquired  late   feed% | C: acquired late | B-A late")
+        for fm in ["pure", "adapted", "wanted"]:
+            for F in FS:
+                if F is None and fm != "pure":
+                    continue
+                ra, rb, rc = (avg(p, SEEDS, F=F, fm=fm) for p in "ABC")
+                lab = "none " if F is None else f"{F:4.1f} "
+                print(f"   {fm if F is not None else '-':8s} {lab} |   {ra['acq']:.2f}   {ra['late']:+.3f}  {ra['feed']:4.0%} |   "
+                      f"{rb['acq']:.2f}   {rb['late']:+.3f}  {rb['feed']:4.0%} |   {rc['acq']:.2f}  {rc['late']:+.3f} | "
+                      f"{rb['late'] - ra['late']:+.3f}")
         P["FAM_L0"] = old
     print("   Best liking the candidates could reach (fresh l0 + A_K, mean over seeds): %.2f" % np.mean(
         [np.mean(habitat(sd)[1][FAM:] + [AT.params(k)[0] for k in habitat(sd)[0][FAM:]]) for sd in range(SEEDS)]))
@@ -233,7 +263,7 @@ if __name__ == "__main__":
                   f"late A {ra['late']:+.3f} B {rb['late']:+.3f} C {rc['late']:+.3f} | B-A late {rb['late'] - ra['late']:+.3f}")
 
     print("\n4. Robustness: invented parameters redrawn log-uniformly within 3x (hx_stats.sweep);"
-          " effect per world = mean over 4 seeds")
+          " effect per world = mean over 4 seeds; feed = wanted unless marked PURE")
     print("   Redrawn:", ", ".join(KEYS), "(the acquired-taste fit held fixed)")
     SW_SEEDS = 4
 
@@ -263,6 +293,8 @@ if __name__ == "__main__":
         ("poor habitat: feed cuts A's acquisitions more than B's", poor(lambda: (m1("A", "acq") - m1("A", "acq", F=1.0))
          - (m1("B", "acq") - m1("B", "acq", F=1.0)))),
         ("poor habitat: B long-run pleasure > A (feed F=1.0)", poor(d("A", "B", "late", F=1.0))),
+        ("poor habitat: PURE feed F=1.0 cuts A's acquisitions", poor(lambda: m1("A", "acq") - m1("A", "acq", F=1.0, fm="pure"))),
+        ("poor habitat: feed F=1.0 lowers A's long-run pleasure", poor(lambda: m1("A", "late") - m1("A", "late", F=1.0))),
         ("feed F=1.0 widens B's lead over A (else narrows)", lambda: (m1("B", "late", F=1.0) - m1("A", "late", F=1.0))
          - (m1("B", "late") - m1("A", "late"))),
         ("distress s=0.5 shrinks B's long-run edge over A", lambda: (m1("B", "late") - m1("A", "late"))
