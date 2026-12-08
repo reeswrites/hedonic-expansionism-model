@@ -22,16 +22,25 @@ Policies. All three first sample every source once. Then:
   A  MVT / Charnov: track the habitat average rate E (running mean of experienced value, rate
      EMA). Stay on the current source while its predicted next value is >= E; otherwise leave
      for the best source whose predicted value is >= E (if none, the best source). Predicted
-     value is the true next value, the generous "oracle" version, so A never undervalues a
-     source's present state; it only ignores the capital a use would add.
-  B  Return past the leave point: as A, but each candidate is revisited every GAP slots for
-     N_TRY tries regardless of its current value; then it joins A's pool and is judged by A.
+     value is the true next value up to the switch cost, the generous "oracle" version, so A
+     never undervalues a source's present state: predict() counts the capital the next use adds
+     (S + 1) but not the capital of later uses, and leaves out the switch cost SW, so for any
+     source other than the current one it overstates the next experienced value by SW.
+     proofs/F1_leave_rule.md proves when A never returns to a once-sampled candidate.
+  B  Return past the leave point: as A, but each candidate is revisited for N_TRY tries
+     regardless of its current value; then it joins A's pool and is judged by A. "Tries" counts
+     every use of the candidate, including the sampling-round use and any use A makes during the
+     trial window, so N_TRY = 12 means 11 returns after the first sample. A candidate is due
+     once at least GAP slots have passed since its last use; one due candidate is served per
+     slot, the one used longest ago first, so with several candidates the spacing can exceed GAP.
   C  Continue-probability rule (hx_acquired_taste.p_acquire, Delaney et al.): try a candidate
      w.p. P0(1-s); after each try with v <= 0 continue w.p. C0(1-s), else file it as bad for
      good; otherwise as B.
 
 Measures. Acquired = candidates with fresh liking l0 + gain(S) > 0 at the end that were still
-in the diet (used in the last quarter). Pleasure = mean experienced value per slot over the
+in the diet (used in the last quarter): "liked AND still used". `liked` counts fresh liking > 0
+alone (a once-sampled candidate can count there but not in `acq`). Later scripts add LIKED,
+sustained experienced liking (see the README's note on what "acquired" means). Pleasure = mean experienced value per slot over the
 whole horizon and over its last third (long run).
 
 Every parameter in P is invented ([assumed]); the acquired-taste fit is held fixed.

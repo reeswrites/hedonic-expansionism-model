@@ -1,0 +1,45 @@
+Replica reproduces hx_foraging.run exactly in 1600 runs (5 habitats x 16 configs x 20 seeds)
+T1 ceiling held for every candidate in every run; choice rule score >= bar held at every unforced slot
+C1 (policy A): 5200 candidate-runs; exclusion condition c(1) <= min bar held in 4227, and every one of these was used exactly once (4227 held, 0 violations)
+   where the condition failed (973): revisited 355; acquired (code's measure) when condition held: 0, when it failed: 354
+C2 (policy A): last-quarter bar >= c(inf) in 32 candidate-runs, late use in 0 of them
+T2 (policy B): 1200 closed trials; used again by the leave rule in 777; used again although c(N) <= min bar: 0
+N_min closed forms vs brute force over a K x l0 x E grid: mismatches = 0
+
+Thresholds (A1=3.000, s1=1.457, a0=0.1574, RHO=0.3, EPS=0.005, s=0)
+  K     A_K    sig_K   a_K     A'_K   bonus c(1)-l0   c(inf)-l0
+   2.98  2.246    5.80  0.0396  2.140    0.624           2.140
+   4.00  2.400    7.28  0.0315  2.310    0.555           2.310
+   6.00  2.571   10.20  0.0225  2.502    0.446           2.502
+   8.00  2.667   13.11  0.0175  2.611    0.369           2.611
+  12.08  2.771   19.06  0.0120  2.731    0.272           2.731
+
+  Median candidate K=6.0: exclusion threshold E*(l0) = l0 + 0.446
+  l0 range of candidates: -1.05 to -0.15
+  Policy B minimum tries N_min (code rule c(N) > E; no-satiation fresh-liking rule in brackets):
+   l0 \ E       0.00      0.25      0.50      0.75      1.00      1.25
+   -0.15     1[  1]    1[  2]    3[  3]    4[  5]    6[  7]    8[  9]
+   -0.30     1[  2]    2[  3]    3[  4]    5[  6]    7[  8]    9[ 10]
+   -0.60     2[  3]    4[  5]    5[  6]    7[  8]   10[ 10]   13[ 13]
+   -0.90     4[  5]    6[  7]    8[  9]   10[ 11]   14[ 14]   19[ 19]
+   -1.05     5[  6]    7[  8]    9[ 10]   12[ 13]   17[ 17]   25[ 23]
+  default  policy A: habitat average E after sampling: min over run +0.176 (mean over seeds), last-third mean +0.473
+  default  policy B: habitat average E after sampling: min over run +0.113 (mean over seeds), last-third mean +1.131
+  poor     policy A: habitat average E after sampling: min over run -0.078 (mean over seeds), last-third mean +0.224
+  poor     policy B: habitat average E after sampling: min over run -0.100 (mean over seeds), last-third mean +1.097
+  default : A, c(1) > min bar in 8 of 80 candidates, revisited 1; B, c(N) > min bar after trials in 80, used again 56
+  poor    : A, c(1) > min bar in 31 of 80 candidates, revisited 18; B, c(N) > min bar after trials in 80, used again 61
+
+  Default habitat, policy A: candidate, c(1), min bar after sampling, uses
+   seed 0 cand 3: l0=-0.87 c(1)=-0.318 min bar=+0.228 uses=1
+   seed 0 cand 4: l0=-0.37 c(1)=+0.061 min bar=+0.228 uses=1
+   seed 0 cand 5: l0=-0.32 c(1)=+0.241 min bar=+0.228 uses=1
+   seed 0 cand 6: l0=-1.04 c(1)=-0.507 min bar=+0.228 uses=1
+   seed 1 cand 3: l0=-0.27 c(1)=+0.048 min bar=+0.086 uses=1
+   seed 1 cand 4: l0=-1.04 c(1)=-0.435 min bar=+0.086 uses=1
+   seed 1 cand 5: l0=-0.84 c(1)=-0.281 min bar=+0.086 uses=1
+   seed 1 cand 6: l0=-0.38 c(1)=+0.019 min bar=+0.086 uses=1
+   seed 2 cand 3: l0=-0.99 c(1)=-0.498 min bar=+0.124 uses=1
+   seed 2 cand 4: l0=-0.46 c(1)=+0.044 min bar=+0.124 uses=1
+   seed 2 cand 5: l0=-0.48 c(1)=-0.055 min bar=+0.124 uses=1
+   seed 2 cand 6: l0=-1.04 c(1)=-0.478 min bar=+0.124 uses=1

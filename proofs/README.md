@@ -1,11 +1,13 @@
 # Proofs: hedonic expansionism toy model
 
-Each file has the same sections: Setup, Assumptions, Statement, Proof, Numerical check, Status/limits. The source is the model write-up (see ../docs/). The scripts are in `../model/` and their outputs in `../results/`. All parameters are invented, so read magnitudes as illustrations.
+Each file has the same sections: Setup, Assumptions, Statement, Proof, Numerical check, Status/limits. The source is the model write-up (see ../docs/). The scripts are in `../model/` and their outputs in `../results/`; F1's numerical check is [`../model/hx_f1_check.py`](../model/hx_f1_check.py). All parameters are invented, so read magnitudes as illustrations.
 
 **Status key:** **proved** (derivation in the file); **proved + simulated** (derivation, plus a script confirms it); **simulated** (numerical only); **open** (not established).
 
 | Result | Status | One-line statement | File |
 | --- | --- | --- | --- |
+| F1 leave-rule exclusion | proved + simulated | A candidate is used once only if the bar $\min(E, \text{best other})$ stays $\ge \ell_0 + A'_K(1-e^{-2/\sigma_K})$; no late use while it is $\ge \ell_0 + A'_K$ | [F1_leave_rule.md](F1_leave_rule.md) |
+| F1 committed returns | proved (necessity) + simulated | After $N$ tries the candidate can beat $E$ iff $N \ge \max(1, \lfloor\sigma_K\ln(A'_K/(A'_K-(E-\ell_0)))\rfloor)$; never if $E-\ell_0 \ge A'_K$ | [F1_leave_rule.md](F1_leave_rule.md) |
 | P1 no expansion | proved + simulated | With fixed sources: depleting → 0, renewing → $\ell h^* u > 0$, skill-slope → $c h^* u$ (gains iff $c h^* > \ell_0 h_0$) | [P1_no_expansion.md](P1_no_expansion.md) |
 | P1 slow recovery | proved | Novelty settles at $m^* = \varepsilon(1-u)/(\beta u + \varepsilon(1-u)) > 0$; permanent loss only if $\varepsilon = 0$ or $u = 1$ | [P1_no_expansion.md](P1_no_expansion.md) |
 | P2 breadth bounded | proved + simulated | $P^*(n) = T\ell h^*(T/n) \uparrow T\ell$; for $T=1$, marginal gain $= \ell\kappa/((n+\kappa)(n-1+\kappa))$ | [P2_breadth_bounded.md](P2_breadth_bounded.md) |
@@ -44,3 +46,4 @@ Each is explained in its file.
 - P7: $s^*$ is an expected value and a lower bound; the lock condition must use the alternatives' full cached value.
 - S1: needs $\kappa \le 1$.
 - S3: the early ratio is compressed and shifted down, not centered.
+- F1: "below average by definition" is too strong; exclusion needs the average to stay above $\ell_0 + \beta_K$, and in poor habitats it often doesn't.
