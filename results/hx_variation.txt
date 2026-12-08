@@ -1,0 +1,138 @@
+Regrowth by variation: replaying one item versus sampling new items from a liked region.
+Invented parameters: RHO=0.3, EPS=0.005, A_SAT=0.157434, SLOW=0.2, W=0.4, Q=1, LPK=1.3, LB=0.3, GAP=3, H=2000, BETA_Q=0.5, PN=0.5, MENU=6, MKT=0.75, NCAT=6, SC=1, TAU=0.5, K_BR=2, L0B=-0.6, BUMP=1, AW=0.15, WL=0.3, OUT=0.3, N_TRY=12, H_BR=1000
+Feature space DIM=2; 8 seeds per cell; pleasure = mean value per use, second half.
+Liking peak net 1.00; liked region (L > 0) radius 1.71 (Q=1.0); kernel W=0.4
+
+Q1. Replay vs region at the same spacing: pleasure per use by spread s (in units of W)
+    s = 0 is replay (one exact item). Rows: rest slots between uses (GAP).
+    gap | s=0    s=0.25 s=0.5  s=0.75 s=1    s=1.5  s=2    s=3    s=4    s=6    | best s/W  best/replay  s*/Q
+      0 | +0.085 +0.096 +0.128 +0.170 +0.205 +0.230 +0.205 +0.097 -0.007 -0.136 |   1.5      2.70x     0.60
+      1 | +0.178 +0.195 +0.240 +0.290 +0.324 +0.329 +0.277 +0.132 +0.011 -0.128 |   1.5      1.84x     0.60
+      3 | +0.315 +0.336 +0.383 +0.425 +0.444 +0.413 +0.335 +0.159 +0.025 -0.125 |   1        1.41x     0.40
+      7 | +0.473 +0.491 +0.526 +0.547 +0.544 +0.478 +0.377 +0.177 +0.032 -0.127 |   0.75     1.16x     0.30
+     15 | +0.612 +0.623 +0.639 +0.636 +0.609 +0.509 +0.389 +0.179 +0.035 -0.118 |   0.5      1.04x     0.20
+    Share of uses disliked (L<0) at GAP=3 by spread: s=0:0% s=0.25:0% s=0.5:0% s=0.75:0% s=1:0% s=1.5:2% s=2:10% s=3:35% s=4:57% s=6:78%
+
+ Q1b. Kernel width W relative to liking width Q (GAP=3): best spread and gain over replay
+    W/Q=0.1 : replay +0.315  best region +0.688 at s=3W (s*/Q=0.30)  gain +0.373 (+118%)
+    W/Q=0.2 : replay +0.315  best region +0.580 at s=1.5W (s*/Q=0.30)  gain +0.265 (+84%)
+    W/Q=0.4 : replay +0.315  best region +0.444 at s=1W (s*/Q=0.40)  gain +0.128 (+41%)
+    W/Q=0.7 : replay +0.315  best region +0.342 at s=0.5W (s*/Q=0.35)  gain +0.027 (+9%)
+    W/Q=1   : replay +0.315  best region +0.315 at s=0W (s*/Q=0.00)  gain +0.000 (+0%)
+    W/Q=1.5 : replay +0.315  best region +0.315 at s=0W (s*/Q=0.00)  gain +0.000 (+0%)
+
+ Q1c. Which satiation drives the gain (GAP=3, s=W vs replay)
+    both fast and slow           replay +0.315  region(s=W) +0.444  gain +0.129
+    fast only (SLOW=0)           replay +0.816  region(s=W) +0.696  gain -0.120
+    slow only (fast trace off)   replay +0.386  region(s=W) +0.524  gain +0.137
+
+ Q1d. Taste grammar (GR=0.7): isotropic spread vs spread along the liked ellipse, GAP=3
+    s=0.5W: isotropic +0.364 (disliked 0%)  aligned +0.377 (disliked 0%)
+    s=1W: isotropic +0.374 (disliked 2%)  aligned +0.425 (disliked 0%)
+    s=1.5W: isotropic +0.301 (disliked 13%)  aligned +0.394 (disliked 2%)
+    s=2W: isotropic +0.205 (disliked 27%)  aligned +0.319 (disliked 10%)
+    s=3W: isotropic +0.042 (disliked 53%)  aligned +0.152 (disliked 35%)
+    replay under grammar: +0.315
+
+Q2. Grain G: kernel W/G, liking width Q/G^BETA_Q. GAP=3.
+    fixed market = random items from N(c, (MKT*Q)^2) in fixed feature units; best spread = expert targets the best s;
+    choose = best of MENU market items, judged with perception noise PN*W/G
+   BETA_Q=0.0
+    G=0.5 W=0.80 Q=1.00 | fixed market +0.262 disliked   7% | best spread +0.326 at s=0.5W, replay +0.315 | choose +0.324 disliked   0%
+    G=1   W=0.40 Q=1.00 | fixed market +0.356 disliked   7% | best spread +0.444 at s=1W, replay +0.315 | choose +0.449 disliked   0%
+    G=2   W=0.20 Q=1.00 | fixed market +0.417 disliked   7% | best spread +0.580 at s=1.5W, replay +0.315 | choose +0.594 disliked   0%
+    G=4   W=0.10 Q=1.00 | fixed market +0.439 disliked   7% | best spread +0.688 at s=3W, replay +0.315 | choose +0.689 disliked   0%
+   BETA_Q=0.5  (default)
+    G=0.5 W=0.80 Q=1.41 | fixed market +0.368 disliked   1% | best spread +0.376 at s=0.75W, replay +0.315 | choose +0.374 disliked   0%
+    G=1   W=0.40 Q=1.00 | fixed market +0.356 disliked   7% | best spread +0.444 at s=1W, replay +0.315 | choose +0.449 disliked   0%
+    G=2   W=0.20 Q=0.71 | fixed market +0.235 disliked  26% | best spread +0.515 at s=1.5W, replay +0.315 | choose +0.514 disliked   0%
+    G=4   W=0.10 Q=0.50 | fixed market +0.064 disliked  52% | best spread +0.580 at s=1.5W, replay +0.315 | choose +0.488 disliked   2%
+   BETA_Q=1.0
+    G=0.5 W=0.80 Q=2.00 | fixed market +0.442 disliked   0% | best spread +0.444 at s=1W, replay +0.315 | choose +0.442 disliked   0%
+    G=1   W=0.40 Q=1.00 | fixed market +0.356 disliked   7% | best spread +0.444 at s=1W, replay +0.315 | choose +0.449 disliked   0%
+    G=2   W=0.20 Q=0.50 | fixed market +0.054 disliked  52% | best spread +0.444 at s=1W, replay +0.315 | choose +0.400 disliked   3%
+    G=4   W=0.10 Q=0.25 | fixed market -0.180 disliked  84% | best spread +0.444 at s=1W, replay +0.315 | choose +0.137 disliked  39%
+
+Q3. Category scent: 6 categories, centers scattered SC=1.0Q around c; one new item per category each use; GAP=3
+    TAU (within-category scatter, units of Q) | feature  category  random | scent loss (feature-category)/(feature-random)
+    TAU=0                                      | +0.341   +0.341   +0.183 |    0%
+    TAU=0.1                                    | +0.360   +0.352   +0.187 |    5%
+    TAU=0.25                                   | +0.410   +0.390   +0.192 |    9%
+    TAU=0.5                                    | +0.437   +0.397   +0.171 |   15%
+    TAU=0.75                                   | +0.426   +0.323   +0.122 |   34%
+    TAU=1                                      | +0.405   +0.219   +0.067 |   55%
+    TAU=1.5                                    | +0.343   +0.042   -0.034 |   80%
+    (at TAU=0 a category is one point; the feature forager still sees with noise PN*W)
+
+Q4. Acquisition (finding 13): hx_acquired_taste stream, l0=-0.6, new item each exposure
+    exposures until liking > 0 | liking at exposure 30 ; by spread s (units of W=0.4)
+    K=0.5 gap=0:  s=0W:  inf | -0.23   s=1W:    3 | +0.06   s=2W:    3 | +0.19
+    K=0.5 gap=1:  s=0W:    4 | -0.14   s=1W:    3 | +0.11   s=2W:    3 | +0.21
+    K=0.5 gap=3:  s=0W:    3 | -0.07   s=1W:    3 | +0.14   s=2W:    3 | +0.23
+    K=2   gap=0:  s=0W:    2 | +0.62   s=1W:    2 | +1.02   s=2W:    2 | +1.18
+    K=2   gap=1:  s=0W:    2 | +0.75   s=1W:    2 | +1.08   s=2W:    2 | +1.20
+    K=2   gap=3:  s=0W:    2 | +0.86   s=1W:    2 | +1.12   s=2W:    2 | +1.22
+    K=6   gap=0:  s=0W:    3 | +1.37   s=1W:    3 | +1.63   s=2W:    3 | +1.72
+    K=6   gap=1:  s=0W:    3 | +1.46   s=1W:    3 | +1.66   s=2W:    3 | +1.73
+    K=6   gap=3:  s=0W:    3 | +1.53   s=1W:    3 | +1.69   s=2W:    3 | +1.74
+    (a_K = a0/(1+K): complex tastes satiate slowly, so variation has little to undo)
+
+Q5. Bridges into acquired tastes: a region that starts disliked (baseline l0=-0.6, K=2), familiar alternative worth OUT=0.3
+    liked = share of the region liked at the end (no bonus); use = share of offers taken in the region (second half); gain = value per offer above OUT
+ Q5a. Foothold: one liked anchor (bump +1.0, width 0.15Q) at distance dA from the center; learning generalizes with width WL
+    uniform = same region-average liking, no anchor. A = leave rule, B = committed returns
+    dA=0  Q  foothold A: liked  33% use 100% gain +1.33 | uniform A: liked   0% use   0% gain +0.00
+    dA=0.5Q  foothold A: liked  31% use 100% gain +1.33 | uniform A: liked   0% use   0% gain +0.00
+    dA=1  Q  foothold A: liked  20% use 100% gain +1.33 | uniform A: liked   0% use   0% gain +0.00
+    dA=1.5Q  foothold A: liked  12% use 100% gain +1.33 | uniform A: liked   0% use   0% gain +0.00
+    dA=2  Q  foothold A: liked   6% use 100% gain +1.33 | uniform A: liked   0% use   0% gain +0.00
+    uniform B (12 committed tries): liked  66% use  99% gain +0.76
+    foothold B (12 committed tries): liked  35% use 100% gain +1.33
+    learning width WL (dA=0.5Q):
+      WL=0.1 Q foothold A: liked   1% use 100% gain +1.33
+      WL=0.2 Q foothold A: liked  12% use 100% gain +1.33
+      WL=0.3 Q foothold A: liked  31% use 100% gain +1.33
+      WL=0.5 Q foothold A: liked  66% use 100% gain +1.33
+      WL=0.75Q foothold A: liked  92% use 100% gain +1.33
+      WL=1   Q foothold A: liked  99% use 100% gain +1.33
+    (the leave rule keeps replaying the anchor: it stays the best option, so the region is learned only as far as learning spreads from it)
+ Q5b. Secondary reward b per use (caffeine, alcohol, company), uniform region, leave rule A
+    first-try threshold (closed form): constant b* = OUT - l0 - G1 = 0.515; fading b(1 - G/A) needs b* = 0.648
+    b=0.25 constant: liked   0% use   0% gain +0.00 | fading: liked   0% use   0% gain +0.00
+    b=0.4  constant: liked   0% use   0% gain +0.00 | fading: liked   0% use   0% gain +0.00
+    b=0.45 constant: liked   0% use   0% gain +0.00 | fading: liked   0% use   0% gain +0.00
+    b=0.5  constant: liked  66% use 100% gain +1.29 | fading: liked   0% use   0% gain +0.00
+    b=0.55 constant: liked  66% use 100% gain +1.34 | fading: liked   0% use   0% gain +0.00
+    b=0.6  constant: liked  66% use 100% gain +1.39 | fading: liked   0% use   0% gain +0.00
+    b=0.7  constant: liked  66% use 100% gain +1.49 | fading: liked  68% use 100% gain +0.82
+    b=0.8  constant: liked  66% use 100% gain +1.59 | fading: liked  68% use 100% gain +0.82
+    b=1    constant: liked  66% use 100% gain +1.79 | fading: liked  69% use 100% gain +0.83
+    (gain includes the bonus while it lasts)
+ Q5c. Same question in hx_foraging (unchanged; constant bonus added to the 4 candidates, 20 seeds)
+    acquired = taste itself liked (true l0 + learned gain > 0) and still in the diet
+    b=0    A acquired 0.05/4 late +0.473 | B acquired 2.80/4 late +1.131
+    b=0.2  A acquired 0.20/4 late +0.546 | B acquired 2.95/4 late +1.304
+    b=0.4  A acquired 0.50/4 late +0.643 | B acquired 3.00/4 late +1.495
+    b=0.6  A acquired 1.00/4 late +0.884 | B acquired 3.05/4 late +1.698
+    b=0.8  A acquired 1.25/4 late +1.095 | B acquired 3.05/4 late +1.896
+    b=1    A acquired 1.55/4 late +1.420 | B acquired 3.05/4 late +2.096
+    b=1.2  A acquired 1.90/4 late +1.896 | B acquired 3.05/4 late +2.296
+
+Robustness: invented parameters redrawn log-uniformly within 3x (hx_stats.sweep), 40 worlds, effect per world = mean over 4 seeds (2 for Q5)
+   Redrawn: A_SAT, SLOW, W, LPK, LB, GAP, H, BETA_Q, PN, MENU, MKT, NCAT, SC, TAU, RHO, EPS, K_BR, L0B, BUMP, AW, WL, OUT, N_TRY, H_BR
+   region (s=W) beats replay at the same spacing        median +0.009, middle half -0.132 to +0.152, holds (>0) in 52% of 40 worlds, ties (=0) 0%
+   best spread is interior (beats replay and s=6W)      median +0.027, middle half +0.004 to +0.396, holds (>0) in 80% of 40 worlds, ties (=0) 20%
+   region's gain over replay larger at gap 1 than 15    median +0.099, middle half +0.025 to +0.209, holds (>0) in 80% of 40 worlds, ties (=0) 0%
+   fast-only satiation: region (s=W) beats replay       median -0.059, middle half -0.241 to +0.009, holds (>0) in 32% of 40 worlds, ties (=0) 0%
+   grain x2 raises pleasure at best spread              median +0.024, middle half +0.004 to +0.062, holds (>0) in 80% of 40 worlds, ties (=0) 20%
+   grain x2 raises pleasure when choosing from menu     median +0.019, middle half -0.041 to +0.085, holds (>0) in 68% of 40 worlds, ties (=0) 0%
+   grain x2 raises disliked share at fixed market       median +0.113, middle half +0.006 to +0.230, holds (>0) in 80% of 40 worlds, ties (=0) 20%
+   grain x2 raises pleasure at fixed market             median -0.133, middle half -0.238 to -0.054, holds (>0) in 8% of 40 worlds, ties (=0) 0%
+   feature choice beats category choice                 median +0.035, middle half +0.010 to +0.144, holds (>0) in 88% of 40 worlds, ties (=0) 0%
+   category choice beats random                         median +0.129, middle half +0.052 to +0.226, holds (>0) in 98% of 40 worlds, ties (=0) 0%
+   foothold: leave rule likes more of region than uniform median +0.085, middle half +0.000 to +0.498, holds (>0) in 72% of 40 worlds, ties (=0) 25%
+   foothold: anchor at center beats anchor at 1.5Q      median +0.053, middle half +0.000 to +0.204, holds (>0) in 72% of 40 worlds, ties (=0) 28%
+   foothold: learning width x2 raises share liked       median +0.127, middle half +0.000 to +0.412, holds (>0) in 60% of 40 worlds, ties (=0) 40%
+   committed returns (uniform) beat foothold leave rule median +0.052, middle half -0.013 to +0.233, holds (>0) in 60% of 40 worlds, ties (=0) 10%
+   constant bonus 1.2 b* gets leave rule to like region median +0.647, middle half +0.336 to +0.938, holds (>0) in 92% of 40 worlds, ties (=0) 8%
+   bonus 1.2 b* acquires more than 0.8 b* (threshold)   median +0.603, middle half +0.170 to +0.783, holds (>0) in 80% of 40 worlds, ties (=0) 20%

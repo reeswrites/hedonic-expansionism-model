@@ -1,0 +1,108 @@
+A forager that learns how much a source can grow: does it rediscover "return past the leave point"?
+Acquired-taste fit reused: A1=3.00 s1=1.46 a0=0.157
+hx_foraging parameters (unchanged): RHO=0.3, EPS=0.005, H=3000, EMA=0.02, SW=0.1, N_TRY=12, GAP=4, P0=0.6, C0=0.8, SG=0.5, A_FEED=0.05, PI=0.5, SAL=1.6, SENS=0.2, ETA=0.5, WDECAY=0.1, FAM_L0=0.3, FAM_K=0.5, CAND_K=6, CAND_L0=0.6
+New parameters for D [assumed]: DISC=0.001, NOISE=0.2, PRIOR_K=6, PRIOR_SD=1, L0_SD=1 ; K grid 0.1-100 (36 pts), look-ahead cap 600 uses
+Check: D's loop with its additions off reproduces hx_foraging.run('A') exactly: yes
+Habitat as hx_foraging: 3 familiar + 4 complex candidates, 20 seeds
+'uses/cand' = mean uses per candidate over the horizon; 'below avg' = uses before the candidate's value (before switch cost) first reached the habitat average E, i.e. how long the forager persisted through the not-yet-liked phase (B persists up to N_TRY=12 uses by design); 'stopped after <=1 try' = share of candidates D first declined to return to after only its sampling try
+
+1. No feed, calm forager (s=0); means over seeds
+  A leave rule (oracle)  acquired 0.05/4  pleasure +0.481  late +0.473  feed   0%
+  B return N times       acquired 2.80/4  pleasure +1.130  late +1.131  feed   0%
+  C continue-prob        acquired 1.25/4  pleasure +0.760  late +0.742  feed   0%
+  D* knows K, l0         acquired 3.65/4  pleasure +1.266  late +1.261  feed   0%  uses/cand   726, below avg  3.6  stopped after <=1 try   0%
+  D learns (Bayes)       acquired 3.65/4  pleasure +1.263  late +1.258  feed   0%  uses/cand   727, below avg  3.6  stopped after <=1 try   0%
+  D+ info upper bnd      acquired 3.65/4  pleasure +1.263  late +1.258  feed   0%  uses/cand   728, below avg  3.6  stopped after <=1 try   0%
+  D - A, acquired: +3.600 ± 0.112 (SE, 20 paired seeds)
+  D - A, long-run pleasure: +0.785 ± 0.051 (SE, 20 paired seeds)
+  D - B, acquired: +0.850 ± 0.131 (SE, 20 paired seeds)
+  D - B, long-run pleasure: +0.128 ± 0.024 (SE, 20 paired seeds)
+  D* - A, acquired: +3.600 ± 0.112 (SE, 20 paired seeds)
+  D* - A, long-run pleasure: +0.788 ± 0.049 (SE, 20 paired seeds)
+  D+ - D, acquired: +0.000 ± 0.073 (SE, 20 paired seeds)
+  D+ - D, long-run pleasure: -0.000 ± 0.002 (SE, 20 paired seeds)
+  seed 0, D: candidate K=4.0 6.2 3.9 4.4  l0=-0.87 -0.37 -0.32 -1.04  uses=361 1272 962 19  first stopped committing after (tries; -1 never)=27 1269 52 19
+
+2. What would stop D from returning? One knob at a time (no feed, calm); B for reference: acquired 2.80, late +1.131
+  prior median complexity (pessimism) (PRIOR_K):
+   PRIOR_K=0.3     D acquired 0.35 late +0.546 below-avg returns   1.1 stopped<=1  86% | D+ acquired 3.30 late +1.186 stopped<=1   8%
+   PRIOR_K=0.5     D acquired 0.55 late +0.619 below-avg returns   1.1 stopped<=1  79% | D+ acquired 3.65 late +1.257 stopped<=1   0%
+   PRIOR_K=1       D acquired 1.40 late +0.844 below-avg returns   1.6 stopped<=1  48% | D+ acquired 3.65 late +1.257 stopped<=1   0%
+   PRIOR_K=2       D acquired 2.70 late +1.105 below-avg returns   2.8 stopped<=1  15% | D+ acquired 3.65 late +1.259 stopped<=1   0%
+   PRIOR_K=6       D acquired 3.65 late +1.258 below-avg returns   3.6 stopped<=1   0% | D+ acquired 3.65 late +1.258 stopped<=1   0%
+   PRIOR_K=18      D acquired 3.70 late +1.259 below-avg returns   3.6 stopped<=1   0% | D+ acquired 3.65 late +1.258 stopped<=1   0%
+  prior sd of log K (calibrated median 6) (PRIOR_SD):
+   PRIOR_SD=0.25    D acquired 3.75 late +1.258 below-avg returns   3.6 stopped<=1   0% | D+ acquired 3.75 late +1.258 stopped<=1   0%
+   PRIOR_SD=0.5     D acquired 3.70 late +1.260 below-avg returns   3.6 stopped<=1   0% | D+ acquired 3.65 late +1.258 stopped<=1   0%
+   PRIOR_SD=1       D acquired 3.65 late +1.258 below-avg returns   3.6 stopped<=1   0% | D+ acquired 3.65 late +1.258 stopped<=1   0%
+   PRIOR_SD=2       D acquired 3.55 late +1.249 below-avg returns   3.6 stopped<=1   0% | D+ acquired 3.65 late +1.258 stopped<=1   0%
+  noise in reading experienced value (NOISE):
+   NOISE=0       D acquired 3.65 late +1.262 below-avg returns   3.6 stopped<=1   0%
+   NOISE=0.2     D acquired 3.65 late +1.258 below-avg returns   3.6 stopped<=1   0%
+   NOISE=0.5     D acquired 3.55 late +1.249 below-avg returns   3.5 stopped<=1   1%
+   NOISE=1       D acquired 3.25 late +1.207 below-avg returns   3.5 stopped<=1   1%
+   NOISE=2       D acquired 3.10 late +1.145 below-avg returns   3.6 stopped<=1   0%
+  discounting 1 - delta per slot (DISC):
+   DISC=0.0001  D acquired 3.65 late +1.259 below-avg returns   3.6 stopped<=1   0%
+   DISC=0.001   D acquired 3.65 late +1.258 below-avg returns   3.6 stopped<=1   0%
+   DISC=0.003   D acquired 3.65 late +1.260 below-avg returns   3.6 stopped<=1   0%
+   DISC=0.01    D acquired 3.55 late +1.254 below-avg returns   3.5 stopped<=1   1%
+   DISC=0.03    D acquired 2.40 late +1.085 below-avg returns   2.2 stopped<=1  29%
+  pessimistic prior (PRIOR_K=1) with noise:
+   NOISE=0    D acquired 1.55 late +0.860 stopped<=1  49%
+   NOISE=0.2  D acquired 1.40 late +0.844 stopped<=1  48%
+   NOISE=0.5  D acquired 1.25 late +0.798 stopped<=1  31%
+   NOISE=1    D acquired 1.40 late +0.794 stopped<=1  25%
+  pessimistic prior (PRIOR_K=1) with impatience:
+   DISC=0.0003 D acquired 1.40 late +0.844 stopped<=1  48%
+   DISC=0.001  D acquired 1.40 late +0.844 stopped<=1  48%
+   DISC=0.003  D acquired 1.40 late +0.844 stopped<=1  48%
+   DISC=0.01   D acquired 1.25 late +0.790 stopped<=1  50%
+  candidates that may never be worth it: mean initial dislike CAND_L0 (default 0.6); B returns regardless
+   CAND_L0=0.6: liked under B 4.00 | A 0.05 +0.473 | B 2.80 +1.131 | D* 3.65 +1.261 | D 3.65 +1.258   (acquired, late)
+   CAND_L0=1.5: liked under B 2.40 | A 0.00 +0.326 | B 0.30 +0.412 | D* 2.10 +0.783 | D 1.95 +0.776   (acquired, late)
+   CAND_L0=2.5: liked under B 1.20 | A 0.00 +0.326 | B 0.00 +0.320 | D* 1.35 +0.599 | D 1.15 +0.592   (acquired, late)
+   CAND_L0=3.5: liked under B 0.70 | A 0.00 +0.326 | B 0.00 +0.320 | D* 0.75 +0.494 | D 0.75 +0.490   (acquired, late)
+  habitat richness FAM_L0 (familiar baseline liking):
+   FAM_L0=-0.6: A 1.35 +0.342 | B 3.05 +1.096 | D* 3.75 +1.240 | D 3.80 +1.240   (acquired, late)
+   FAM_L0=-0.3: A 0.90 +0.224 | B 3.05 +1.097 | D* 3.75 +1.240 | D 3.75 +1.239   (acquired, late)
+   FAM_L0=+0.0: A 0.35 +0.284 | B 2.95 +1.094 | D* 3.75 +1.241 | D 3.75 +1.240   (acquired, late)
+   FAM_L0=+0.3: A 0.05 +0.473 | B 2.80 +1.131 | D* 3.65 +1.261 | D 3.65 +1.258   (acquired, late)
+   FAM_L0=+0.6: A 0.00 +0.707 | B 1.35 +1.017 | D* 3.50 +1.328 | D 3.50 +1.320   (acquired, late)
+
+3. Realistic feed (hx_foraging default 'wanted': adapts, half the time chosen by an inflated urge)
+  default habitat (FAM_L0=+0.3)
+   feed none: A 0.05 +0.473  0% | B 2.80 +1.131  0% | C 1.25 +0.742  0% | D* 3.65 +1.261  0% | D 3.65 +1.258  0%   (acquired, late, feed share)
+   feed  1.0: A 0.00 +0.507 12% | B 2.80 +1.131  0% | C 1.45 +0.781  4% | D* 3.65 +1.261  0% | D 3.60 +1.257  0%   (acquired, late, feed share)
+   feed  2.4: A 0.00 +0.555 27% | B 2.65 +1.128 14% | C 1.30 +0.817 20% | D* 3.65 +1.299  9% | D 3.50 +1.289  9%   (acquired, late, feed share)
+  poor habitat (FAM_L0=-0.3)
+   feed none: A 0.90 +0.224  0% | B 3.05 +1.097  0% | C 1.30 +0.342  0% | D* 3.75 +1.240  0% | D 3.75 +1.239  0%   (acquired, late, feed share)
+   feed  1.0: A 0.65 +0.290 28% | B 3.05 +1.098  0% | C 1.50 +0.517 18% | D* 3.75 +1.241  0% | D 3.75 +1.240  0%   (acquired, late, feed share)
+   feed  2.4: A 0.35 +0.247 46% | B 2.85 +1.150 13% | C 1.45 +0.608 29% | D* 3.65 +1.288  9% | D 3.65 +1.285  9%   (acquired, late, feed share)
+
+4. Distress s (learned gain x(1 - SG s); D knows its own distress)
+  feed none:
+   s=0.00  acquired A 0.05 B 2.80 C 1.25 D 3.65 | late A +0.473 B +1.131 C +0.742 D +1.258 | D-A late +0.785  B-A +0.657
+   s=0.25  acquired A 0.05 B 2.60 C 0.40 D 3.50 | late A +0.397 B +0.936 C +0.513 D +1.040 | D-A late +0.642  B-A +0.538
+   s=0.50  acquired A 0.05 B 1.70 C 0.05 D 3.10 | late A +0.338 B +0.651 C +0.347 D +0.818 | D-A late +0.480  B-A +0.313
+   s=0.75  acquired A 0.00 B 0.55 C 0.00 D 2.50 | late A +0.333 B +0.419 C +0.333 D +0.636 | D-A late +0.303  B-A +0.086
+  feed 1.0:
+   s=0.00  acquired A 0.00 B 2.80 C 1.45 D 3.60 | late A +0.507 B +1.131 C +0.781 D +1.257 | D-A late +0.751  B-A +0.624
+   s=0.25  acquired A 0.00 B 2.55 C 0.50 D 3.45 | late A +0.465 B +0.935 C +0.555 D +1.032 | D-A late +0.567  B-A +0.469
+   s=0.50  acquired A 0.00 B 1.95 C 0.10 D 3.10 | late A +0.412 B +0.682 C +0.420 D +0.819 | D-A late +0.407  B-A +0.270
+   s=0.75  acquired A 0.00 B 0.75 C 0.00 D 2.50 | late A +0.352 B +0.445 C +0.353 D +0.641 | D-A late +0.289  B-A +0.092
+
+5. Robustness: hx_foraging's invented parameters AND D's (PD) redrawn log-uniformly within 3x; effect per world = mean over 4 seeds; feed = wanted
+   Redrawn: H, EMA, SW, N_TRY, GAP, SG, A_FEED, PI, SAL, SENS, ETA, WDECAY, FAM_L0, FAM_K, CAND_K, CAND_L0, RHO, EPS, DISC, NOISE, PRIOR_K, PRIOR_SD, L0_SD (acquired-taste fit and K grid held fixed)
+   D acquires more than A (no feed)                         median +2.375, middle half +2.000 to +3.250, holds (>0) in 100% of 40 worlds, ties (=0) 0%
+   D long-run pleasure > A (no feed)                        median +0.597, middle half +0.329 to +0.977, holds (>0) in 100% of 40 worlds, ties (=0) 0%
+   D long-run pleasure > A (feed F=1.0)                     median +0.589, middle half +0.328 to +0.951, holds (>0) in 100% of 40 worlds, ties (=0) 0%
+   poor habitat: D long-run pleasure > A (feed F=1.0)       median +0.802, middle half +0.479 to +1.241, holds (>0) in 100% of 40 worlds, ties (=0) 0%
+   D acquires at least as much as B (no feed; >= counts)    median +0.250, middle half +0.000 to +0.813, holds (>0) in 82% of 40 worlds, ties (=0) 0%
+   D long-run pleasure > B (no feed)                        median +0.013, middle half -0.006 to +0.218, holds (>0) in 62% of 40 worlds, ties (=0) 0%
+   D matches B's acquisitions within 0.5 of 4 (no feed)     median +0.125, middle half -0.312 to +0.312, holds (>0) in 50% of 40 worlds, ties (=0) 15%
+   D* (knows K, l0) acquires more than A (no feed)          median +2.250, middle half +2.000 to +3.250, holds (>0) in 100% of 40 worlds, ties (=0) 0%
+   prior 6x more pessimistic cuts D's acquisitions          median +1.125, middle half +0.250 to +2.000, holds (>0) in 92% of 40 worlds, ties (=0) 8%
+   6x-pessimistic prior: D still acquires more than A       median +1.500, middle half +0.250 to +2.000, holds (>0) in 88% of 40 worlds, ties (=0) 12%
+   distress s=0.5 shrinks D's long-run edge over A          median +0.200, middle half +0.106 to +0.442, holds (>0) in 98% of 40 worlds, ties (=0) 0%
+   poor habitat: feed F=1.0 cuts D's acquisitions           median +0.000, middle half +0.000 to +0.000, holds (>0) in 18% of 40 worlds, ties (=0) 68%
