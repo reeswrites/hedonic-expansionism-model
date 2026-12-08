@@ -1,0 +1,123 @@
+Search along named axes: is "one axis per session" (Systematizing Art Exploration) a good way to find acquired tastes?
+Acquired-taste fit reused: A1=3.00 s1=1.46 a0=0.157
+Invented parameters: H=3000, EMA=0.02, SW=0.1, GAP=4, FAM_L0=0.3, FAM_K=0.5, U_BASE=-0.3, U_HOME=0.8, W_H=0.8, U_SD=0.3, DENS=1, COUPLE=0.5, BUMP_H=1.6, BUMP_W=0.5, BUMP_RMIN=1, BUMP_RMAX=4, L_NEAR=0.8, SLOPE=0.45, L_SD=0.4, SC_AUD=0.6, SC_MOOD=0.4, SC_PEER=0.4, SC_REACT=-0.3, SC_GEO=0, SC_LIN=-0.2, SC_FORM=0.2, SC_LEVY=0, STEP_AUD=0.25, STEP_MOOD=0.5, STEP_PEER=0.4, JUMP_REACT=1.5, GEO_SCALE=0.7, LIN_STEP=1.2, FORM_STEP=0.45, LINK_LIN=0.5, LINK_FORM=0.3, LEVY_R0=0.3, LEVY_MU=1.2, SESSION_EVERY=100, NB=4, C_LOOK=2, C_SETUP=2, NOTE=1, REC_POOL=16, C_REC=0.25, N_REC=0.2, N_RET=4, RET_TOP=0, N0=3, G_PRIOR=0.3, LOVE=0.5 THETA=0.3 CELL=1.0
+20 seeds per cell (each redraws the landscape); sessions every 100 slots, 4 neighbours each
+
+0. Scent check: correlation of first-exposure liking v1 with eventual liking U among engaged sources,
+   by axis (method: rotate + returns; pooled over seeds; includes the between-place part)
+   Audience   n= 400  corr(v1,U) +0.78  share acquirable (l0<0, U>=0.3) 7%  share easy (l0>=0) 60%
+   Mood       n= 400  corr(v1,U) +0.88  share acquirable (l0<0, U>=0.3) 8%  share easy (l0>=0) 60%
+   Movement   n= 400  corr(v1,U) +0.63  share acquirable (l0<0, U>=0.3) 19%  share easy (l0>=0) 34%
+   Geography  n= 400  corr(v1,U) +0.42  share acquirable (l0<0, U>=0.3) 20%  share easy (l0>=0) 37%
+   Lineage    n= 400  corr(v1,U) +0.38  share acquirable (l0<0, U>=0.3) 30%  share easy (l0>=0) 40%
+   Form       n= 400  corr(v1,U) +0.67  share acquirable (l0<0, U>=0.3) 16%  share easy (l0>=0) 52%
+
+1. Policies at defaults (COUPLE 0.5, DENS 1), each without and with a return schedule for finds
+   acq = LIKED acquired tastes (old = hx_foraging metric); cover = MAP-Elites cells holding a LIKED source;
+   found = acquirable sources engaged / engaged; dead = search share; ret = scheduled-return share
+  fixed_Audience          acq  1.35 (old  3.85) easy 45.20 | cover  27.1 (acq  1.2) | found  10.4/ 120 | dead  10% ret   0% cost/acq  472.5 | pl +1.013 late +1.172
+  fixed_Audience     ret  acq  6.75 (old  7.60) easy 50.60 | cover  30.6 (acq  5.9) | found  11.6/ 120 | dead  10% ret  16% cost/acq   74.5 | pl +0.865 late +1.013
+  fixed_Mood              acq  1.10 (old  3.65) easy 47.95 | cover   5.5 (acq  0.9) | found   8.9/ 120 | dead  10% ret   0% cost/acq  487.2 | pl +0.882 late +0.941
+  fixed_Mood         ret  acq  6.05 (old  6.55) easy 54.35 | cover   6.2 (acq  3.6) | found  10.2/ 120 | dead  10% ret  16% cost/acq   81.4 | pl +0.799 late +0.868
+  fixed_Movement          acq  1.60 (old  5.30) easy 30.00 | cover   7.6 (acq  1.5) | found  20.2/ 120 | dead  10% ret   0% cost/acq  371.0 | pl +0.898 late +1.013
+  fixed_Movement     ret  acq 13.05 (old 14.10) easy 32.65 | cover  10.4 (acq  6.2) | found  25.1/ 120 | dead  10% ret  16% cost/acq   46.3 | pl +0.780 late +0.866
+  fixed_Geography         acq  2.00 (old  4.60) easy 31.05 | cover   7.2 (acq  1.6) | found  25.1/ 120 | dead  10% ret   0% cost/acq  351.4 | pl +0.885 late +0.991
+  fixed_Geography    ret  acq 13.85 (old 16.05) easy 34.45 | cover   9.9 (acq  6.8) | found  31.4/ 120 | dead  10% ret  16% cost/acq   38.0 | pl +0.750 late +0.856
+  fixed_Lineage           acq  4.40 (old  8.35) easy 34.90 | cover   9.4 (acq  3.2) | found  42.8/ 120 | dead  10% ret   0% cost/acq  115.3 | pl +0.858 late +0.938
+  fixed_Lineage      ret  acq 27.25 (old 18.70) easy 35.95 | cover  12.1 (acq  9.8) | found  47.6/ 120 | dead  10% ret  16% cost/acq   15.7 | pl +0.782 late +0.872
+  fixed_Form              acq  3.25 (old  7.75) easy 37.70 | cover  29.4 (acq  3.2) | found  34.5/ 120 | dead  10% ret   0% cost/acq  217.7 | pl +1.030 late +1.150
+  fixed_Form         ret  acq 21.55 (old 16.75) easy 37.80 | cover  43.0 (acq 19.2) | found  37.7/ 120 | dead  10% ret  16% cost/acq   20.8 | pl +0.953 late +1.109
+  rotate                  acq  2.20 (old  5.60) easy 34.90 | cover  20.4 (acq  2.1) | found  24.6/ 120 | dead  10% ret   0% cost/acq  344.8 | pl +0.957 late +1.091
+  rotate             ret  acq 17.05 (old 16.40) easy 36.60 | cover  28.8 (acq 13.2) | found  31.8/ 120 | dead  10% ret  16% cost/acq   27.4 | pl +0.876 late +1.011
+  randmove                acq  2.50 (old  6.30) easy 36.40 | cover  21.6 (acq  2.4) | found  26.9/ 120 | dead  14% ret   0% cost/acq  350.5 | pl +0.966 late +1.080
+  randmove           ret  acq 18.70 (old 17.65) easy 36.90 | cover  32.1 (acq 15.2) | found  33.8/ 120 | dead  14% ret  16% cost/acq   31.5 | pl +0.846 late +0.981
+  levy                    acq  2.70 (old  6.40) easy 33.25 | cover  22.9 (acq  2.5) | found  25.5/ 120 | dead  10% ret   0% cost/acq  280.4 | pl +0.943 late +1.100
+  levy               ret  acq 16.35 (old 17.90) easy 37.15 | cover  34.1 (acq 14.2) | found  33.4/ 120 | dead  10% ret  16% cost/acq   31.2 | pl +0.779 late +0.874
+  rec                     acq  0.25 (old  0.55) easy 75.65 | cover  34.1 (acq  0.2) | found   0.6/ 120 | dead   6% ret   0% cost/acq  540.3 | pl +1.345 late +1.515
+  rec                ret  acq  0.30 (old  0.50) easy 78.35 | cover  34.1 (acq  0.3) | found   0.5/ 120 | dead   6% ret  16% cost/acq  525.2 | pl +1.238 late +1.396
+  method             ret  acq 17.50 (old 16.85) easy 36.95 | cover  29.0 (acq 13.5) | found  32.4/ 120 | dead  11% ret  16% cost/acq   28.9 | pl +0.898 late +1.049
+  fixed_avg          ret  acq 14.75 (old 13.29) easy 40.97 | cover  18.7 (acq  8.6) | found  27.3/ 120 | dead  10% ret  16% cost/acq   46.1 | pl +0.821 late +0.931
+  fixed_avg               acq  2.28 (old  5.58) easy 37.80 | cover  14.4 (acq  1.9) | found  23.7/ 120 | dead  10% ret   0% cost/acq  335.9 | pl +0.928 late +1.034
+  Paired differences (acquired; SE over seeds):
+   method - rotate (no ret)         acq +15.300 ± 1.244 (SE, 20 paired seeds) | late -0.042 ± 0.062 (SE, 20 paired seeds) | cover +8.650 ± 0.955 (SE, 20 paired seeds)
+   method - rec                     acq +17.250 ± 1.407 (SE, 20 paired seeds) | late -0.466 ± 0.113 (SE, 20 paired seeds) | cover -5.100 ± 1.678 (SE, 20 paired seeds)
+   method - rec (ret)               acq +17.200 ± 1.421 (SE, 20 paired seeds) | late -0.346 ± 0.118 (SE, 20 paired seeds) | cover -5.100 ± 1.583 (SE, 20 paired seeds)
+   rotate - fixed_avg (both ret)  acq +2.300 ± 1.051 (SE, 20 paired seeds) | late +0.080 ± 0.051 (SE, 20 paired seeds) | cover +10.083 ± 0.951 (SE, 20 paired seeds)
+   rotate - randmove (both ret)   acq -1.650 ± 1.471 (SE, 20 paired seeds) | late +0.030 ± 0.073 (SE, 20 paired seeds) | cover -3.300 ± 1.152 (SE, 20 paired seeds)
+   levy - rotate (both ret)       acq -0.700 ± 1.275 (SE, 20 paired seeds) | late -0.137 ± 0.053 (SE, 20 paired seeds) | cover +5.350 ± 0.850 (SE, 20 paired seeds)
+   [139s]
+
+2. Which axes pay: one fixed axis forever, with returns, by density of acquirable bumps (DENS = bumps per axis)
+   DENS |        Audience |            Mood |        Movement |       Geography |         Lineage |            Form |       rotate |         levy |          rec
+   0.33 |  7.20 cov 25.3 |  4.70 cov  5.7 |  8.95 cov  9.3 |  9.60 cov  9.2 | 26.35 cov 12.8 | 18.05 cov 36.2 | 14.65 cov 24.6 | 10.90 cov 28.1 |  0.25 cov 35.1
+   1.00 |  6.75 cov 30.6 |  6.05 cov  6.2 | 13.05 cov 10.4 | 13.85 cov  9.9 | 27.25 cov 12.1 | 21.55 cov 43.0 | 17.05 cov 28.8 | 16.35 cov 34.1 |  0.30 cov 34.1
+   3.00 |  6.35 cov 35.5 |  6.50 cov  7.2 | 22.90 cov 13.1 | 16.15 cov 11.2 | 31.15 cov 12.4 | 22.70 cov 49.5 | 18.30 cov 33.2 | 21.20 cov 40.2 |  0.00 cov 34.2
+   (cells: LIKED acquired tastes, then coverage)
+   [223s]
+
+3. Separable vs coupled landscapes (COUPLE = share of bumps that pay only in combination), with returns
+   COUPLE | fixed_avg | best fixed | rotate | randmove |  levy  |  rec   | method (LIKED acquired; coverage in brackets)
+    0.00  | 14.83 (18.5) | 26.80 (12.7) | 17.50 (29.1) | 19.15 (33.1) | 17.10 (31.9) |  0.25 (33.0) | 17.50 (28.9)
+    0.50  | 14.75 (18.7) | 27.25 (12.1) | 17.05 (28.8) | 18.70 (32.1) | 16.35 (34.1) |  0.30 (34.1) | 17.50 (29.0)
+    0.95  | 14.41 (18.6) | 26.80 (12.4) | 15.30 (27.5) | 17.10 (30.4) | 14.80 (31.5) |  0.20 (33.4) | 15.30 (27.5)
+   [333s]
+
+4. Deceptive scent: every axis's scent shifted down by DEC; corr = empirical corr(v1, U) of the method's engaged sources
+   Deception relabels: good sources start lower, so more of them count as 'acquired' (l0 < 0) rather than 'easy'.
+   Total LIKED and late pleasure are the cleaner harm measures. Cells: acquired / total LIKED / late pleasure
+   DEC  |  corr |              rotate |          rotate ret |        randmove ret |                levy |            levy ret |                 rec |                method
+   -0.3 | +0.51 |     2.6/ 39.2/+1.16 |    15.8/ 53.9/+1.05 |    16.4/ 56.5/+0.98 |     2.1/ 37.9/+1.17 |    15.8/ 55.2/+0.96 |     0.0/ 76.4/+1.56 |    15.9/ 54.6/+1.10
+   +0.0 | +0.47 |     2.2/ 37.1/+1.09 |    17.1/ 53.6/+1.01 |    18.7/ 55.6/+0.98 |     2.7/ 36.0/+1.10 |    16.4/ 53.5/+0.87 |     0.2/ 75.9/+1.52 |    17.5/ 54.5/+1.05
+   +0.3 | +0.29 |     3.2/ 34.5/+1.01 |    18.5/ 52.5/+0.97 |    21.5/ 55.3/+0.89 |     2.9/ 34.7/+1.06 |    16.4/ 52.4/+0.85 |     0.1/ 72.8/+1.44 |    18.7/ 53.2/+0.96
+   +0.6 | +0.13 |     3.8/ 34.1/+1.01 |    19.6/ 50.5/+0.92 |    23.7/ 55.3/+0.88 |     2.8/ 34.9/+0.95 |    17.2/ 51.5/+0.79 |     0.3/ 73.4/+1.29 |    20.7/ 51.4/+0.92
+   +0.9 | +0.08 |     4.8/ 33.6/+0.91 |    21.1/ 50.0/+0.87 |    22.4/ 52.0/+0.80 |     3.2/ 36.7/+0.93 |    16.8/ 51.4/+0.74 |     0.7/ 71.3/+1.16 |    20.8/ 50.0/+0.86
+   +1.2 | +0.01 |     5.0/ 33.7/+0.86 |    21.8/ 49.0/+0.86 |    22.6/ 52.4/+0.77 |     3.0/ 36.9/+0.91 |    16.1/ 51.0/+0.73 |     1.4/ 68.7/+1.01 |    22.8/ 49.2/+0.83
+   [495s]
+
+5. Is one axis per session efficient? Rotate (one axis per session) vs randmove (a new axis every probe),
+   both with returns, as the setup cost of switching axes (C_SETUP, dead slots per axis per session) varies
+   C_SETUP   0: rotate acq 17.05 cost/acq  23.5 cov 28.8 | randmove acq 18.45 cost/acq  20.9 cov 31.6 | rotate - randmove -1.400 ± 1.435 (SE, 20 paired seeds)
+   C_SETUP   2: rotate acq 17.05 cost/acq  27.4 cov 28.8 | randmove acq 18.70 cost/acq  31.5 cov 32.1 | rotate - randmove -1.650 ± 1.471 (SE, 20 paired seeds)
+   C_SETUP   6: rotate acq 17.45 cost/acq  34.8 cov 29.0 | randmove acq 18.30 cost/acq  55.3 cov 32.2 | rotate - randmove -0.850 ± 1.682 (SE, 20 paired seeds)
+   [509s]
+
+6. Return schedule length and the forager's prior (method): N_RET returns per find; G_PRIOR = expected growth
+   G_PRIOR 0.0 | N_RET  0: acq  1.70 late +1.025 ret  0% | N_RET  2: acq 13.45 late +1.095 ret  8% | N_RET  4: acq 17.00 late +0.988 ret 16% | N_RET 12: acq 18.50 late +0.646 ret 48%
+   G_PRIOR 0.3 | N_RET  0: acq  2.35 late +1.064 ret  0% | N_RET  2: acq 13.50 late +1.102 ret  8% | N_RET  4: acq 17.50 late +1.049 ret 16% | N_RET 12: acq 19.15 late +0.618 ret 48%
+   G_PRIOR 1.0 | N_RET  0: acq  8.50 late +1.221 ret  0% | N_RET  2: acq 14.20 late +1.111 ret  8% | N_RET  4: acq 17.35 late +0.973 ret 16% | N_RET 12: acq 19.25 late +0.585 ret 48%
+   Who gets the return schedule (method): every find vs only the session's best first impression(s)
+   DEC 0.0 | all: acq 17.50 liked  54.5 late +1.049 | top 1: acq  3.75 liked  38.5 late +1.162 | top 2: acq  5.75 liked  41.9 late +1.055
+   DEC 0.6 | all: acq 20.70 liked  51.4 late +0.917 | top 1: acq  5.35 liked  35.4 late +0.986 | top 2: acq  8.90 liked  39.3 late +0.977
+   [549s]
+
+7. Robustness: invented parameters redrawn log-uniformly within 3x (hx_stats.perturbed), 20 worlds,
+   4 seeds each, the same worlds for every test; THETA, CELL, H and the acquired-taste fit held fixed
+   Redrawn: EMA, SW, GAP, FAM_L0, FAM_K, U_BASE, U_HOME, W_H, U_SD, DENS, COUPLE, BUMP_H, BUMP_W, BUMP_RMIN, BUMP_RMAX, L_NEAR, SLOPE, L_SD, SC_AUD, SC_MOOD, SC_PEER, SC_REACT, SC_GEO, SC_LIN, SC_FORM, SC_LEVY, STEP_AUD, STEP_MOOD, STEP_PEER, JUMP_REACT, GEO_SCALE, LIN_STEP, FORM_STEP, LINK_LIN, LINK_FORM, LEVY_R0, LEVY_MU, SESSION_EVERY, NB, C_LOOK, C_SETUP, NOTE, REC_POOL, C_REC, N_REC, N_RET, RET_TOP, N0, G_PRIOR, LOVE
+   method acquires more than rotate without returns             median +9.625, middle half +1.750 to +14.250, holds (>0) 85%, ties 5%
+   returns raise acquired (levy)                              median +7.000, middle half +2.188 to +12.500, holds (>0) 85%, ties 10%
+   returns raise acquired (rec)                               median +0.375, middle half +0.000 to +9.125, holds (>0) 55%, ties 45%
+   method acquires more than rec                                median +14.125, middle half +5.125 to +28.625, holds (>0) 95%, ties 5%
+   method acquires more than rec with returns                   median +4.375, middle half +0.750 to +13.062, holds (>0) 75%, ties 5%
+   method covers more cells than rec                            median -2.000, middle half -8.875 to +13.562, holds (>0) 45%, ties 0%
+   method late pleasure > rec                                   median -0.794, middle half -1.529 to -0.228, holds (>0) 10%, ties 0%
+   method late pleasure > rotate without returns                median -0.366, middle half -0.580 to -0.141, holds (>0) 10%, ties 0%
+   method whole-life pleasure > rotate without returns          median -0.305, middle half -0.464 to -0.152, holds (>0) 10%, ties 0%
+   returns for top first impression only: fewer acquired      median +9.250, middle half +2.125 to +17.375, holds (>0) 85%, ties 10%
+   rotate (ret) acquires more than mean fixed axis (ret)      median +0.208, middle half -0.135 to +3.625, holds (>0) 65%, ties 5%
+   rotate (ret) acquires at least as many as best fixed axis  median -10.750, middle half -20.312 to -3.812, holds (>0) 5%, ties 0%
+   rotate (ret) acquires more than randmove (ret)             median +0.375, middle half -0.562 to +3.500, holds (>0) 50%, ties 10%
+   rotate (ret) cheaper per acquired than randmove (ret)      median +8.057, middle half +1.579 to +31.372, holds (>0) 85%, ties 0%
+   levy (ret) acquires more than rotate (ret)                 median -0.375, middle half -6.625 to +1.688, holds (>0) 35%, ties 10%
+   sparse (DENS/3): far axes beat local axes                  median +2.917, middle half +0.292 to +9.177, holds (>0) 80%, ties 0%
+   dense (DENS x3): far axes beat local axes                  median +6.271, middle half +1.073 to +14.062, holds (>0) 80%, ties 0%
+   sparse (DENS/3): Geography beats local axes                median -0.188, middle half -6.812 to +1.344, holds (>0) 45%, ties 5%
+   dense (DENS x3): Geography beats local axes                median +1.812, middle half -3.406 to +5.406, holds (>0) 60%, ties 0%
+   coupled landscape cuts rotate's acquired (ret)             median +0.000, middle half -2.125 to +2.250, holds (>0) 45%, ties 15%
+   coupling hurts rotate more than randmove (ret)             median -0.250, middle half -1.062 to +2.750, holds (>0) 40%, ties 5%
+   deception (DEC 0.6) cuts rotate's late pleasure (no returns) median +0.082, middle half +0.031 to +0.284, holds (>0) 80%, ties 0%
+   deception (DEC 0.6) cuts the method's late pleasure              median +0.062, middle half +0.004 to +0.190, holds (>0) 80%, ties 0%
+   deception cuts late pleasure more without returns (rotate vs method) median +0.032, middle half -0.015 to +0.084, holds (>0) 65%, ties 0%
+   deception (DEC 0.6) cuts rotate's total LIKED (no returns) median +6.625, middle half +1.750 to +10.938, holds (>0) 85%, ties 15%
+   deception: method still acquires more than rotate            median +9.750, middle half +3.750 to +17.250, holds (>0) 90%, ties 5%
+   old metric: method acquires more than rotate                 median +6.500, middle half +0.750 to +16.375, holds (>0) 90%, ties 0%
+   [871s]

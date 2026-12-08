@@ -1,0 +1,135 @@
+hx_engagement: does a foothold open a region when learning needs engagement?
+Defaults: RHO=0.3, EPS=0.005, W=0.4, Q=1, GAP=3, MENU=6, K_BR=2, L0B=-0.6, BUMP=1, AW=0.15, WL=0.3, OUT=0.3, H_BR=1000, WI=0.15, WE=0.5, ETA=1, SE=30, XG=1, PASS=0.1, R=0.5, CMAX=2, COST=1, MARGIN=0.5, NLAST=10
+ on a fixed sample of 300 region items, at the end of the run:
+  OLD     hx_variation's share liked: fresh l0_eff + G > 0 (no satiation)
+  LIKED   sustained experienced liking: the value of a use now, with the satiation the forager has
+          built up, > max(0, l0 + MARGIN) (hx_choice_mix's NEW threshold applied per item). Items worn
+          down by replay, or only barely above their start, do not count.
+  inuse   share of seeds where the last NLAST uses of new (non-anchor) items had mean experienced value
+          > max(0, their mean l0 + MARGIN): the forager actually enjoys the region, not just could
+  branch  share of second-half offers taken on new items (not the anchor)
+  LIKED at H/4: the same, a quarter of the way through (speed)
+  gain    value per offer above OUT, second half (gainall: whole run, includes the cost of tries)
+
+0. Legacy check: this model with PASS=1, XG=0, WI=WL, no budget vs hx_variation.bridge (leave rule A)
+   this model, legacy: LIKED  30% (at H/4  21%)  OLD  31%  inuse   0%  branch   0%  gain +1.33 (all +1.39)  tried   0.0  engaged 100%
+   hx_variation.bridge: liked(OLD)  31%  gain +1.33  (should equal OLD above)
+
+1. Foothold vs uniform region, by policy (anchor at u=0.5Q, z=0; s=0)
+   passive   foothold: LIKED   5% (at H/4   1%)  OLD   5%  inuse   0%  branch   0%  gain +1.77 (all +1.48)  tried   0.0  engaged  10%
+             uniform:  LIKED   0% (at H/4   0%)  OLD   0%  inuse   0%  branch   0%  gain +0.00 (all +0.00)  tried   0.0  engaged   0%
+   engaged   foothold: LIKED  63% (at H/4  26%)  OLD  63%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+             uniform:  LIKED   0% (at H/4   0%)  OLD   0%  inuse   0%  branch   0%  gain +0.00 (all +0.00)  tried   0.0  engaged   0%
+   budgeted  foothold: LIKED  67% (at H/4  36%)  OLD  67%  inuse 100%  branch  50%  gain +1.83 (all +1.46)  tried 126.0  engaged  55%
+             uniform:  LIKED  66% (at H/4  32%)  OLD  66%  inuse 100%  branch  99%  gain +1.09 (all +0.72)  tried 223.6  engaged  61%
+
+2. Decomposing 'liked one song, kept returning, found a way in' (foothold, leave rule)
+   engaged returns (default)                    LIKED  63% (at H/4  26%)  OLD  63%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+   passive replay only                          LIKED   5% (at H/4   1%)  OLD   5%  inuse   0%  branch   0%  gain +1.77 (all +1.48)  tried   0.0  engaged  10%
+   exposure counts as engagement (PASS=1)       LIKED  68% (at H/4  48%)  OLD  68%  inuse   0%  branch   0%  gain +2.33 (all +2.27)  tried   0.0  engaged 100%
+   engaged, no structural expertise (XG=0)      LIKED   4% (at H/4   2%)  OLD   4%  inuse   0%  branch   0%  gain +1.33 (all +1.38)  tried   0.0  engaged  55%
+   engaged, XG=0, item learning wide (WI=WL)    LIKED  25% (at H/4  17%)  OLD  26%  inuse   0%  branch   0%  gain +1.33 (all +1.38)  tried   0.0  engaged  55%
+   engaged, expertise only (WI=0.01)            LIKED  63% (at H/4  26%)  OLD  63%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+   engaged, unlimited budget (R=CMAX=1e9)       LIKED  68% (at H/4  48%)  OLD  68%  inuse   0%  branch   0%  gain +2.33 (all +2.27)  tried   0.0  engaged 100%
+   share of the engaged LIKED gain that needs engagement (1 - passive/engaged): 93%
+   share carried by structural expertise (1 - noE/full): 93%
+
+3. Distress s drains the engagement budget (refill R(1-s))
+   s=0   
+     passive   LIKED   5% (at H/4   1%)  OLD   5%  inuse   0%  branch   0%  gain +1.77 (all +1.48)  tried   0.0  engaged  10%
+     engaged   LIKED  63% (at H/4  26%)  OLD  63%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+     budgeted  LIKED  67% (at H/4  36%)  OLD  67%  inuse 100%  branch  50%  gain +1.83 (all +1.46)  tried 126.0  engaged  55%
+   s=0.25
+     passive   LIKED   5% (at H/4   1%)  OLD   5%  inuse   0%  branch   0%  gain +1.77 (all +1.48)  tried   0.0  engaged  10%
+     engaged   LIKED  61% (at H/4   9%)  OLD  61%  inuse   0%  branch   0%  gain +2.26 (all +2.11)  tried   0.0  engaged  44%
+     budgeted  LIKED  64% (at H/4  25%)  OLD  64%  inuse 100%  branch  38%  gain +1.86 (all +1.50)  tried  95.0  engaged  44%
+   s=0.5 
+     passive   LIKED   5% (at H/4   1%)  OLD   5%  inuse   0%  branch   0%  gain +1.77 (all +1.48)  tried   0.0  engaged  10%
+     engaged   LIKED  55% (at H/4   4%)  OLD  55%  inuse   0%  branch   0%  gain +2.19 (all +2.02)  tried   0.0  engaged  33%
+     budgeted  LIKED  58% (at H/4  18%)  OLD  58%  inuse 100%  branch  25%  gain +1.88 (all +1.52)  tried  64.0  engaged  33%
+   s=0.75
+     passive   LIKED   5% (at H/4   1%)  OLD   5%  inuse   0%  branch   0%  gain +1.77 (all +1.48)  tried   0.0  engaged  10%
+     engaged   LIKED  43% (at H/4   3%)  OLD  43%  inuse   0%  branch   0%  gain +2.07 (all +1.87)  tried   0.0  engaged  22%
+     budgeted  LIKED  49% (at H/4   7%)  OLD  49%  inuse 100%  branch  13%  gain +1.85 (all +1.53)  tried  33.0  engaged  22%
+   s=1   
+     passive   LIKED   5% (at H/4   1%)  OLD   5%  inuse   0%  branch   0%  gain +1.77 (all +1.48)  tried   0.0  engaged  10%
+     engaged   LIKED   5% (at H/4   1%)  OLD   5%  inuse   0%  branch   0%  gain +1.81 (all +1.61)  tried   0.0  engaged  11%
+     budgeted  LIKED   8% (at H/4   1%)  OLD   8%  inuse   0%  branch   0%  gain +1.79 (all +1.51)  tried   2.0  engaged  11%
+
+4. Budget refill R per offer (s=0)
+   R=0.1  engaged:  LIKED  40% (at H/4   3%)  OLD  40%  inuse   0%  branch   0%  gain +2.03 (all +1.83)  tried   0.0  engaged  19%
+          budgeted: LIKED  44% (at H/4   7%)  OLD  44%  inuse 100%  branch  10%  gain +1.87 (all +1.54)  tried  26.0  engaged  19%
+   R=0.25 engaged:  LIKED  55% (at H/4   4%)  OLD  55%  inuse   0%  branch   0%  gain +2.19 (all +2.02)  tried   0.0  engaged  33%
+          budgeted: LIKED  58% (at H/4  18%)  OLD  58%  inuse 100%  branch  25%  gain +1.88 (all +1.52)  tried  64.0  engaged  33%
+   R=0.5  engaged:  LIKED  63% (at H/4  26%)  OLD  63%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+          budgeted: LIKED  67% (at H/4  36%)  OLD  67%  inuse 100%  branch  50%  gain +1.83 (all +1.46)  tried 126.0  engaged  55%
+   R=1    engaged:  LIKED  68% (at H/4  48%)  OLD  68%  inuse   0%  branch   0%  gain +2.33 (all +2.27)  tried   0.0  engaged 100%
+          budgeted: LIKED  76% (at H/4  53%)  OLD  76%  inuse 100%  branch 100%  gain +1.56 (all +1.21)  tried 250.0  engaged 100%
+
+5. Anchor position: surface offset u vs structure offset z (engaged / budgeted)
+   u=0.5Q z=0.0Q engaged:  LIKED  63% (at H/4  26%)  OLD  63%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+              budgeted: LIKED  67% (at H/4  36%)  OLD  67%  inuse 100%  branch  50%  gain +1.83 (all +1.46)  tried 126.0  engaged  55%
+              legacy:   LIKED  30% (at H/4  21%)  OLD  31%  inuse   0%  branch   0%  gain +1.33 (all +1.39)  tried   0.0  engaged 100%
+   u=1.5Q z=0.0Q engaged:  LIKED  63% (at H/4  26%)  OLD  63%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+              budgeted: LIKED  66% (at H/4  36%)  OLD  66%  inuse 100%  branch  50%  gain +1.82 (all +1.39)  tried 126.0  engaged  55%
+              legacy:   LIKED  12% (at H/4   9%)  OLD  12%  inuse   0%  branch   0%  gain +1.33 (all +1.39)  tried   0.0  engaged 100%
+   u=0.0Q z=1.0Q engaged:  LIKED  44% (at H/4  20%)  OLD  44%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+              budgeted: LIKED  64% (at H/4  32%)  OLD  64%  inuse 100%  branch  50%  gain +1.77 (all +1.38)  tried 126.2  engaged  55%
+              legacy:   LIKED  24% (at H/4  17%)  OLD  24%  inuse   0%  branch   0%  gain +1.33 (all +1.39)  tried   0.0  engaged 100%
+   u=0.5Q z=1.5Q engaged:  LIKED  27% (at H/4  11%)  OLD  27%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+              budgeted: LIKED  61% (at H/4  29%)  OLD  61%  inuse 100%  branch  50%  gain +1.65 (all +1.23)  tried 126.0  engaged  55%
+              legacy:   LIKED  14% (at H/4  10%)  OLD  14%  inuse   0%  branch   0%  gain +1.33 (all +1.39)  tried   0.0  engaged 100%
+
+6. How far expertise generalizes along structure, WE (engaged / budgeted)
+   WE=0.1 Q engaged:  LIKED  15% (at H/4   7%)  OLD  15%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+            budgeted: LIKED  39% (at H/4  16%)  OLD  39%  inuse 100%  branch  50%  gain +1.55 (all +1.18)  tried 126.0  engaged  55%
+   WE=0.25Q engaged:  LIKED  32% (at H/4  15%)  OLD  32%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+            budgeted: LIKED  49% (at H/4  24%)  OLD  49%  inuse 100%  branch  50%  gain +1.75 (all +1.38)  tried 126.0  engaged  55%
+   WE=0.5 Q engaged:  LIKED  63% (at H/4  26%)  OLD  63%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+            budgeted: LIKED  67% (at H/4  36%)  OLD  67%  inuse 100%  branch  50%  gain +1.83 (all +1.46)  tried 126.0  engaged  55%
+   WE=1   Q engaged:  LIKED  93% (at H/4  50%)  OLD  93%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+            budgeted: LIKED  94% (at H/4  52%)  OLD  94%  inuse 100%  branch  50%  gain +1.85 (all +1.50)  tried 126.0  engaged  55%
+   WE=2   Q engaged:  LIKED 100% (at H/4  83%)  OLD 100%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+            budgeted: LIKED 100% (at H/4  82%)  OLD 100%  inuse 100%  branch  50%  gain +1.87 (all +1.51)  tried 126.0  engaged  55%
+
+7. How much a passive use teaches, PASS (passive replay / engaged returns)
+   PASS=0    passive: LIKED   0% (at H/4   0%)  OLD   0%  inuse   0%  branch   0%  gain +0.10 (all +0.10)  tried   0.0  engaged   0%
+             engaged: LIKED  63% (at H/4  20%)  OLD  63%  inuse   0%  branch   0%  gain +2.28 (all +2.15)  tried   0.0  engaged  50%
+   PASS=0.1  passive: LIKED   5% (at H/4   1%)  OLD   5%  inuse   0%  branch   0%  gain +1.77 (all +1.48)  tried   0.0  engaged  10%
+             engaged: LIKED  63% (at H/4  26%)  OLD  63%  inuse   0%  branch   0%  gain +2.29 (all +2.17)  tried   0.0  engaged  55%
+   PASS=0.25 passive: LIKED  48% (at H/4   3%)  OLD  48%  inuse   0%  branch   0%  gain +2.11 (all +1.89)  tried   0.0  engaged  25%
+             engaged: LIKED  64% (at H/4  32%)  OLD  64%  inuse   0%  branch   0%  gain +2.30 (all +2.20)  tried   0.0  engaged  63%
+   PASS=0.5  passive: LIKED  63% (at H/4  20%)  OLD  63%  inuse   0%  branch   0%  gain +2.28 (all +2.13)  tried   0.0  engaged  50%
+             engaged: LIKED  66% (at H/4  39%)  OLD  66%  inuse   0%  branch   0%  gain +2.32 (all +2.23)  tried   0.0  engaged  75%
+   PASS=1    passive: LIKED  68% (at H/4  48%)  OLD  68%  inuse   0%  branch   0%  gain +2.33 (all +2.27)  tried   0.0  engaged 100%
+             engaged: LIKED  68% (at H/4  48%)  OLD  68%  inuse   0%  branch   0%  gain +2.33 (all +2.27)  tried   0.0  engaged 100%
+
+Robustness: parameters redrawn log-uniformly within 3x (hx_stats.perturbed), the same 20 worlds for every claim, 2 seeds each
+   Redrawn: RHO, EPS, W, GAP, MENU, K_BR, L0B, BUMP, AW, WL, OUT, H_BR, WI, WE, SE, XG, PASS, R, CMAX
+   Anchor taken at all (engaged forager uses the region): 80% of worlds; in the rest the
+   redrawn anchor (L0B + BUMP) is not worth trying against OUT and nothing is learned by any leave-rule policy.
+   Each effect is signed so that > 0 means the named claim holds. 'active' = among worlds where the anchor is taken.
+   engaged returns LIKED > passive replay LIKED (foothold)    median +0.082, middle half +0.015 to +0.587, holds 75%, ties 25% | active: holds 94%, ties 6%
+   legacy (hx_variation) LIKED > passive replay LIKED         median +0.131, middle half +0.000 to +0.313, holds 60%, ties 25% | active: holds 75%, ties 6%
+   legacy (hx_variation) OLD > passive replay OLD             median +0.113, middle half +0.000 to +0.324, holds 60%, ties 25% | active: holds 75%, ties 6%
+   engaged returns LIKED > legacy LIKED                       median +0.000, middle half -0.151 to +0.395, holds 45%, ties 20% | active: holds 56%, ties 0%
+   exposure-as-engagement (PASS=1) LIKED > passive replay     median +0.185, middle half +0.015 to +0.698, holds 75%, ties 25% | active: holds 94%, ties 6%
+   foothold beats uniform, engaged returns (LIKED)            median +0.317, middle half +0.003 to +0.833, holds 75%, ties 20% | active: holds 94%, ties 0%
+   foothold beats uniform, passive replay (LIKED)             median +0.005, middle half +0.000 to +0.152, holds 55%, ties 45% | active: holds 69%, ties 31%
+   foothold beats uniform, budgeted (LIKED)                   median +0.004, middle half -0.005 to +0.029, holds 60%, ties 5% | active: holds 56%, ties 6%
+   foothold beats uniform, budgeted (late gain)               median +0.517, middle half +0.211 to +0.984, holds 100%, ties 0% | active: holds 100%, ties 0%
+   budgeted LIKED > engaged returns LIKED                     median +0.109, middle half +0.040 to +0.215, holds 90%, ties 10% | active: holds 88%, ties 12%
+   budgeted LIKED at H/4 > engaged returns LIKED at H/4       median +0.077, middle half +0.019 to +0.150, holds 90%, ties 10% | active: holds 88%, ties 12%
+   budgeted branches more than engaged (late new-item use)    median +0.479, middle half +0.315 to +0.808, holds 100%, ties 0% | active: holds 100%, ties 0%
+   budgeted late gain > engaged returns late gain             median -0.367, middle half -0.679 to +0.062, holds 30%, ties 0% | active: holds 12%, ties 0%
+   budgeted whole-run gain > engaged returns whole-run gain   median -0.490, middle half -0.853 to -0.078, holds 20%, ties 0% | active: holds 6%, ties 0%
+   structural expertise raises engaged LIKED (XG on vs 0)     median +0.245, middle half +0.007 to +0.467, holds 75%, ties 25% | active: holds 94%, ties 6%
+   distress s=0.5 lowers engaged LIKED                        median +0.017, middle half +0.003 to +0.054, holds 75%, ties 25% | active: holds 94%, ties 6%
+   distress s=0.5 lowers engaged LIKED at H/4                 median +0.027, middle half +0.000 to +0.079, holds 70%, ties 30% | active: holds 88%, ties 12%
+   distress s=0.5 lowers budgeted LIKED                       median +0.062, middle half +0.045 to +0.084, holds 95%, ties 5% | active: holds 94%, ties 6%
+   distress s=0.5 lowers budgeted LIKED at H/4                median +0.065, middle half +0.033 to +0.099, holds 95%, ties 5% | active: holds 94%, ties 6%
+   distress s=0.5: budgeted still > passive (LIKED)           median +0.309, middle half +0.179 to +0.583, holds 95%, ties 5% | active: holds 94%, ties 6%
+   anchor at structure edge (z=1.5Q) lowers engaged LIKED     median +0.182, middle half +0.006 to +0.315, holds 80%, ties 20% | active: holds 100%, ties 0%
+   anchor at surface edge (u=1.5Q) lowers engaged LIKED       median +0.000, middle half +0.000 to +0.012, holds 45%, ties 50% | active: holds 56%, ties 38%
+   structure-edge anchor loses more than surface-edge anchor  median +0.182, middle half +0.000 to +0.299, holds 65%, ties 20% | active: holds 81%, ties 0%
+   engaged: OLD share > LIKED share (old metric overstates)   median +0.005, middle half +0.000 to +0.043, holds 50%, ties 50% | active: holds 56%, ties 44%

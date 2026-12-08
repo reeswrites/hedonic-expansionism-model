@@ -452,7 +452,7 @@ if __name__ == "__main__":
                 v30 = np.mean([v[29] for v in vs])
                 cells.append(f"s={g}W: {n0:>4g} | {v30:+.2f}")
             print(f"    K={K:<3g} gap={gap}:  " + "   ".join(cells))
-    print("    (a_K = a0/(1+K): complex tastes satiate slowly, so variation has little to undo)")
+    print("    (a_K = a0/(1+K), assumed: complex tastes satiate slowly, so variation has little to undo)")
 
     # ---------------------------------------------------------------- Q5
     print("\nQ5. Bridges into acquired tastes: a region that starts disliked (baseline l0=%+.1f, K=%g),"
