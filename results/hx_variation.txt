@@ -75,7 +75,7 @@ Q4. Acquisition (finding 13): hx_acquired_taste stream, l0=-0.6, new item each e
     K=6   gap=0:  s=0W:    3 | +1.37   s=1W:    3 | +1.63   s=2W:    3 | +1.72
     K=6   gap=1:  s=0W:    3 | +1.46   s=1W:    3 | +1.66   s=2W:    3 | +1.73
     K=6   gap=3:  s=0W:    3 | +1.53   s=1W:    3 | +1.69   s=2W:    3 | +1.74
-    (a_K = a0/(1+K): complex tastes satiate slowly, so variation has little to undo)
+    (a_K = a0/(1+K), assumed: complex tastes satiate slowly, so variation has little to undo)
 
 Q5. Bridges into acquired tastes: a region that starts disliked (baseline l0=-0.6, K=2), familiar alternative worth OUT=0.3
     liked = share of the region liked at the end (no bonus); use = share of offers taken in the region (second half); gain = value per offer above OUT

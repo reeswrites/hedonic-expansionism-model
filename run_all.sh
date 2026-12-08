@@ -54,4 +54,11 @@ run hx_discovery.py "--friend" "_friend"
 run hx_drift.py
 run hx_consistency.py
 run hx_consistency.py "--ant" "_ant"
+# Third-round scripts: durability audit (~45 min on 2 cores; reruns findings 6, 7, 13, 14 and drift
+# under three durability assumptions), engagement (~4 min), bridges (~9 min), axis search (~15 min,
+# 2 processes; HX_SEEDS, HX_WORLDS and HX_PROCS shrink it for smoke tests).
+run hx_durability.py
+run hx_engagement.py
+run hx_bridges.py
+run hx_axes.py
 echo done

@@ -1,0 +1,147 @@
+Bridges into acquired tastes, and the limits on them.
+Invented parameters: RHO=0.3, EPS=0.005, H=3000, STOP=1000, EMA=0.02, SW=0.1, N_TRY=12, GAP=4, FAM_L0=0.3, FAM_K=0.5, CAND_K=6, CAND_L0=0.6, L_SD=0.15, TRANS=0.3, TRY_FLOOR=-1, BPUSH=1, N_SOC=8, D0=0.8, KAPPA=0.15, DDEC=0.01, LAM=0.35, OMEGA=0.05, ALPHA_C=0.15, ALPHA_E=0.15, EC_MAX=0.52, EC_EXT=0.01, PJ=0.6, PJ_DEC=0.1, ANX=0.5, ANX_N=1, N_NOVEL=3, SG=0.5, SICK_CAP=-0.3, L_CEIL0=-1, CEIL_W=1, INN=0.8, QP=1, SAFE=0.1, PAIN=1, SENS_P=0.1, INN_BASE=0.2
+THETA=0.3; 3 familiar sources, 3 styles x 3 candidates; 16 seeds per cell; bridges on for slots 0..1000 of 3000
+Calibrated acquired-taste fit: A1=3.00 s1=1.46 a0=0.157
+
+1. Bridges compared at equal first-use push BPUSH=1.0. 'on' = bridge kept all run; 'stopped' = removed at slot 1000 (LIKED measured in the last third, long after).
+  policy A (leave rule)
+    none       on: LIKED 0.00/9  old 0.00  tried  0.0  pleasure +0.520 | stopped: LIKED 0.00/9  old 0.00  tried  0.0  pleasure +0.520 | kept nan%
+    social     on: LIKED 3.00/9  old 2.88  tried  3.0  pleasure +1.231 | stopped: LIKED 3.00/9  old 2.88  tried  3.0  pleasure +1.231 | kept 100%
+    pair       on: LIKED 2.81/9  old 2.69  tried  2.8  pleasure +2.203 | stopped: LIKED 2.81/9  old 2.69  tried  2.8  pleasure +1.557 | kept 100%
+    drug       on: LIKED 0.75/9  old 0.62  tried  0.8  pleasure +0.920 | stopped: LIKED 0.75/9  old 0.62  tried  0.8  pleasure +0.832 | kept 100%
+    drug naive on: LIKED 0.00/9  old 0.00  tried  0.0  pleasure +0.521 | stopped: LIKED 0.00/9  old 0.00  tried  0.0  pleasure +0.521 | kept nan%
+  policy B (committed returns)
+    none       on: LIKED 8.94/9  old 6.00  tried  9.0  pleasure +1.508 | stopped: LIKED 8.94/9  old 6.00  tried  9.0  pleasure +1.508 | kept 100%
+    social     on: LIKED 8.94/9  old 6.88  tried  9.0  pleasure +1.523 | stopped: LIKED 8.94/9  old 6.44  tried  9.0  pleasure +1.522 | kept 100%
+    pair       on: LIKED 9.00/9  old 6.56  tried  9.0  pleasure +2.860 | stopped: LIKED 9.00/9  old 7.75  tried  9.0  pleasure +2.082 | kept 100%
+    drug       on: LIKED 8.94/9  old 5.88  tried  9.0  pleasure +2.009 | stopped: LIKED 8.94/9  old 6.19  tried  9.0  pleasure +1.677 | kept 100%
+    drug naive on: LIKED 8.94/9  old 5.88  tried  9.0  pleasure +2.008 | stopped: LIKED 8.94/9  old 6.19  tried  9.0  pleasure +1.675 | kept 100%
+  (drug = habitual user, dependence D0=0.8 at the start; drug naive = D starts at 0)
+
+ 1b. Push size: LIKED after the bridge stopped (A, leave rule)
+    BPUSH |  social     pair     drug   (on: social  pair  drug)
+      0.5 |    0.94     0.94     0.19   (on: 0.94  0.94  0.19)
+      1.0 |    3.00     2.81     0.75   (on: 3.00  2.81  0.75)
+      1.5 |    4.12     3.00     2.62   (on: 4.31  3.00  2.62)
+      2.0 |    7.50     3.00     3.00   (on: 7.50  3.00  3.00)
+      3.0 |    8.94     3.00     3.00   (on: 8.94  3.00  3.00)
+
+2. Does dependence-bridged liking survive stopping the drug? (habitual user, BPUSH=1.0)
+   Policy B (every taste gets its exposures) unless noted. C_eff = conditioned liking as expressed (C x D/D0), mean over candidates; D = dependence at the end.
+   'stopped' = drug removed at slot 1000 (decaf: same flavour, no relief); the item stays available.
+  mean initial dislike CAND_L0=0.6  (default)
+    B, default (state-dependent C)     drug on: LIKED 8.94 C_eff 0.17 D 0.94 | stopped: LIKED 8.94 (old 6.19) D 0.00 | pleasure +2.01 -> +1.68 || pair: 9.00 -> 9.00 (E on 0.50)
+    B, C not state-dependent           drug on: LIKED 8.94 C_eff 0.17 D 0.94 | stopped: LIKED 8.94 (old 6.62) D 0.00 | pleasure +2.01 -> +1.68 || pair: 9.00 -> 9.00 (E on 0.50)
+    B, no conditioning (ALPHA_C=0)     drug on: LIKED 8.94 C_eff 0.00 D 0.94 | stopped: LIKED 8.94 (old 5.94) D 0.00 | pleasure +1.85 -> +1.62 || pair: 9.00 -> 9.00 (E on 0.50)
+    B, + forgetting 0.002/slot unused  drug on: LIKED 4.12 C_eff 0.17 D 0.94 | stopped: LIKED 4.12 (old 3.81) D 0.00 | pleasure +1.86 -> +1.52 || pair: 4.69 -> 4.69 (E on 0.49)
+    A (leave rule), default            drug on: LIKED 0.75 C_eff 0.01 D 0.23 | stopped: LIKED 0.75 (old 0.62) D 0.00 | pleasure +0.92 -> +0.83 || pair: 2.81 -> 2.81 (E on 0.16)
+  mean initial dislike CAND_L0=1.2  (marginal tastes)
+    B, default (state-dependent C)     drug on: LIKED 4.12 C_eff 0.12 D 0.76 | stopped: LIKED 4.12 (old 3.31) D 0.00 | pleasure +1.32 -> +1.08 || pair: 4.44 -> 4.50 (E on 0.42)
+    B, C not state-dependent           drug on: LIKED 4.12 C_eff 0.12 D 0.76 | stopped: LIKED 4.12 (old 3.50) D 0.00 | pleasure +1.32 -> +1.09 || pair: 4.44 -> 4.50 (E on 0.42)
+    B, no conditioning (ALPHA_C=0)     drug on: LIKED 4.12 C_eff 0.00 D 0.70 | stopped: LIKED 4.12 (old 3.25) D 0.00 | pleasure +1.17 -> +1.02 || pair: 4.44 -> 4.50 (E on 0.42)
+    B, + forgetting 0.002/slot unused  drug on: LIKED 2.62 C_eff 0.12 D 0.76 | stopped: LIKED 2.62 (old 2.44) D 0.00 | pleasure +1.28 -> +1.05 || pair: 2.81 -> 2.81 (E on 0.41)
+    A (leave rule), default            drug on: LIKED 0.19 C_eff 0.00 D 0.06 | stopped: LIKED 0.19 (old 0.19) D 0.00 | pleasure +0.59 -> +0.57 || pair: 1.69 -> 1.69 (E on 0.10)
+ 2b. Stronger initial dislike (CAND_L0), ceiling off to isolate the bridges; policy B
+    CAND_L0 | none: LIKED | drug: on -> stopped (C_eff on) | pair: on -> stopped (E on)
+        0.6 |  9.00       |  9.00 ->  9.00 (0.17)         |  9.00 ->  9.00 (0.50)
+        1.2 |  4.38       |  7.94 ->  7.12 (0.17)         |  8.81 ->  8.81 (0.50)
+        1.8 |  3.19       |  4.19 ->  4.06 (0.11)         |  4.69 ->  5.06 (0.30)
+        2.4 |  2.06       |  3.38 ->  3.31 (0.07)         |  3.62 ->  3.62 (0.21)
+        3.0 |  0.75       |  2.81 ->  2.69 (0.07)         |  3.06 ->  3.12 (0.18)
+
+3. Style prejudice vs item-level dislike (style 0 = 3 of the 9 candidates).
+   s0 = style-0 candidates LIKED (old metric in brackets); s0 tried = style-0 candidates tried at all
+  policy B, bridge none
+    prejudice 0.3 on the style     s0 LIKED 2.81 (1.81)  s0 tried 2.81  all LIKED 8.81
+    dislike 0.3 on one item        s0 LIKED 2.81 (1.50)  s0 tried 3.00  all LIKED 8.81
+    dislike 0.3 on every item      s0 LIKED 2.50 (0.94)  s0 tried 2.81  all LIKED 8.50
+    no limit                       s0 LIKED 2.94 (1.81)  s0 tried 3.00  all LIKED 8.94
+    prejudice 0.6 on the style     s0 LIKED 1.88 (1.38)  s0 tried 1.88  all LIKED 7.88
+    dislike 0.6 on one item        s0 LIKED 2.56 (1.31)  s0 tried 2.88  all LIKED 8.56
+    dislike 0.6 on every item      s0 LIKED 1.62 (0.31)  s0 tried 1.81  all LIKED 7.62
+    prejudice 1.0 on the style     s0 LIKED 0.94 (0.88)  s0 tried 0.94  all LIKED 6.94
+    dislike 1.0 on one item        s0 LIKED 2.25 (1.06)  s0 tried 2.50  all LIKED 8.25
+    dislike 1.0 on every item      s0 LIKED 0.25 (0.00)  s0 tried 0.44  all LIKED 6.25
+  policy A, bridge social
+    prejudice 0.3 on the style     s0 LIKED 0.38 (0.38)  s0 tried 0.38  all LIKED 3.00
+    dislike 0.3 on one item        s0 LIKED 1.12 (1.06)  s0 tried 1.12  all LIKED 3.19
+    dislike 0.3 on every item      s0 LIKED 0.38 (0.38)  s0 tried 0.38  all LIKED 3.00
+    no limit                       s0 LIKED 1.31 (1.31)  s0 tried 1.31  all LIKED 3.00
+    prejudice 0.6 on the style     s0 LIKED 0.00 (0.00)  s0 tried 0.00  all LIKED 2.81
+    dislike 0.6 on one item        s0 LIKED 1.06 (1.00)  s0 tried 1.12  all LIKED 3.12
+    dislike 0.6 on every item      s0 LIKED 0.00 (0.00)  s0 tried 0.00  all LIKED 2.81
+    prejudice 1.0 on the style     s0 LIKED 0.00 (0.00)  s0 tried 0.00  all LIKED 2.81
+    dislike 1.0 on one item        s0 LIKED 1.00 (0.75)  s0 tried 1.00  all LIKED 3.06
+    dislike 1.0 on every item      s0 LIKED 0.00 (0.00)  s0 tried 0.00  all LIKED 2.81
+
+4. Other limits
+ 4a. Sickness-paired item (style 0, first candidate): LIKED share of that item, by bridge (bridge on)
+    policy A: none 0%  social 0%  pair 0%  drug 0%
+    policy B: none 0%  social 0%  pair 0%  drug 0%
+    same item without the sickness pairing: B/none 100%  B/social 100%  B/pair 100%  B/drug 100%
+ 4b. Strong initial dislike: share of candidates LIKED when every candidate starts at l0 (bridge on; policy B with TRY_FLOOR off, so every candidate gets its committed tries)
+    l0    | none   none, no ceiling | pair   pair, no ceiling | drug   drug, no ceiling
+    -0.3  |   100%    100%    100%    100%    100%    100%
+    -0.6  |   100%    100%    100%    100%    100%    100%
+    -1.0  |   100%    100%    100%    100%    100%    100%
+    -1.3  |    19%    100%    100%    100%     83%    100%
+    -1.6  |     0%     99%      0%    100%      0%    100%
+    -2.0  |     0%     18%      0%    100%      0%     28%
+    -2.5  |     0%      0%      0%     42%      0%      0%
+ 4c. Innately negative taste (benign masochism): liking after n committed exposures, by dose q (pain point QP=1.0)
+    q    | n=1    n=5    n=10   n=20   n=40
+    0.3  | +0.01  +0.16  +0.27  +0.38  +0.43
+    0.6  | -0.18  +0.11  +0.35  +0.56  +0.67
+    0.9  | -0.38  +0.07  +0.42  +0.74  +0.90
+    1.0  | -0.44  +0.06  +0.44  +0.81  +0.98
+    1.2  | -0.98  -1.06  -1.16  -1.36  -1.76
+    1.5  | -1.55  -1.75  -2.00  -2.50  -3.50
+    dose with the highest liking after 40 exposures: q=1.0 (just at or below the pain point)
+
+5. Anxiety s=0.5: through search (novel items predicted worse) vs through learning (gain x(1-SG s))
+   novel = uses of candidates while still novel (first 3 uses each); tried = candidates tried
+  policy B, bridge none (on)
+    calm                     LIKED 8.94  old 6.00  tried 9.0  novel  27.0  pleasure +1.508
+    anxious, search only     LIKED 6.75  old 5.25  tried 6.8  novel  20.2  pleasure +1.453
+    anxious, learning only   LIKED 8.69  old 4.62  tried 9.0  novel  27.0  pleasure +0.969
+    anxious, both            LIKED 5.62  old 4.31  tried 5.6  novel  16.9  pleasure +0.970
+  policy A, bridge social (on)
+    calm                     LIKED 3.00  old 2.88  tried 3.0  novel   9.0  pleasure +1.231
+    anxious, search only     LIKED 0.94  old 0.81  tried 0.9  novel   2.8  pleasure +0.807
+    anxious, learning only   LIKED 3.00  old 2.81  tried 3.0  novel   9.0  pleasure +0.890
+    anxious, both            LIKED 0.94  old 0.81  tried 0.9  novel   2.8  pleasure +0.668
+  policy A, bridge pair (on)
+    calm                     LIKED 2.81  old 2.69  tried 2.8  novel   8.4  pleasure +2.203
+    anxious, search only     LIKED 0.56  old 0.44  tried 0.6  novel   1.7  pleasure +0.929
+    anxious, learning only   LIKED 3.00  old 2.88  tried 3.0  novel   9.0  pleasure +1.945
+    anxious, both            LIKED 0.75  old 0.56  tried 0.7  novel   2.1  pleasure +0.889
+  policy A, bridge drug (on)
+    calm                     LIKED 0.75  old 0.62  tried 0.8  novel   2.2  pleasure +0.920
+    anxious, search only     LIKED 0.00  old 0.00  tried 0.0  novel   0.0  pleasure +0.520
+    anxious, learning only   LIKED 1.31  old 1.19  tried 1.3  novel   3.9  pleasure +0.958
+    anxious, both            LIKED 0.19  old 0.06  tried 0.2  novel   0.6  pleasure +0.526
+
+Robustness: invented parameters redrawn log-uniformly within 3x (hx_stats.perturbed), 20 worlds, effect per world = mean over 4 seeds; THETA and the acquired-taste fit held fixed
+   Redrawn: RHO, EPS, EMA, SW, N_TRY, GAP, FAM_L0, FAM_K, CAND_K, CAND_L0, L_SD, TRANS, TRY_FLOOR, BPUSH, N_SOC, D0, KAPPA, DDEC, LAM, OMEGA, ALPHA_C, ALPHA_E, EC_MAX, EC_EXT, PJ, PJ_DEC, ANX, ANX_N, N_NOVEL, SG, SICK_CAP, L_CEIL0, CEIL_W, INN, QP, SAFE, PAIN, SENS_P, INN_BASE
+   effect (positive = claim holds)                                 holds   ties   median
+   A durable LIKED: social > drug (habitual)                         70%    30%    +1.88
+   A durable LIKED: pair > drug (habitual)                           55%    45%    +0.62
+   A durable LIKED: pair > social                                     5%    50%    +0.00
+   A durable old metric: social > drug                               70%    30%    +1.50
+   A durable LIKED: drug > none                                      55%    45%    +0.75
+   A: pair gives more pleasure than social (whole run)               80%    20%    +0.37
+   A drug: habitual acquires more than naive (on)                    55%    45%    +0.62
+   A drug: LIKED falls when the drug stops (default dislike)          0%    95%    +0.00
+   B, dislike x2: drug LIKED falls when the drug stops               35%    60%    +0.00
+   B, dislike x2: drug loses more on stopping than pair              45%    55%    +0.00
+   B, dislike x2: most drug-bridged LIKED survives stopping         100%     0%    +2.25
+   B (no bridge) > A with best bridge, durable LIKED                 75%    20%    +3.00
+   B: prejudice blocks more of style than one-item dislike           65%    20%    +0.75
+   B: prejudice blocks more than dislike on every item                0%    65%    +0.00
+   A social: prejudice blocks more than one-item dislike             60%    30%    +0.75
+   B anxiety (both channels) lowers LIKED                            75%    25%    +5.25
+   B anxiety: search costs more LIKED than learning                  45%    40%    +0.00
+   B anxiety: learning costs more pleasure than search               70%     0%    +0.13
+   A social anxiety: search costs more LIKED than learning           50%    35%    +0.75
+   innate: safe dose (0.6 QP) liked more than 1.3 QP after 40       100%     0%    +3.21
+   innate: safe dose (0.6 QP) ends liked (>= THETA)                  95%     0%    +0.46
