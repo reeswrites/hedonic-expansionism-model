@@ -1,0 +1,203 @@
+Search as a dial, and general inner work: what keeps expansion going once it is upkeep?
+Acquired-taste fit reused: A1=3.00 s1=1.46 a0=0.157
+Invented parameters: RHO=0.3, EPS=0.005, H=3000, EMA=0.02, SW=0.1, N_TRY=12, GAP=4, MAXTRIAL=3, FAM_L0=0.3, FAM_K=0.5, FORGET=0.002, R_MIN=0.3, R_MAX=4, PATCH_SD=0.3, CAND_K=2, L_NEAR=0.8, SLOPE=0.7, L_SD=0.2, ADOPT=0.3, C_LOOK=3, N_CUE=0.6, SEARCH_EVERY=100, MAXLOOK=8, R_LO=0.02, R_HI=0.2, SIG_RATE=0.05, P_SLOW=0.005, P_DROP=0.2, G_REF=0.05, PR_RATE=0.01, PR_DECAY=0.0005, ENTRY=0.5, UPKEEP=0.5, DOM_GAIN=3, AIM=0.3, R_B=0.05, D_FAR=2, FAR_COST=2 NOISE=0.1 BIAS=0.0 THETA=0.3
+World: 3 familiar sources, 60 patches x 5 candidates; 20 seeds (each redraws the world); durability variants {'lasts': 1.0, 'equal': 0.0, 'wears': -1.0} (hx_durability, refit)
+  per world: easy (l0>=0) 64.5, acquirable (l0<0, U>=0.3) 106.5, never liked 129.0 of 300
+
+(a) SEARCH AS A DIAL (committed returns B; FORGET 0.002; LIKED of 300 candidates). Main pleasure measure:
+    whole-life pleasure per slot (search costs are paid all along); 'late' (last third) shown too
+  [lasts]
+   steady 0.02        LIKED  4.85 (acq  1.95, easy  2.90) | pleasure +1.096 late +1.352 dips   1% | search 2.0% practice   0% | adopted  10.6
+   steady 0.05        LIKED  9.05 (acq  2.10, easy  6.95) | pleasure +1.346 late +1.594 dips   2% | search 5.0% practice   0% | adopted  26.9
+   steady 0.10        LIKED 15.75 (acq  1.30, easy 14.45) | pleasure +1.390 late +1.602 dips   4% | search 10.0% practice   0% | adopted  55.3
+   steady 0.20        LIKED 28.55 (acq  1.50, easy 27.05) | pleasure +1.072 late +1.141 dips   8% | search 20.0% practice   0% | adopted 110.8
+   schedule          LIKED  9.70 (acq  2.00, easy  7.70) | pleasure +1.398 late +1.613 dips   2% | search 5.4% practice   0% | adopted  29.9
+   pleasure          LIKED  8.30 (acq  1.80, easy  6.50) | pleasure +1.323 late +1.482 dips   2% | search 4.5% practice   0% | adopted  25.3
+   pleasure_mvt      LIKED  5.45 (acq  2.05, easy  3.40) | pleasure +1.197 late +1.412 dips   1% | search 2.2% practice   0% | adopted  12.2
+   growth            LIKED 13.75 (acq  1.80, easy 11.95) | pleasure +1.485 late +1.699 dips   3% | search 7.7% practice   0% | adopted  42.6
+   matched steady    pleasure +1.384 LIKED 12.95  (steady at the growth dial's own share, per seed)
+   growth - best steady for pleasure (0.1): pleasure +0.095 ± 0.042, LIKED -2.000 ± 0.754, late +0.096 ± 0.046
+   growth - matched steady: pleasure +0.101 ± 0.044, LIKED +0.800 ± 0.803
+   growth - pleasure: pleasure +0.162 ± 0.040, LIKED +5.450 ± 0.780
+   growth - pleasure_mvt: pleasure +0.288 ± 0.052, LIKED +8.300 ± 0.768
+   growth - schedule: pleasure +0.087 ± 0.047, LIKED +4.050 ± 0.749
+  [equal]
+   steady 0.02        LIKED  4.65 (acq  1.75, easy  2.90) | pleasure +0.970 late +1.119 dips   1% | search 2.0% practice   0% | adopted   9.1
+   steady 0.05        LIKED  9.15 (acq  2.15, easy  7.00) | pleasure +1.136 late +1.315 dips   1% | search 5.0% practice   0% | adopted  23.2
+   steady 0.10        LIKED 16.05 (acq  1.15, easy 14.90) | pleasure +1.193 late +1.363 dips   3% | search 10.0% practice   0% | adopted  48.1
+   steady 0.20        LIKED 28.75 (acq  1.65, easy 27.10) | pleasure +1.023 late +1.105 dips   6% | search 20.0% practice   0% | adopted  96.2
+   schedule          LIKED 10.85 (acq  2.05, easy  8.80) | pleasure +1.186 late +1.342 dips   2% | search 6.2% practice   0% | adopted  29.9
+   pleasure          LIKED  7.00 (acq  1.95, easy  5.05) | pleasure +1.090 late +1.227 dips   1% | search 3.3% practice   0% | adopted  15.2
+   pleasure_mvt      LIKED  4.85 (acq  1.80, easy  3.05) | pleasure +0.999 late +1.135 dips   1% | search 2.1% practice   0% | adopted  10.0
+   growth            LIKED 14.45 (acq  0.85, easy 13.60) | pleasure +1.256 late +1.420 dips   3% | search 8.6% practice   0% | adopted  41.9
+   matched steady    pleasure +1.192 LIKED 14.50  (steady at the growth dial's own share, per seed)
+   growth - best steady for pleasure (0.1): pleasure +0.063 ± 0.021, LIKED -1.600 ± 0.941, late +0.057 ± 0.024
+   growth - matched steady: pleasure +0.064 ± 0.021, LIKED -0.050 ± 0.860
+   growth - pleasure: pleasure +0.167 ± 0.025, LIKED +7.450 ± 0.844
+   growth - pleasure_mvt: pleasure +0.257 ± 0.035, LIKED +9.600 ± 0.816
+   growth - schedule: pleasure +0.070 ± 0.023, LIKED +3.600 ± 0.816
+  [wears]
+   steady 0.02        LIKED  3.90 (acq  1.20, easy  2.70) | pleasure +0.856 late +0.924 dips   0% | search 2.0% practice   0% | adopted   7.3
+   steady 0.05        LIKED  8.00 (acq  1.40, easy  6.60) | pleasure +0.957 late +1.078 dips   1% | search 5.0% practice   0% | adopted  18.9
+   steady 0.10        LIKED 15.00 (acq  0.80, easy 14.20) | pleasure +1.011 late +1.148 dips   2% | search 10.0% practice   0% | adopted  39.1
+   steady 0.20        LIKED 28.25 (acq  1.65, easy 26.60) | pleasure +0.922 late +0.987 dips   4% | search 20.0% practice   0% | adopted  77.8
+   schedule          LIKED 12.00 (acq  1.10, easy 10.90) | pleasure +1.009 late +1.125 dips   2% | search 7.5% practice   0% | adopted  29.4
+   pleasure          LIKED  4.55 (acq  1.05, easy  3.50) | pleasure +0.889 late +0.972 dips   0% | search 2.6% practice   0% | adopted   9.4
+   pleasure_mvt      LIKED  4.10 (acq  1.25, easy  2.85) | pleasure +0.864 late +0.931 dips   0% | search 2.1% practice   0% | adopted   8.0
+   growth            LIKED 16.85 (acq  1.45, easy 15.40) | pleasure +1.032 late +1.138 dips   2% | search 10.4% practice   0% | adopted  41.1
+   matched steady    pleasure +1.014 LIKED 15.20  (steady at the growth dial's own share, per seed)
+   growth - best steady for pleasure (0.1): pleasure +0.021 ± 0.019, LIKED +1.850 ± 0.844, late -0.009 ± 0.018
+   growth - matched steady: pleasure +0.018 ± 0.019, LIKED +1.650 ± 0.907
+   growth - pleasure: pleasure +0.143 ± 0.026, LIKED +12.300 ± 0.785
+   growth - pleasure_mvt: pleasure +0.168 ± 0.028, LIKED +12.750 ± 0.771
+   growth - schedule: pleasure +0.023 ± 0.022, LIKED +4.850 ± 0.825
+
+  Noise sweep, growth dial (default durability). NOISE = sd of sensed growth per use (true growth per use:
+  about 0.3 on a first try of a typical candidate, under 0.05 after a dozen; G_REF 0.05). BIAS = log-sd of a fixed
+  per-source misjudgement of depth. Paired differences in whole-life pleasure against the best steady rate,
+  steady at matched share, and the fixed schedule; LIKED against matched steady.
+   NOISE 0.00 BIAS 0.0: pleasure +1.458 LIKED 11.90 search 7.2% | vs best steady +0.068 ± 0.037 | vs matched +0.071 ± 0.039 (LIKED -0.800 ± 0.893) | vs schedule +0.060 ± 0.044
+   NOISE 0.03 BIAS 0.0: pleasure +1.506 LIKED 13.75 search 7.3% | vs best steady +0.116 ± 0.052 | vs matched +0.118 ± 0.053 (LIKED +1.200 ± 0.753) | vs schedule +0.108 ± 0.057
+   NOISE 0.10 BIAS 0.0: pleasure +1.485 LIKED 13.75 search 7.7% | vs best steady +0.095 ± 0.042 | vs matched +0.101 ± 0.044 (LIKED +0.800 ± 0.803) | vs schedule +0.087 ± 0.047
+   NOISE 0.30 BIAS 0.0: pleasure +1.470 LIKED 14.90 search 9.1% | vs best steady +0.079 ± 0.041 | vs matched +0.075 ± 0.041 (LIKED -0.300 ± 0.957) | vs schedule +0.072 ± 0.049
+   NOISE 1.00 BIAS 0.0: pleasure +1.420 LIKED 16.70 search 10.9% | vs best steady +0.030 ± 0.036 | vs matched +0.038 ± 0.033 (LIKED -0.050 ± 0.783) | vs schedule +0.022 ± 0.043
+   NOISE 3.00 BIAS 0.0: pleasure +1.423 LIKED 17.05 search 11.7% | vs best steady +0.033 ± 0.038 | vs matched +0.056 ± 0.037 (LIKED -1.050 ± 1.004) | vs schedule +0.025 ± 0.045
+   NOISE 0.10 BIAS 0.5: pleasure +1.456 LIKED 12.95 search 7.6% | vs best steady +0.066 ± 0.039 | vs matched +0.071 ± 0.042 (LIKED +0.100 ± 0.852) | vs schedule +0.058 ± 0.047
+   NOISE 0.10 BIAS 1.0: pleasure +1.437 LIKED 12.45 search 7.4% | vs best steady +0.047 ± 0.041 | vs matched +0.049 ± 0.042 (LIKED -0.500 ± 0.647) | vs schedule +0.039 ± 0.046
+   NOISE 0.10 BIAS 2.0: pleasure +1.484 LIKED 12.05 search 7.0% | vs best steady +0.094 ± 0.035 | vs matched +0.100 ± 0.037 (LIKED -0.200 ± 0.706) | vs schedule +0.086 ± 0.038
+   [135s]
+
+(a') STRETCH: do long jumps pay where liking is sparse nearby? Steady search 0.05; patches near (< D_FAR = 2) with
+    probability 0.9 (near-dense) or 0.1 (near-sparse); local looks land near, long looks anywhere at x2 cost,
+    mixed = 30% long; a look that lands on ground already covered finds nothing
+   near-dense  local: LIKED 15.85 (acq 1.35) pleasure +1.701 | mixed: LIKED 13.75 (acq 1.30) pleasure +1.663 | long: LIKED  8.30 (acq 1.80) pleasure +1.465
+               mixed - local: LIKED -2.100 ± 0.695, acquired -0.050 ± 0.285, pleasure -0.037 ± 0.035
+               long - local: LIKED -7.550 ± 0.651, acquired +0.450 ± 0.426, pleasure -0.236 ± 0.043
+   near-sparse local: LIKED  9.50 (acq 1.15) pleasure +1.614 | mixed: LIKED  7.65 (acq 1.60) pleasure +1.473 | long: LIKED  2.75 (acq 1.85) pleasure +0.804
+               mixed - local: LIKED -1.850 ± 0.604, acquired +0.450 ± 0.276, pleasure -0.141 ± 0.044
+               long - local: LIKED -6.750 ± 0.824, acquired +0.700 ± 0.430, pleasure -0.810 ± 0.057
+
+(b) INNER WORK (steady search 0.05; practice share q of all slots, value 0 while practising; FORGET 0.002)
+  [lasts]  q:             0     0.02     0.05      0.1      0.2     0.35      0.5      0.7
+   general  LIKED          9.05     9.90    10.85    12.05    13.45    14.00    13.60    13.95
+            acquired       2.10     2.80     3.70     4.80     6.15     6.65     6.25     6.60
+            pleasure     +1.346   +1.326   +1.284   +1.230   +1.127   +0.909   +0.673   +0.325
+            late         +1.594   +1.564   +1.507   +1.427   +1.289   +1.019   +0.742   +0.352
+            dips           2.1%     2.0%     2.1%     2.0%     1.9%     1.7%     1.7%     1.6%
+            capacity       0.00     0.25     0.47     0.66     0.80     0.87     0.91     0.93
+   domain   LIKED          9.05     9.40     9.50     9.65    10.05    10.10     9.75     9.35
+            acquired       2.10     2.45     2.55     2.60     2.90     2.95     2.75     2.45
+            pleasure     +1.346   +1.323   +1.282   +1.227   +1.130   +0.924   +0.696   +0.371
+            late         +1.594   +1.561   +1.505   +1.430   +1.301   +1.049   +0.778   +0.407
+            dips           2.1%     2.0%     2.0%     1.9%     1.8%     1.6%     1.6%     1.2%
+            capacity       0.00     0.13     0.28     0.46     0.67     0.81     0.88     0.92
+   aim      LIKED          9.05     9.10     9.00     9.10     8.70     8.05     7.20     6.55
+            acquired       2.10     2.15     2.10     2.10     1.85     1.40     0.90     0.50
+            pleasure     +1.346   +1.371   +1.380   +1.373   +1.323   +1.149   +0.939   +0.623
+            late         +1.594   +1.631   +1.640   +1.618   +1.530   +1.303   +1.043   +0.675
+            dips           2.1%     1.9%     1.7%     1.6%     1.4%     1.3%     1.3%     1.2%
+            capacity       0.00     0.25     0.47     0.66     0.80     0.87     0.91     0.93
+   general  best q for LIKED 0.35, for pleasure 0; q=0.1 vs none: LIKED +3.000 ± 0.316, pleasure -0.115 ± 0.009, dips -0.001 ± 0.001
+   domain   best q for LIKED 0.35, for pleasure 0; q=0.1 vs none: LIKED +0.600 ± 0.169, pleasure -0.119 ± 0.008, dips -0.002 ± 0.000
+   aim      best q for LIKED 0.02, for pleasure 0.05; q=0.1 vs none: LIKED +0.050 ± 0.114, pleasure +0.027 ± 0.007, dips -0.005 ± 0.000
+  [equal]  q:             0     0.02     0.05      0.1      0.2     0.35      0.5      0.7
+   general  LIKED          9.15     9.70    10.50    11.60    13.25    13.90    13.55    13.55
+            acquired       2.15     2.65     3.35     4.35     5.90     6.55     6.20     6.20
+            pleasure     +1.136   +1.115   +1.077   +1.026   +0.943   +0.774   +0.581   +0.301
+            late         +1.315   +1.286   +1.231   +1.170   +1.067   +0.865   +0.641   +0.320
+            dips           1.3%     1.4%     1.5%     1.6%     1.5%     1.4%     1.4%     1.3%
+            capacity       0.00     0.25     0.47     0.66     0.80     0.87     0.91     0.93
+   domain   LIKED          9.15     9.40     9.50     9.80    10.20    10.20     9.85     9.35
+            acquired       2.15     2.40     2.45     2.65     3.00     3.05     2.75     2.45
+            pleasure     +1.136   +1.116   +1.080   +1.029   +0.953   +0.791   +0.603   +0.334
+            late         +1.315   +1.288   +1.241   +1.177   +1.085   +0.888   +0.673   +0.361
+            dips           1.3%     1.3%     1.3%     1.3%     1.2%     1.1%     1.1%     0.8%
+            capacity       0.00     0.14     0.30     0.49     0.68     0.82     0.88     0.93
+   aim      LIKED          9.15     9.10     8.90     8.80     8.70     8.15     7.40     6.70
+            acquired       2.15     2.10     1.90     1.80     1.80     1.35     0.85     0.55
+            pleasure     +1.136   +1.164   +1.179   +1.180   +1.154   +1.022   +0.851   +0.593
+            late         +1.315   +1.357   +1.375   +1.367   +1.318   +1.145   +0.940   +0.634
+            dips           1.3%     1.2%     1.1%     1.0%     0.9%     0.8%     0.8%     0.7%
+            capacity       0.00     0.25     0.47     0.66     0.80     0.87     0.91     0.93
+   general  best q for LIKED 0.35, for pleasure 0; q=0.1 vs none: LIKED +2.450 ± 0.266, pleasure -0.111 ± 0.006, dips +0.003 ± 0.001
+   domain   best q for LIKED 0.2, for pleasure 0; q=0.1 vs none: LIKED +0.650 ± 0.233, pleasure -0.107 ± 0.005, dips -0.001 ± 0.000
+   aim      best q for LIKED 0, for pleasure 0.1; q=0.1 vs none: LIKED -0.350 ± 0.131, pleasure +0.043 ± 0.004, dips -0.004 ± 0.000
+  [wears]  q:             0     0.02     0.05      0.1      0.2     0.35      0.5      0.7
+   general  LIKED          8.00     8.35     9.00    10.05    11.80    12.55    12.45    12.65
+            acquired       1.40     1.65     2.20     3.10     4.80     5.55     5.45     5.65
+            pleasure     +0.957   +0.939   +0.907   +0.864   +0.787   +0.644   +0.486   +0.264
+            late         +1.078   +1.057   +1.016   +0.964   +0.876   +0.713   +0.534   +0.280
+            dips           0.9%     0.9%     0.9%     1.2%     1.2%     1.1%     1.2%     1.1%
+            capacity       0.00     0.25     0.47     0.66     0.80     0.87     0.91     0.93
+   domain   LIKED          8.00     8.25     8.35     8.55     8.90     8.90     8.85     8.75
+            acquired       1.40     1.60     1.65     1.75     2.10     2.10     2.05     2.05
+            pleasure     +0.957   +0.939   +0.909   +0.869   +0.797   +0.658   +0.502   +0.289
+            late         +1.078   +1.056   +1.018   +0.972   +0.889   +0.732   +0.555   +0.311
+            dips           0.9%     0.9%     0.9%     0.8%     0.8%     0.7%     0.7%     0.6%
+            capacity       0.00     0.16     0.34     0.53     0.73     0.85     0.90     0.94
+   aim      LIKED          8.00     8.00     8.00     7.90     7.95     7.40     7.00     6.65
+            acquired       1.40     1.40     1.35     1.25     1.30     1.00     0.70     0.65
+            pleasure     +0.957   +0.988   +1.010   +1.023   +1.002   +0.895   +0.755   +0.552
+            late         +1.078   +1.125   +1.155   +1.165   +1.126   +0.991   +0.825   +0.586
+            dips           0.9%     0.8%     0.7%     0.6%     0.5%     0.5%     0.5%     0.4%
+            capacity       0.00     0.25     0.47     0.66     0.80     0.87     0.91     0.93
+   general  best q for LIKED 0.7, for pleasure 0; q=0.1 vs none: LIKED +2.050 ± 0.344, pleasure -0.094 ± 0.004, dips +0.003 ± 0.001
+   domain   best q for LIKED 0.2, for pleasure 0; q=0.1 vs none: LIKED +0.550 ± 0.135, pleasure -0.088 ± 0.003, dips -0.001 ± 0.000
+   aim      best q for LIKED 0, for pleasure 0.1; q=0.1 vs none: LIKED -0.100 ± 0.100, pleasure +0.066 ± 0.003, dips -0.003 ± 0.000
+  DOM_GAIN (how much faster domain practice trains its one patch), q=0.1, default durability: LIKED / pleasure
+   DOM_GAIN 1:  9.30 / +1.221 | DOM_GAIN 3:  9.65 / +1.227 | DOM_GAIN 10: 11.15 / +1.247 | general: 12.05 / +1.230
+   [302s]
+
+(b2) Does general inner work stop the curve levelling off? Learned-liked count (l0 < 0.3, rested liking >= 0.3) every 250 slots, mean over seeds, H = 6000, steady search 0.05;
+     '2nd half' = count(H)/count(H/2) - 1
+  [lasts]
+   no practice                                    t1000:  5.7 t2000:  9.2 t3000:  9.9 t4000: 10.8 t5000:  9.5 t6000:  9.5 | 2nd half   -5%
+   general q=0.1                                  t1000:  6.9 t2000: 12.9 t3000: 15.3 t4000: 16.8 t5000: 17.1 t6000: 14.7 | 2nd half   -4%
+   general q=0.35                                 t1000:  8.4 t2000: 15.8 t3000: 18.4 t4000: 19.9 t5000: 20.4 t6000: 18.4 | 2nd half   -1%
+   general q=0.1, UPKEEP=1 (no forgetting at X=1) t1000:  7.2 t2000: 15.0 t3000: 21.1 t4000: 25.6 t5000: 28.3 t6000: 29.0 | 2nd half  +37%
+   domain q=0.1                                   t1000:  6.0 t2000: 10.7 t3000: 11.1 t4000: 12.2 t5000: 10.9 t6000: 10.5 | 2nd half   -5%
+   aim q=0.1                                      t1000:  5.6 t2000:  9.0 t3000:  9.7 t4000: 10.3 t5000:  8.9 t6000:  9.2 | 2nd half   -5%
+   no forgetting (FORGET=0), no practice          t1000:  6.8 t2000: 14.2 t3000: 20.9 t4000: 28.4 t5000: 35.6 t6000: 42.5 | 2nd half +103%
+  [equal]
+   no practice                                    t1000:  4.9 t2000:  8.3 t3000:  9.5 t4000: 10.2 t5000:  9.5 t6000:  9.3 | 2nd half   -2%
+   general q=0.1                                  t1000:  6.0 t2000: 11.8 t3000: 13.7 t4000: 15.7 t5000: 16.1 t6000: 14.6 | 2nd half   +6%
+   general q=0.35                                 t1000:  7.5 t2000: 14.2 t3000: 17.2 t4000: 18.8 t5000: 19.1 t6000: 17.4 | 2nd half   +1%
+   general q=0.1, UPKEEP=1 (no forgetting at X=1) t1000:  6.3 t2000: 13.2 t3000: 18.8 t4000: 22.5 t5000: 25.9 t6000: 26.9 | 2nd half  +43%
+   domain q=0.1                                   t1000:  5.2 t2000:  9.3 t3000: 10.5 t4000: 11.8 t5000: 10.7 t6000: 10.6 | 2nd half   +1%
+   aim q=0.1                                      t1000:  4.9 t2000:  8.2 t3000:  9.2 t4000:  9.9 t5000:  8.9 t6000:  9.1 | 2nd half   -1%
+   no forgetting (FORGET=0), no practice          t1000:  5.7 t2000: 11.7 t3000: 17.6 t4000: 23.9 t5000: 29.8 t6000: 35.8 | 2nd half +103%
+  [wears]
+   no practice                                    t1000:  3.6 t2000:  6.6 t3000:  7.6 t4000:  7.9 t5000:  7.5 t6000:  7.6 | 2nd half   +0%
+   general q=0.1                                  t1000:  4.5 t2000:  8.8 t3000: 10.8 t4000: 12.3 t5000: 12.1 t6000: 11.9 | 2nd half  +10%
+   general q=0.35                                 t1000:  5.5 t2000: 10.8 t3000: 14.2 t4000: 14.6 t5000: 15.2 t6000: 14.6 | 2nd half   +3%
+   general q=0.1, UPKEEP=1 (no forgetting at X=1) t1000:  4.5 t2000:  9.5 t3000: 14.1 t4000: 17.8 t5000: 20.1 t6000: 21.2 | 2nd half  +51%
+   domain q=0.1                                   t1000:  3.9 t2000:  7.4 t3000:  8.6 t4000:  9.2 t5000:  8.5 t6000:  8.7 | 2nd half   +1%
+   aim q=0.1                                      t1000:  3.6 t2000:  6.6 t3000:  7.5 t4000:  7.6 t5000:  7.0 t6000:  7.3 | 2nd half   -2%
+   no forgetting (FORGET=0), no practice          t1000:  4.1 t2000:  8.6 t3000: 13.3 t4000: 17.6 t5000: 21.9 t6000: 26.4 | 2nd half  +98%
+   [393s]
+
+(c) Robustness: invented parameters redrawn log-uniformly within 3x (hx_stats.perturbed), 20 worlds, 4 seeds
+   each, the same worlds for every test and durability variant; THETA, H and each variant's acquired-taste fit fixed
+   Redrawn: EMA, SW, N_TRY, GAP, MAXTRIAL, FAM_L0, FAM_K, FORGET, R_MIN, R_MAX, PATCH_SD, CAND_K, L_NEAR, SLOPE, L_SD, ADOPT, C_LOOK, N_CUE, SEARCH_EVERY, MAXLOOK, R_LO, R_HI, SIG_RATE, P_SLOW, P_DROP, G_REF, PR_RATE, PR_DECAY, ENTRY, UPKEEP, DOM_GAIN, AIM, R_B
+   test (holds = share of worlds > 0)                                 | lasts                          | equal                          | wears                         
+   a growth dial: more pleasure than the best steady rate             |  20% (tie  0%) med -0.036      |  25% (tie  0%) med -0.042      |  20% (tie  0%) med -0.081     
+   a growth dial: more pleasure than steady at matched share          |  40% (tie  0%) med -0.012      |  45% (tie  0%) med -0.002      |  45% (tie  0%) med -0.003     
+   a growth dial: more LIKED than steady at matched share             |  45% (tie  5%) med -0.250      |  60% (tie  5%) med +0.750      |  40% (tie 10%) med -0.125     
+   a growth dial: more pleasure than the pleasure dial                |  45% (tie  0%) med -0.016      |  45% (tie  0%) med -0.013      |  40% (tie  0%) med -0.012     
+   a growth dial: more LIKED than the pleasure dial                   |  95% (tie  5%) med +3.875      | 100% (tie  0%) med +6.875      | 100% (tie  0%) med +6.875     
+   a growth dial: more pleasure than the fixed schedule               |  45% (tie  0%) med -0.018      |  60% (tie  0%) med +0.025      |  55% (tie  0%) med +0.015     
+   a growth dial: more LIKED than the fixed schedule                  |  75% (tie  0%) med +1.875      |  75% (tie  0%) med +1.875      |  65% (tie  0%) med +2.375     
+   a pleasure dial: less pleasure than the fixed schedule             |  60% (tie  0%) med +0.006      |  40% (tie  0%) med -0.022      |  50% (tie  0%) med -0.001     
+   a NOISE 1.0: growth dial loses to the best steady rate             |  85% (tie  0%) med +0.058      |  80% (tie  0%) med +0.064      |  85% (tie  0%) med +0.060     
+   b general practice (best q) raises LIKED over none                 |  95% (tie  5%) med +5.500      |  95% (tie  5%) med +5.750      |  95% (tie  5%) med +5.000     
+   b general practice q=0.1 lowers whole-life pleasure                |  95% (tie  0%) med +0.104      | 100% (tie  0%) med +0.107      | 100% (tie  0%) med +0.100     
+   b LIKED peaks at an interior split (0 < q* < 0.7)                  |  60% (tie  0%) med +0.500      |  70% (tie  0%) med +0.500      |  55% (tie  0%) med +0.500     
+   b general beats domain at the same q=0.1 (LIKED)                   |  90% (tie 10%) med +1.625      |  75% (tie 25%) med +1.875      |  70% (tie 30%) med +1.500     
+   b general q=0.1 raises the learned-liked plateau (H 6000)          |  90% (tie 10%) med +12.250     |  90% (tie 10%) med +11.000     |  90% (tie 10%) med +9.250     
+   b general q=0.1: curve still rising in 2nd half (H 6000, > +10%)   |  90% (tie  0%) med +0.430      |  90% (tie  0%) med +0.507      |  90% (tie  0%) med +0.619     
+   b no practice: curve still rising in 2nd half (H 6000, > +10%)     |  60% (tie  0%) med +0.109      |  55% (tie  0%) med +0.068      |  50% (tie  0%) med +0.045     
+   b aim cuts dips (q=0.1 vs none)                                    | 100% (tie  0%) med +0.002      | 100% (tie  0%) med +0.001      |  95% (tie  5%) med +0.002     
+   b aim raises whole-life pleasure, net of practice time (q=0.1)     |  55% (tie  0%) med +0.025      |  60% (tie  0%) med +0.052      |  60% (tie  0%) med +0.049     
+   b aim does not raise LIKED (q=0.1 vs none; ties count)             |  85% (tie  0%) med +0.250      |  80% (tie  0%) med +0.000      |  85% (tie  0%) med +0.000     
+   b general raises LIKED more than aim (q=0.1)                       |  90% (tie 10%) med +3.375      |  80% (tie 20%) med +3.250      |  80% (tie 20%) med +3.125     
+   [724s]
