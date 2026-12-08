@@ -63,4 +63,5 @@ run hx_bridges.py
 run hx_axes.py
 # Fourth round: search dial and inner work (~12 min on 2 cores; HX_SEEDS, HX_WORLDS, HX_PROCS as above).
 run hx_search_inner.py
+run hx_search_inner.py "pleasure" "_pleasure"   # (b3) the practice's pleasure side (~10 min on 2 cores)
 echo done

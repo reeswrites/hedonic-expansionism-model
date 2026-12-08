@@ -55,6 +55,14 @@ capacity X += PR_RATE (1 - X) per practice slot, which decays by PR_DECAY per sl
             slot's felt value (search and practice slots too); no change to entry or upkeep, and
             choices are unchanged (E and the dials use the value without it).
 Search in test (b) is steady at R_B.
+Practice's pleasure side (b3; run with the argument "pleasure", off by default) [assumed]. Two switches
+on general practice, each usable alone; the expansion effects (entry, upkeep) can be switched off too:
+  intrinsic a practice slot is worth INTR felt pleasure instead of 0, set as a fraction (0, 1/4, 1/2) of
+            a typical patch slot: the mean felt value of a non-practice, non-search slot with no
+            practice, per durability variant. Like AIM, it is felt only: choices, E and the dials use 0.
+  reset     practice undoes adaptation: the recovery rates of freshness and novelty (RHO, EPS, the
+            model's existing satiation/adaptation recovery) are multiplied by (1 + RESET X), so liked
+            sources feel fresh sooner. No change to entry or upkeep.
 
 Measures (hx_discovery). LIKED = known candidates whose rested liking l0 + G_K(S) m (with the current
 entry effect) stays >= THETA at every checkpoint (every 50 slots) of the last third; split into
@@ -131,9 +139,11 @@ def world(seed, near=None):
 
 
 def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
-        H=None, full=False):
+        H=None, full=False, expand=True, reset=0.0, intr=0.0):
     """One life. pol: steady | schedule | pleasure | pleasure_mvt | growth. inner: None | general |
-    domain | aim, practised a share q of slots. look: any | local | long | mixed (stretch)."""
+    domain | aim, practised a share q of slots. look: any | local | long | mixed (stretch).
+    b3 (general only): expand=False switches off the entry and upkeep effects; reset multiplies the
+    freshness/novelty recovery rates by (1 + reset X); intr is the felt value of a practice slot."""
     w = world(seed, near)
     K, l0b, patch = w["K"], w["l0"], w["patch"]
     n = len(K)
@@ -171,7 +181,7 @@ def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
 
     def eff():
         if inner == "general":
-            return np.full(n, X)
+            return np.full(n, X) if expand else np.zeros(n)
         if inner == "domain":
             return np.where(patch >= 0, Xp[np.maximum(patch, 0)], 0.0)
         return np.zeros(n)
@@ -301,13 +311,19 @@ def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
         kind[t] = act
         raw[t] = v
         vals[t] = v + (P["AIM"] * X if inner == "aim" else 0.0)
+        if intr and act == 2:                                 # b3: felt pleasure of the practice itself
+            vals[t] += intr
         E = v if E is None else (E + (v - E) / (t + 1) if t < FAM else E + P["EMA"] * (v - E))
         cur = i if i >= 0 else -1
         rec = np.ones(n, bool)
         if i >= 0:
             rec[i] = False
-        h[rec] = 1 - (1 - h[rec]) * rh
-        m[rec] = 1 - (1 - m[rec]) * rm
+        if reset:                                            # b3: practice speeds recovery from adaptation
+            h[rec] = 1 - (1 - h[rec]) * np.exp(-P["RHO"] * (1 + reset * X))
+            m[rec] = 1 - (1 - m[rec]) * np.exp(-P["EPS"] * (1 + reset * X))
+        else:
+            h[rec] = 1 - (1 - h[rec]) * rh
+            m[rec] = 1 - (1 - m[rec]) * rm
         S[rec] *= 1 - P["FORGET"] * (1 - P["UPKEEP"] * e[rec])
         X *= 1 - P["PR_DECAY"]
         Xp *= 1 - P["PR_DECAY"]
@@ -563,7 +579,162 @@ def section_curve(SEEDS):
                       + f" | 2nd half {c[-1] / c[len(c) // 2 - 1] - 1:+5.0%}")
 
 
-if __name__ == "__main__":
+# ------------------------------------------------------------ b3: the practice's pleasure side
+PX = dict(RESET=1.0)                      # b3: recovery from adaptation x (1 + RESET X) [assumed]
+INTR_FRACS = [0.0, 0.25, 0.5]             # b3: practice-slot pleasure, as a fraction of a typical patch slot [assumed]
+COMBOS = [                                # label, run kwargs (inner="general"), intrinsic on?
+    ("expansion only (finding 23)", dict(), False),
+    ("no effect at all (pure cost)", dict(expand=False), False),
+    ("reset only", dict(expand=False, reset="R"), False),
+    ("intrinsic only", dict(expand=False), True),
+    ("both (reset + intrinsic)", dict(expand=False, reset="R"), True),
+    ("expansion + both", dict(reset="R"), True),
+]
+
+
+def patch_slot(seeds):
+    """Typical patch slot: mean felt value of a non-search slot with no practice (dead slots are 0)."""
+    rs = runs(seeds, inner="general", q=0.0)
+    return float(np.mean([r["pl"] / (1 - r["search"]) for r in rs]))
+
+
+def ckw(kw, ref, f, R=None):
+    kw = dict(kw)
+    if kw.get("reset") == "R":
+        kw["reset"] = PX["RESET"] if R is None else R
+    if f:
+        kw["intr"] = f * ref
+    return kw
+
+
+def b3_variant(args):
+    vn, SEEDS = args
+    out = []
+    with DU.variant(DU.VARIANTS[vn]):
+        ref = patch_slot(SEEDS)
+        b0 = {k: per_seed(SEEDS, k, inner="general", q=0.0) for k in ("liked", "pl", "acq")}
+        out.append(f"  [{vn}]  typical patch slot {ref:.3f}; intrinsic levels "
+                   + ", ".join(f"{f:g} -> {f * ref:.3f}" for f in INTR_FRACS[1:]) + "; q:"
+                   + "".join(f"{x:>8g}" for x in SPLITS))
+        for lab, kw, intr in COMBOS:
+            fr = INTR_FRACS[1:] if intr else [0.0]
+            if kw.get("reset") and intr:
+                fr = INTR_FRACS                      # f = 0 shows the reset (+ expansion) dynamics alone
+            for f in fr:
+                k2 = ckw(kw, ref, f)
+                rs = [avg(SEEDS, inner="general", q=x, **k2) for x in SPLITS]
+                name = lab + (f", intrinsic {f:g}" if intr else "")
+                out.append(f"   {name:44s} pleasure " + "".join(f"{r['pl']:+8.3f}" for r in rs))
+                out.append(f"   {'':44s} LIKED    " + "".join(f"{r['liked']:8.2f}" for r in rs))
+                out.append(f"   {'':44s} acquired " + "".join(f"{r['acq']:8.2f}" for r in rs))
+                qp = SPLITS[int(np.argmax([r["pl"] for r in rs]))]
+                qL = SPLITS[int(np.argmax([r["liked"] for r in rs]))]
+                line = (f"   {'':44s} best q for pleasure {qp:g}, for LIKED {qL:g}; q=0.1 vs none: pleasure "
+                        + pd(b0["pl"], per_seed(SEEDS, "pl", inner="general", q=0.1, **k2)) + ", LIKED "
+                        + pd(b0["liked"], per_seed(SEEDS, "liked", inner="general", q=0.1, **k2)) + ", acquired "
+                        + pd(b0["acq"], per_seed(SEEDS, "acq", inner="general", q=0.1, **k2)))
+                if not f:                            # break-even intrinsic level for these dynamics
+                    be = [(b0["pl"].mean() - r["pl"]) / (ref * r["practice"]) for r in rs[1:]]
+                    line += "\n   " + " " * 44 + " break-even intrinsic fraction by q: " + " ".join(
+                        f"{x:g}:{b:+.2f}" for x, b in zip(SPLITS[1:], be))
+                out.append(line)
+        # check: intrinsic pleasure is felt only, so it adds exactly intr x practice share
+        r0, r1 = avg(SEEDS, inner="general", q=0.1), avg(SEEDS, inner="general", q=0.1, intr=0.5 * ref)
+        out.append(f"   check: expansion only q=0.1, intrinsic 0.5 adds {r1['pl'] - r0['pl']:+.4f} = 0.5 x slot x share "
+                   f"{0.5 * ref * r0['practice']:+.4f}; LIKED unchanged {r1['liked'] - r0['liked']:+.2f}")
+    return "\n".join(out)
+
+
+def section_b3(SEEDS, procs):
+    import multiprocessing as mp
+    print("\n(b3) THE PRACTICE'S PLEASURE SIDE. General practice (share q, steady search %g, FORGET %g) with two extra"
+          % (P["R_B"], P["FORGET"]))
+    print("     switches: intrinsic = a practice slot is felt as a fraction (0, 1/4, 1/2) of a typical patch slot instead of 0")
+    print("     (felt only; choices unchanged); reset = recovery from satiation and adaptation (RHO, EPS) x (1 + %g X), no"
+          % PX["RESET"])
+    print("     change to entry or upkeep. 'Expansion' = finding 23's entry and upkeep effects. Pleasure = whole-life mean")
+    print("     felt value per slot. Break-even intrinsic fraction = the fraction at which practice at share q matches no")
+    print("     practice in whole-life pleasure (negative: practice already pays with no intrinsic pleasure).")
+    with mp.Pool(procs) as pool:
+        for txt in pool.map(b3_variant, [(vn, SEEDS) for vn in VNAMES]):
+            print(txt, flush=True)
+    print("  RESET strength (reset only, no intrinsic, q=0.1 vs none; default durability): pleasure / LIKED")
+    cells = []
+    for R in [0.5, 1.0, 3.0, 10.0]:
+        a0 = {k: per_seed(SEEDS, k, inner="general", q=0.0) for k in ("pl", "liked")}
+        k2 = dict(expand=False, reset=R)
+        cells.append(f"RESET {R:g}: " + pd(a0["pl"], per_seed(SEEDS, "pl", inner="general", q=0.1, **k2)) + " / "
+                     + pd(a0["liked"], per_seed(SEEDS, "liked", inner="general", q=0.1, **k2)))
+    print("   " + "\n   ".join(cells))
+
+
+def b3_world(args):
+    wi, vn = args
+    _CACHE.clear()
+    rng = np.random.default_rng(9300 + wi)
+    R = PX["RESET"] * 3.0 ** np.random.default_rng(9400 + wi).uniform(-1, 1)
+    with DU.variant(DU.VARIANTS[vn]), ST.perturbed(P, rng, ROB_KEYS, 3.0):
+        P["R_HI"] = max(P["R_HI"], P["R_LO"])
+        ref = patch_slot(NS)
+        p0, L0 = m1("pl", inner="general", q=0.0), m1("liked", inner="general", q=0.0)
+        g = lambda key, **kw: m1(key, inner="general", q=0.1, **kw)  # noqa: E731
+        ex = avg(NS, inner="general", q=0.1)
+        be_ex = (p0 - ex["pl"]) / (ref * ex["practice"])
+        rr = avg(NS, inner="general", q=0.1, expand=False, reset=R)
+        be_rb = (p0 - g("pl", reset=R)) / (ref * ex["practice"])
+        out = [g("pl", expand=False, reset=R) - p0,
+               L0 - g("liked", expand=False, reset=R) + 1e-9,
+               g("liked") - g("liked", expand=False, reset=R),
+               0.5 - be_ex, 0.5 - be_rb,
+               g("pl", reset=R, intr=0.25 * ref) - p0,
+               rr["pl"] + 0.25 * ref * rr["practice"] - p0,
+               be_ex, be_rb]
+    _CACHE.clear()
+    return out
+
+
+B3_TESTS = ["reset only (no intrinsic) q=0.1 raises whole-life pleasure",
+            "reset only q=0.1 does not raise LIKED (ties count)",
+            "expansion only raises LIKED more than reset only (q=0.1)",
+            "expansion only q=0.1 breaks even below intrinsic 1/2",
+            "expansion + reset q=0.1 breaks even below intrinsic 1/2",
+            "expansion + both (intrinsic 1/4) q=0.1 raises pleasure",
+            "both, no expansion (intrinsic 1/4) q=0.1 raises pleasure"]
+
+
+def section_b3_rob(NW, procs):
+    import multiprocessing as mp
+    print(f"\n(b3 robustness) Invented parameters redrawn as in (c) (same worlds), RESET redrawn within 3x of {PX['RESET']:g};")
+    print(f"   {NW} worlds, {NS} seeds each")
+    with mp.Pool(procs) as pool:
+        res = {vn: np.array(pool.map(b3_world, [(w_, vn) for w_ in range(NW)])) for vn in VNAMES}
+    print(f"   {'test (holds = share of worlds > 0)':66s}" + "".join(f" | {vn:30s}" for vn in VNAMES))
+    for j, name in enumerate(B3_TESTS):
+        cells = []
+        for vn in VNAMES:
+            v = res[vn][:, j]
+            cells.append(f"{100 * np.mean(v > 1e-12):3.0f}% (tie {100 * np.mean(np.abs(v) <= 1e-12):2.0f}%) med {np.median(v):+.3f}")
+        print(f"   {name:66s}" + "".join(f" | {c:30s}" for c in cells))
+    for j, name in [(7, "break-even intrinsic fraction, expansion only"), (8, "break-even intrinsic fraction, expansion + reset")]:
+        print(f"   {name:66s}" + "".join(
+            f" | median {np.median(res[vn][:, j]):+.2f} (IQR {np.percentile(res[vn][:, j], 25):+.2f}"
+            f" to {np.percentile(res[vn][:, j], 75):+.2f})" for vn in VNAMES))
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["pleasure"]:
+    T0 = time.time()
+    SEEDS = int(os.environ.get("HX_SEEDS", 20))
+    NW = int(os.environ.get("HX_WORLDS", 20))
+    PROCS = int(os.environ.get("HX_PROCS", 2))
+    print(__doc__.split("\n")[0])
+    print("Part (b3) only: the pleasure side of general inner work. Run with the argument 'pleasure'.")
+    print("Invented parameters:", ", ".join(f"{k}={v:g}" for k, v in P.items()), f"NOISE={NOISE} BIAS={BIAS} THETA={THETA}")
+    print(f"New (b3): RESET={PX['RESET']:g}, intrinsic fractions {INTR_FRACS}; {SEEDS} seeds; durability variants {DU.VARIANTS}")
+    section_b3(SEEDS, PROCS)
+    print(f"   [{time.time() - T0:.0f}s]", flush=True)
+    section_b3_rob(NW, PROCS)
+    print(f"   [{time.time() - T0:.0f}s]")
+elif __name__ == "__main__":
     import multiprocessing as mp
     T0 = time.time()
     SEEDS = int(os.environ.get("HX_SEEDS", 20))
