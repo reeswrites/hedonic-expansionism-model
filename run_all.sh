@@ -38,4 +38,20 @@ run hx_pair.py
 run hx_acquired_taste.py
 run hx_foraging.py
 run hx_digestion_budget.py
+# Second-round forager scripts. The robustness sweeps make these slow: about 4-5 hours in all on
+# one core (learning forager ~75 min, drift ~45, discovery ~40, coforager ~25, choice mix ~22,
+# memory ~22, variation ~19, F1 check ~5).
+run hx_f1_check.py
+run hx_learning_forager.py
+run hx_learning_forager.py "--liked" "_liked"
+run hx_choice_mix.py
+run hx_coforager.py
+run hx_coforager.py "--liked" "_liked"
+run hx_variation.py
+run hx_memory.py
+run hx_discovery.py
+run hx_discovery.py "--friend" "_friend"
+run hx_drift.py
+run hx_consistency.py
+run hx_consistency.py "--ant" "_ant"
 echo done

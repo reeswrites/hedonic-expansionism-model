@@ -1,0 +1,173 @@
+Do the models agree? Isolated results versus the combined model, finding by finding.
+--ant: hx_combined's anticipated-growth hook ON (cfg ant=1.0) in every combined run; 'off' keeps LP.
+20 paired seeds per combined contrast unless noted; 'holds' needs > 2 SE in the isolated direction.
+
+F1. Breadth is a safety net, not an endless boost (isolated: hx_model.py P2, P5)
+  1a returns to more favourites diminish: (V4-V2) - (V16-V8) > 0
+    isolated                 holds  P* gain 2->4 +0.267 vs 8->16 +0.105
+    combined, others off     holds  +0.543 ±0.002
+    combined, others on      holds  +0.044 ±0.002
+    combined, default life   tie    +0.004 ±0.003
+    note: combined: n sensory sources with distinct profiles, liking-driven (as in hx_combined c1)
+  1b losing the favourite costs less with 16 favourites than 2 (pleasure lost t150-170)
+    isolated                 holds  expected convex grief n=1 0.0491 vs n=10 0.0073
+    combined, others off     holds  +0.709 ±0.008
+    combined, others on      holds  +0.107 ±0.013
+    combined, default life   tie    +0.000 ±0.001
+    note: combined removes a sensory source (lost pleasure only; grief exists only for people)
+  1c grief cost of losses is smaller spread over 4 close people than 1 (convex grief)
+    isolated                 holds  expected convex grief n=1 0.0491 vs n=10 0.0073
+    combined, others off     holds  +0.018 ±0.007
+    combined, others on      tie    +0.008 ±0.004
+    combined, default life   tie    +0.040 ±0.027
+    note: cost = V(GRIEF=0) - V(GRIEF=10), Q=0.004, 60 seeds. hx_combined hard-codes grief as share^2, so the README's exception (linear grief: breadth no help) cannot be tested there
+
+F4. Numbing: a bridge can help, a habit is worse than nothing when distress fades (isolated: hx_relief_types2.py, P4b)
+  4a habit (numb whenever S>0.5) is worse than nothing: V(nothing) - V(habit) > 0
+    isolated                 holds  fade 0.05: nothing 16.1 vs habit -39.7; at the script's fade 0.03: -107.8 vs -40.6 (habit better)
+    combined, others off     holds  +2.217 ±0.002
+    combined, others on      holds  +1.650 ±0.008
+    combined, default life   holds  +1.535 ±0.023
+    note: isolated: mu 0.15, rebound 0.3, no clean relief, T=100 discounted; habit < nothing needs fast enough natural fading (P4b Prop. 2 is the asymptotic version). Combined: mean V t0-150 from S0=6; 'off' keeps numbing's rebound, capacity cost and distress-numbing (all in the isolated model); 'life' has clean relief and shocks
+  4b bridge (numb only at the start) beats nothing: V(bridge) - V(nothing) > 0
+    isolated                 holds  fade 0.05: bridge (numb while S>6) 142.0 vs nothing 16.1; fade 0.03: 51.4 vs -107.8
+    combined, others off     holds  +0.976 ±0.003
+    combined, others on      holds  +0.182 ±0.005
+    combined, default life   holds  +0.138 ±0.006
+    note: isolated bridge = one dose; combined bridge = first 2 periods
+
+F5. Urges are a lagging guess: letting liking steer beats letting the urge steer (isolated: hx_p7.py)
+  5a renewing sources only: V(liking steers) - V(urge steers) > 0
+    isolated                 holds  V liking 60.4 vs urge 33.7 (no sensitization); 60.4 vs 2.0 (sens 0.3)
+    combined, others off     holds  +0.479 ±0.002
+    combined, others on      holds  +0.084 ±0.003
+    combined, default life   holds  +0.458 ±0.009
+    note: P7 analogue: 5 renewing sources. 'off' = flat salience, no sensitization, no feed; the urge's own lag (cached value, fast-habituating motivation) stays
+  5b with skill and sensitizing sources (the README's 'things that keep giving')
+    isolated                 holds  V liking 60.4 vs urge 33.7 (no sensitization); 60.4 vs 2.0 (sens 0.3)
+    combined, others off     holds  +0.815 ±0.006
+    combined, others on      holds  +1.161 ±0.007
+    combined, default life   holds  +0.328 ±0.003
+    note: 'on' = hx_combined c5 world (feed present, biased salience). 'off' also removes the curiosity bonus LP, so liking is purely myopic and never invests in skill or sensitizing sources
+  5c as 5b, others off but liking keeps its curiosity bonus (expected growth, LP)
+    isolated                 holds  V liking 60.4 vs urge 33.7 (no sensitization); 60.4 vs 2.0 (sens 0.3)
+    combined, others off     holds  +0.815 ±0.006
+    combined, others on      holds  as 5b
+    combined, default life   holds  as 5b
+
+F6. New tastes need spacing and a calm mind (isolated: hx_acquired_taste.py, calibrated)
+  6a spaced exposure keeps the taste alive more than massed: P(spaced) - P(massed) > 0
+    isolated                 holds  P(acquire) K=2 l0=-0.5: gap 3 0.48 vs massed 0.00
+    combined, others off     holds  +0.600 ±0.091
+    combined, others on      holds  +0.300 ±0.085
+    combined, default life   holds  +0.367 ±0.089
+    note: combined metric: share of 30 seeds not filed as 'bad' during 60 planned exposures (c6)
+  6b distress lowers it: P(calm) - P(distressed, S0=5) > 0 (spaced)
+    isolated                 holds  P(acquire) gap 3: calm 0.48 vs s=0.5 0.12
+    combined, others off     holds  +0.600 ±0.091
+    combined, others on      holds  +0.300 ±0.085
+    combined, default life   holds  +0.367 ±0.089
+    note: in both models distress acts here through the chance of giving up after an unpleasant try. In the combined model massed and distressed both give up at once (0%), so 6a and 6b show the same numbers
+
+F7. Activities and skills outlast purchases (isolated: hx_adaptation_ladder.py E1)
+  7a a skill source added at t=100 holds its gain better than a purchase: (late-early) skill - (late-early) material > 0
+    isolated                 holds  kept late/early: material 14%, skill 175%, sensitizing 110%
+    combined, others off     holds  +0.535 ±0.007 [gain early/late: mate +0.60/+0.33, skil +0.93/+1.19, sens +0.63/+0.60]
+    combined, others on      holds  +0.305 ±0.007 [gain early/late: mate +0.39/+0.21, skil +0.59/+0.72, sens +0.59/+0.59]
+    combined, default life   holds  +0.205 ±0.009 [gain early/late: mate +0.30/+0.13, skil -0.00/+0.04, sens -0.03/-0.02]
+    note: 'off' keeps reference points, loss aversion and satiety spillover (all in the isolated model)
+  7b a sensitizing source added at t=100 holds its gain better than a purchase: (late-early) sensitizing - (late-early) material > 0
+    isolated                 holds  kept late/early: material 14%, skill 175%, sensitizing 110%
+    combined, others off     holds  +0.243 ±0.005
+    combined, others on      holds  +0.192 ±0.006
+    combined, default life   holds  +0.178 ±0.008
+    note: 'off' keeps reference points, loss aversion and satiety spillover (all in the isolated model)
+
+F9. Calm beats keyed-up (isolated: hx_arousal.py T1)
+  9a moderate arousal beats low: V(0.5) - V(0.2) > 0 (no equanimity)
+    isolated                 holds  +0.06 (felt valence; e=0: a.2 0.37, a.5 0.43, a.8 -0.30)
+    combined, others off     holds  +0.414 ±0.010
+    combined, others on      holds  +0.671 ±0.005
+    combined, default life   tie    -0.019 ±0.012
+    note: 'off' keeps distress (the combined model's only aversive channel) and its capture of attention; the isolated model's aversive parts are always present
+  9b moderate arousal beats high: V(0.5) - V(0.8) > 0 (no equanimity)
+    isolated                 holds  +0.73 (felt valence; e=0: a.2 0.37, a.5 0.43, a.8 -0.30)
+    combined, others off     holds  +0.592 ±0.004
+    combined, others on      holds  +0.728 ±0.004
+    combined, default life   holds  +0.210 ±0.019
+  9c high arousal is worst without equanimity: V(0.2) - V(0.8) > 0
+    isolated                 holds  +0.67 (felt valence; e=0: a.2 0.37, a.5 0.43, a.8 -0.30)
+    combined, others off     holds  +0.177 ±0.007
+    combined, others on      holds  +0.057 ±0.004
+    combined, default life   holds  +0.229 ±0.008
+  9d equanimity helps more at high arousal: gain(0.8) - gain(0.2) > 0
+    isolated                 holds  +0.19 (felt valence; e=0: a.2 0.37, a.5 0.43, a.8 -0.30)
+    combined, others off     holds  +0.159 ±0.006
+    combined, others on      holds  +0.074 ±0.003
+    combined, default life   holds  +0.158 ±0.007
+
+F13. Return past the point where you'd normally leave (isolated: hx_foraging.py)
+  13a committed returns acquire more complex tastes than the leave rule
+    isolated                 holds  acquired 2.80 vs 0.05 of 4
+    combined, others off     tie    +0.000 ±0.000 [free uses of the taste: leave 252, return 240; liked at end after returns 100%]
+    combined, others on      tie    +0.000 ±0.000 [free uses of the taste: leave 136, return 124; liked at end after returns 100%]
+    combined, default life   tie    +0.000 ±0.000 [free uses of the taste: leave 57, return 45; liked at end after returns 100%]
+    note: hx_combined has no MVT leave rule; its myopic liking chooser stands in (it, like the oracle leave rule, scores a source by its true next value and ignores the capital later uses would add). One candidate taste (K=2, l0=-0.5), not four (K~6). Acquired = liked at end AND chosen freely afterwards. With --ant the stand-in is no longer myopic: it anticipates the taste's growth, so it acquires the taste without committed returns and a tie means anticipation did the returns' job
+  13b committed returns raise long-run pleasure: V(return) - V(leave), t200-300
+    isolated                 holds  late pleasure +0.657 ±0.045
+    combined, others off     tie    +0.000 ±0.005
+    combined, others on      tie    -0.002 ±0.004
+    combined, default life   tie    +0.001 ±0.002
+    note: in 'on' the acquired taste takes slots from the sensitizing source (whose value builds with regular use); the isolated habitat has no growing sources to displace
+  13c distress shrinks the returns' edge: edge(calm) - edge(chronic inflow 0.15) > 0
+    isolated                 holds  edge s=0 +0.657 vs s=0.5 +0.313
+    combined, others off     tie    +0.006 ±0.005
+    combined, others on      tie    -0.004 ±0.004
+    combined, default life   tie    +0.001 ±0.002
+    note: 'off' keeps distress blocking learning (GS), the isolated model's SG
+  13d a feed cuts the leave rule's acquisitions (poor habitat)
+    isolated                 holds  0.90 -> 0.35..0.65 (from results/hx_foraging.txt)
+    combined, others off     n/a    leave rule acquires nothing even without a feed
+    combined, others on      n/a    as off
+    combined, default life   n/a    as off
+    note: untestable in hx_combined: its leave-rule stand-in is already at zero, and it has no poor-habitat setting (familiar sources are always liked)
+
+F14. Depth and breadth compete once skills cost upkeep (isolated: hx_digestion_budget.py)
+  isolated interaction I (<0: compete): no budget -0.110, units -0.926, skills -1.191; no budget and no loss +0.231
+  14a with a budget, depth and breadth compete: interaction I < 0
+    isolated                 holds  I = -0.926 (units budget), -1.191 (skills budget)
+    combined, others off     n/a    no budget in hx_combined
+    combined, others on      n/a    no budget in hx_combined
+    combined, default life   n/a    no budget in hx_combined
+    note: hx_combined has no upkeep, no forgetting of skill and no loss of non-social sources
+  14b analogue without budget or loss (time is the only shared cost): I > 0, they don't compete
+    isolated                 holds  I = +0.231 (no budget, no loss: complements), -0.110 (no budget, loss on)
+    combined, others off     holds  +0.786 ±0.007
+    combined, others on      tie    +0.032 ±0.030
+    combined, default life   tie    -0.000 ±0.000
+    note: combined: 2 vs 8 copies of its skill source, shallow (struct 0.5) vs deep (struct 2.0), liking-driven, V t150-300; I shown as V(8d)-V(2d)-V(8s)+V(2s). Isolated rotates round robin
+
+SUMMARY (direction only; holds / tie / FAILS / n/a)
+  check                                                                                        iso    off    on     life  
+  1a returns to more favourites diminish: (V4-V2) - (V16-V8) > 0                               holds  holds  holds  tie   
+  1b losing the favourite costs less with 16 favourites than 2 (pleasure lost t150-170)        holds  holds  holds  tie   
+  1c grief cost of losses is smaller spread over 4 close people than 1 (convex grief)          holds  holds  tie    tie   
+  4a habit (numb whenever S>0.5) is worse than nothing: V(nothing) - V(habit) > 0              holds  holds  holds  holds 
+  4b bridge (numb only at the start) beats nothing: V(bridge) - V(nothing) > 0                 holds  holds  holds  holds 
+  5a renewing sources only: V(liking steers) - V(urge steers) > 0                              holds  holds  holds  holds 
+  5b with skill and sensitizing sources (the README's 'things that keep giving')               holds  holds  holds  holds 
+  5c as 5b, others off but liking keeps its curiosity bonus (expected growth, LP)              holds  holds  holds  holds 
+  6a spaced exposure keeps the taste alive more than massed: P(spaced) - P(massed) > 0         holds  holds  holds  holds 
+  6b distress lowers it: P(calm) - P(distressed, S0=5) > 0 (spaced)                            holds  holds  holds  holds 
+  7a a skill source added at t=100 holds its gain better than a purchase: (late-early) skill - holds  holds  holds  holds 
+  7b a sensitizing source added at t=100 holds its gain better than a purchase: (late-early) s holds  holds  holds  holds 
+  9a moderate arousal beats low: V(0.5) - V(0.2) > 0 (no equanimity)                           holds  holds  holds  tie   
+  9b moderate arousal beats high: V(0.5) - V(0.8) > 0 (no equanimity)                          holds  holds  holds  holds 
+  9c high arousal is worst without equanimity: V(0.2) - V(0.8) > 0                             holds  holds  holds  holds 
+  9d equanimity helps more at high arousal: gain(0.8) - gain(0.2) > 0                          holds  holds  holds  holds 
+  13a committed returns acquire more complex tastes than the leave rule                        holds  tie    tie    tie   
+  13b committed returns raise long-run pleasure: V(return) - V(leave), t200-300                holds  tie    tie    tie   
+  13c distress shrinks the returns' edge: edge(calm) - edge(chronic inflow 0.15) > 0           holds  tie    tie    tie   
+  13d a feed cuts the leave rule's acquisitions (poor habitat)                                 holds  n/a    n/a    n/a   
+  14a with a budget, depth and breadth compete: interaction I < 0                              holds  n/a    n/a    n/a   
+  14b analogue without budget or loss (time is the only shared cost): I > 0, they don't compet holds  holds  tie    tie   

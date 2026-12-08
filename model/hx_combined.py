@@ -8,7 +8,10 @@ One agent, one shared parameter set P, T periods of SLOTS uses each. Sources by 
   numb (fast relief, capacity cost, opponent-process rebound), acquired (Berlyne two-factor,
   calibrated to Szpunar 2004), practice (meditation: trains equanimity e / concept release cr).
 Opt-in, off by default: felt craving (tension, ref_infl; hx_craving.py); flattened or more vivid
-  liking and careless choice (flat, vivid, flat_choice; hx_equanimity.py).
+  liking and careless choice (flat, vivid, flat_choice; hx_equanimity.py); anticipated growth
+  (ant = weight; hx_choice_mix.py): liking adds the rise in rested liking one more use would bring
+  over the LP horizon, for skill, sensitizing AND acquired sources, in place of the flat curiosity
+  bonus, and the acquired taste joins the free-choice pool before its scheduled trials end.
 Felt yield of a use = g(S) * capacity * dull * attention(arousal, S, e) * base + competence.
   dull = 1 - K0*x*(1-cr) (categorizing load from expertise x) dulls positives AND felt suffering.
   attention = engagement(a) * (1+0.3a) / (1 + CAPT*S*(1-e)*(1+a))   (capture, inverted U)
@@ -102,15 +105,37 @@ def liking_score(s, st, cfg):
     if k == "numb":
         return felt(s, st, False) + P["LAM"] * P["RHO_N"] * st["S"]
     y = felt(s, st, k == "feed" or cfg.get("bg", 0) > 0.5)
-    learn = g(st["S"]) * st["c"]                     # curiosity: expected liking gain (LP horizon)
-    if k == "skill" and s["struct"] > 0:
-        y += P["LP"] * 0.02 * learn
-    if k == "sensitizing":
-        y += P["LP"] * 0.04 * learn * (2.5 - s["sens"]) * s["l"] * 0.1
+    if cfg.get("ant") is not None:                   # opt-in (hx_choice_mix.py): anticipated growth
+        y += cfg["ant"] * anticipation(s, st)
+    else:
+        learn = g(st["S"]) * st["c"]                 # curiosity: expected liking gain (LP horizon)
+        if k == "skill" and s["struct"] > 0:
+            y += P["LP"] * 0.02 * learn
+        if k == "sensitizing":
+            y += P["LP"] * 0.04 * learn * (2.5 - s["sens"]) * s["l"] * 0.1
     if k == "social":                                # feel the battery about to run low
         B = st["B"] - P["DRAIN"] / P["SLOTS"] / max(st["gamma"], 0.2)
         y -= P["LAM"] * 0.3 * max(0.0, P["B_LOW"] - B) / P["B_LOW"]
     return y
+
+
+def anticipation(s, st):
+    """Opt-in hook (cfg["ant"] = weight; see hx_choice_mix.py): the rise in rested liking that one
+    more use would add, counted over the curiosity horizon LP. Replaces the flat curiosity bonus
+    above, and extends it to the acquired taste, which the flat bonus never covered:
+      skill        LP * (structure learned per use)
+      sensitizing  LP * (rise in sensitivity per use) * l
+      acquired     LP * ACQ_A * (exp(-F/ACQ_SIG) - exp(-(F + learn)/ACQ_SIG))
+    The forager knows each source's growth form (an oracle on structure, as in hx_choice_mix)."""
+    k, learn = s["kind"], g(st["S"]) * st["c"]
+    if k == "skill":
+        return P["LP"] * min(0.02 * learn, s["struct"])
+    if k == "sensitizing":
+        return P["LP"] * 0.04 * learn * (2.5 - s["sens"]) * s["l"]
+    if k == "acquired":
+        F, sig = s["F"], P["ACQ_SIG"]
+        return P["LP"] * P["ACQ_A"] * (np.exp(-F / sig) - np.exp(-(F + learn) / sig))
+    return 0.0
 
 
 def want_score(s, st, cfg):
@@ -177,7 +202,8 @@ def run(cfg, seed=0):
         ban = set(cfg.get("ban", ())) | {"material", "practice"}
         while len(chosen) < SL:
             pool = [s for s in W if s["kind"] not in ban and all(s is not c for c in chosen)
-                    and not (s["kind"] == "acquired" and (s["quit"] or s["n"] < P["ACQ_N"]))]
+                    and not (s["kind"] == "acquired"
+                             and (s["quit"] or (s["n"] < P["ACQ_N"] and cfg.get("ant") is None)))]
             if not pool:
                 break
             f = want_score if rng.random() < pi else liking_score
