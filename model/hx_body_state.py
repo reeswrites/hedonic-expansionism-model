@@ -1,5 +1,5 @@
 """Body state: sleep, hunger and time of day as a minimal physiological state (gap 1 of the fixed-sizes
-and body-state review; README draft finding 25, assumptions.md §5 "Body-state additions").
+and body-state review; README draft finding 29, assumptions.md "Body-state and fixed-size additions").
 
 Why. Every other script treats a slot as a slot: the same hour of the same day of a rested, fed person.
 Real liking moves with the body. Four findings bear on it (sources in prior-art/body_state.md):
