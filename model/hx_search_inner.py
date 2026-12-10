@@ -24,8 +24,9 @@ debt, so the realised share is r on average; area-restricted search treats searc
 not a switch: Hills et al. 2015, cited from memory, not checked). Policies for r(t):
   steady r      a fixed share r.
   schedule      hx_discovery's fixed schedule ("steady" there): a search session every SEARCH_EVERY
-                slots, up to MAXLOOK looks, stopping at the first adoption, paused while trials are
-                full. hx_combined.py has no search schedule (its EXP_SCHED schedules uses of known
+                slots, MAXLOOK looks (every look by default, SESSION = "full"; the earlier rule,
+                stopping at the first adoption, is SESSION = "first", --first-find), paused while
+                trials are full. hx_combined.py has no search schedule (its EXP_SCHED schedules uses of known
                 sources), so this is the repo's current fixed exploration schedule.
   pleasure      r = R_LO (R_HI/R_LO)^s with s = clip((p_slow - p_fast) / P_DROP, 0, 1): turn search
                 up when what you are doing stops pleasing (fast running average of experienced value,
@@ -124,6 +125,7 @@ P = dict(
 )
 NOISE, BIAS = 0.1, 0.0             # growth-sense noise: per-use sd, per-source log-sd (experiment variables)
 THETA = HD.THETA                   # LIKED threshold 0.3 (measurement choice, hx_discovery)
+SESSION = "first" if "--first-find" in sys.argv else "full"   # schedule sessions: every look, or stop at the first adoption
 TP = dict(REF=0.6, G=0.7, REL_DROP=0.05, PROMPT=150.0, DELTA=0.2)   # part (t), traps [assumed]; see section_t
 FAM, NPATCH, NPER = 3, 60, 5
 CURVE_EVERY = 250
@@ -309,7 +311,7 @@ def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
                 look_far = None
                 if pol == "schedule":
                     sess_left -= 1
-                    if got or not (cand & ~seen).any():
+                    if (got and SESSION == "first") or not (cand & ~seen).any():
                         sess_left = 0
             v, i = 0.0, -1
         elif act == 2:
@@ -398,7 +400,7 @@ _CACHE = {}
 
 
 def runs(seeds, **kw):
-    key = (seeds, tuple(sorted(kw.items())), tuple(P.values()), tuple(TP.values()), NOISE, BIAS, AT.A0, AT.params)
+    key = (seeds, tuple(sorted(kw.items())), tuple(P.values()), tuple(TP.values()), NOISE, BIAS, AT.A0, AT.params, SESSION)
     if key not in _CACHE:
         _CACHE[key] = [run(seed=s, **kw) for s in range(seeds)]
     return _CACHE[key]
@@ -941,7 +943,38 @@ def section_t_rob(NW, procs):
         print(f"   {name:66s}" + "".join(f" | {c:30s}" for c in cells))
 
 
-if __name__ == "__main__" and sys.argv[1:] == ["traps"]:
+def sessions_variant(args):
+    vn, seeds, ses = args
+    global SESSION
+    SESSION = ses
+    with DU.variant(DU.VARIANTS[vn]):
+        sc = {k: per_seed(seeds, k, pol="schedule") for k in ("pl", "liked", "search", "adopted")}
+        g = {k: per_seed(seeds, k, pol="growth") for k in ("pl", "liked", "search")}
+        pdl = {k: per_seed(seeds, k, pol="pleasure") for k in ("pl", "liked")}
+        bs = best_steady(seeds, "pl")
+        bsp = per_seed(seeds, "pl", pol="steady", r0=bs)
+        mt = {k: matched(seeds, k) for k in ("pl", "liked")}
+    return (f"  [{vn}] sessions {ses:5s}: schedule LIKED {sc['liked'].mean():5.2f} pleasure {sc['pl'].mean():+.3f} "
+            f"search {sc['search'].mean():4.1%} adopted {sc['adopted'].mean():5.1f} | growth LIKED {g['liked'].mean():5.2f} "
+            f"pleasure {g['pl'].mean():+.3f} search {g['search'].mean():4.1%}\n"
+            f"      growth - schedule: pleasure {pd(sc['pl'], g['pl'])}, LIKED {pd(sc['liked'], g['liked'])}\n"
+            f"      schedule - pleasure dial: pleasure {pd(pdl['pl'], sc['pl'])}\n"
+            f"      growth - pleasure dial: LIKED {pd(pdl['liked'], g['liked'])}; growth - best steady ({bs:g}): pleasure "
+            f"{pd(bsp, g['pl'])}; growth - matched: pleasure {pd(mt['pl'], g['pl'])}, LIKED {pd(mt['liked'], g['liked'])}")
+
+
+if __name__ == "__main__" and [a for a in sys.argv[1:] if a != "--first-find"] == ["sessions"]:
+    import multiprocessing as mp
+    T0 = time.time()
+    SEEDS = int(os.environ.get("HX_SEEDS", 100))
+    print(__doc__.split("\n")[0])
+    print(f"Sessions only (finding 22): the fixed schedule's sessions run in full (default since Dec 2026) or stop at the")
+    print(f"first adoption (the earlier rule). {SEEDS} paired seeds per durability variant; paired differences ± SE.")
+    with mp.Pool(int(os.environ.get("HX_PROCS", 2))) as pool:
+        for line in pool.map(sessions_variant, [(vn, SEEDS, ses) for vn in VNAMES for ses in ("first", "full")]):
+            print(line, flush=True)
+    print(f"   [{time.time() - T0:.0f}s]")
+elif __name__ == "__main__" and [a for a in sys.argv[1:] if a != "--first-find"] == ["traps"]:
     T0 = time.time()
     SEEDS = int(os.environ.get("HX_SEEDS", 20))
     NW = int(os.environ.get("HX_WORLDS", 20))
@@ -955,7 +988,7 @@ if __name__ == "__main__" and sys.argv[1:] == ["traps"]:
     print(f"   [{time.time() - T0:.0f}s]", flush=True)
     section_t_rob(NW, PROCS)
     print(f"   [{time.time() - T0:.0f}s]")
-elif __name__ == "__main__" and sys.argv[1:] == ["pleasure"]:
+elif __name__ == "__main__" and [a for a in sys.argv[1:] if a != "--first-find"] == ["pleasure"]:
     T0 = time.time()
     SEEDS = int(os.environ.get("HX_SEEDS", 20))
     NW = int(os.environ.get("HX_WORLDS", 20))

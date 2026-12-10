@@ -1,7 +1,8 @@
 Discovery with costs: search strategies and scent channels for finding acquirable tastes.
 Acquired-taste fit reused: A1=3.00 s1=1.46 a0=0.157
-Invented parameters: RHO=0.3, EPS=0.005, H=3000, EMA=0.02, SW=0.1, N_TRY=12, GAP=4, FAM_L0=0.3, FAM_K=0.5, FORGET=0, R_MIN=0.3, R_MAX=4, PATCH_SD=0.3, CAND_K=2, L_NEAR=0.8, SLOPE=0.7, L_SD=0.2, ADOPT=0.3, C_BROWSE=3, C_FRIEND=6, C_AI=0.5, N_BROWSE=0.6, N_FRIEND=0.3, N_AI=0.2, CAT_SD=0.4, CAT_TAU=0.3, FR_DIST=1.5, FR_BIAS=0.3, BRIDGE=0.2, N_BRIDGE=8, BETA=0.7, POP_DIST=1, SEARCH_EVERY=100, MAXLOOK=8, MAXTRIAL=3 THETA=0.3
+Invented parameters: RHO=0.3, EPS=0.005, H=3000, EMA=0.02, SW=0.1, N_TRY=12, GAP=4, FAM_L0=0.3, FAM_K=0.5, FORGET=0, R_MIN=0.3, R_MAX=4, PATCH_SD=0.3, CAND_K=2, L_NEAR=0.8, SLOPE=0.7, L_SD=0.2, ADOPT=0.3, C_BROWSE=3, C_FRIEND=6, C_AI=0.5, N_BROWSE=0.6, N_FRIEND=0.3, N_AI=0.2, CAT_SD=0.4, CAT_TAU=0.3, FR_DIST=1, FR_BIAS=0.3, BRIDGE=0.2, N_BRIDGE=8, BETA=0.7, POP_DIST=1, SEARCH_EVERY=100, MAXLOOK=8, MAXTRIAL=3 THETA=0.3
 World: 3 familiar sources, 12 patches x 5 candidates; 20 seeds (each redraws the world)
+Search sessions: full (every look of a session)
   per world: easy (l0>=0) 13.9, acquirable (l0<0, U>=0.3) 21.7, never liked (U<0.3) 24.4 of 60
   LIKED = rested liking >= THETA at every checkpoint of the last third (acquired: l0<0; easy: l0>=0);
   'old acq' = hx_foraging's metric (l0<0, fresh liking > 0 at the end, used in the last quarter)
@@ -9,119 +10,119 @@ World: 3 familiar sources, 12 patches x 5 candidates; 20 seeds (each redraws the
 1. Channels x policies, steady search (one search per 100 slots), TRAVEL=1; means over seeds
   known     A  liked 15.95 (acquired  2.20, easy 13.75) | old acq 0.05 | adopted 35.60, acquirable found 21.70/21.70 | pleasure +1.214 late +1.216 | search   0%
   known     B  liked 35.15 (acquired 21.25, easy 13.90) | old acq 0.50 | adopted 35.60, acquirable found 21.70/21.70 | pleasure +1.841 late +2.005 | search   0%
-  browse    A  liked 11.25 (acquired  0.90, easy 10.35) | old acq 1.50 | adopted 29.25, acquirable found 14.90/21.70 | pleasure +1.247 late +1.337 | search   4%
-  browse    B  liked 20.55 (acquired 10.05, easy 10.50) | old acq 6.65 | adopted 29.25, acquirable found 14.90/21.70 | pleasure +1.729 late +1.796 | search   4%
-  friend    A  liked 12.50 (acquired  1.15, easy 11.35) | old acq 2.05 | adopted 28.55, acquirable found 14.90/21.70 | pleasure +1.452 late +1.485 | search   7%
-  friend    B  liked 20.35 (acquired  8.80, easy 11.55) | old acq 6.05 | adopted 28.55, acquirable found 14.90/21.70 | pleasure +1.751 late +1.757 | search   7%
-  ai_narrow A  liked 12.30 (acquired  0.75, easy 11.55) | old acq 0.20 | adopted 16.45, acquirable found  4.15/21.70 | pleasure +1.294 late +1.309 | search   1%
-  ai_narrow B  liked 15.00 (acquired  3.35, easy 11.65) | old acq 0.75 | adopted 16.45, acquirable found  4.15/21.70 | pleasure +1.883 late +1.969 | search   1%
-  ai_pop    A  liked  9.25 (acquired  0.90, easy  8.35) | old acq 0.15 | adopted 13.65, acquirable found  5.10/21.70 | pleasure +1.264 late +1.302 | search   1%
-  ai_pop    B  liked 13.05 (acquired  4.70, easy  8.35) | old acq 0.65 | adopted 13.65, acquirable found  5.10/21.70 | pleasure +1.770 late +1.886 | search   1%
-  ai_scout  A  liked 12.15 (acquired  0.80, easy 11.35) | old acq 2.10 | adopted 28.85, acquirable found 15.10/21.70 | pleasure +1.355 late +1.385 | search   1%
-  ai_scout  B  liked 20.50 (acquired  8.95, easy 11.55) | old acq 5.45 | adopted 28.85, acquirable found 15.10/21.70 | pleasure +1.856 late +1.880 | search   1%
+  browse    A  liked 15.10 (acquired  1.90, easy 13.20) | old acq 0.15 | adopted 35.20, acquirable found 17.55/21.70 | pleasure +1.248 late +1.340 | search   6%
+  browse    B  liked 33.95 (acquired 20.55, easy 13.40) | old acq 0.40 | adopted 35.20, acquirable found 17.55/21.70 | pleasure +1.717 late +2.009 | search   6%
+  friend    A  liked 16.90 (acquired  3.25, easy 13.65) | old acq 0.65 | adopted 35.05, acquirable found 19.10/21.70 | pleasure +1.201 late +1.394 | search  12%
+  friend    B  liked 34.45 (acquired 20.65, easy 13.80) | old acq 0.45 | adopted 35.05, acquirable found 19.10/21.70 | pleasure +1.615 late +2.002 | search  12%
+  ai_narrow A  liked 13.05 (acquired  0.90, easy 12.15) | old acq 0.00 | adopted 16.45, acquirable found  4.15/21.70 | pleasure +1.265 late +1.262 | search   1%
+  ai_narrow B  liked 16.45 (acquired  4.15, easy 12.30) | old acq 0.40 | adopted 16.45, acquirable found  4.15/21.70 | pleasure +1.928 late +1.995 | search   1%
+  ai_pop    A  liked  9.50 (acquired  0.95, easy  8.55) | old acq 0.05 | adopted 13.65, acquirable found  5.10/21.70 | pleasure +1.232 late +1.223 | search   1%
+  ai_pop    B  liked 13.65 (acquired  5.10, easy  8.55) | old acq 0.50 | adopted 13.65, acquirable found  5.10/21.70 | pleasure +1.835 late +1.891 | search   1%
+  ai_scout  A  liked 15.85 (acquired  2.15, easy 13.70) | old acq 0.05 | adopted 35.35, acquirable found 19.90/21.70 | pleasure +1.265 late +1.267 | search   1%
+  ai_scout  B  liked 34.90 (acquired 21.00, easy 13.90) | old acq 0.45 | adopted 35.35, acquirable found 19.90/21.70 | pleasure +1.819 late +2.000 | search   1%
   B - A, known     acquired: +19.050 ± 1.141 (SE, 20 paired seeds); late pleasure: +0.789 ± 0.052 (SE, 20 paired seeds)
-  B - A, browse    acquired: +9.150 ± 0.892 (SE, 20 paired seeds); late pleasure: +0.459 ± 0.062 (SE, 20 paired seeds)
-  B - A, friend    acquired: +7.650 ± 0.850 (SE, 20 paired seeds); late pleasure: +0.272 ± 0.040 (SE, 20 paired seeds)
-  B - A, ai_narrow acquired: +2.600 ± 0.489 (SE, 20 paired seeds); late pleasure: +0.659 ± 0.049 (SE, 20 paired seeds)
-  B - A, ai_pop    acquired: +3.800 ± 0.451 (SE, 20 paired seeds); late pleasure: +0.584 ± 0.064 (SE, 20 paired seeds)
-  B - A, ai_scout  acquired: +8.150 ± 0.927 (SE, 20 paired seeds); late pleasure: +0.495 ± 0.062 (SE, 20 paired seeds)
+  B - A, browse    acquired: +18.650 ± 1.049 (SE, 20 paired seeds); late pleasure: +0.669 ± 0.056 (SE, 20 paired seeds)
+  B - A, friend    acquired: +17.400 ± 0.988 (SE, 20 paired seeds); late pleasure: +0.608 ± 0.043 (SE, 20 paired seeds)
+  B - A, ai_narrow acquired: +3.250 ± 0.469 (SE, 20 paired seeds); late pleasure: +0.733 ± 0.047 (SE, 20 paired seeds)
+  B - A, ai_pop    acquired: +4.150 ± 0.539 (SE, 20 paired seeds); late pleasure: +0.668 ± 0.068 (SE, 20 paired seeds)
+  B - A, ai_scout  acquired: +18.850 ± 1.011 (SE, 20 paired seeds); late pleasure: +0.733 ± 0.052 (SE, 20 paired seeds)
 
 1b. Search effort: slots between searches. B (A in brackets): acquired tastes, and acquired per 100 search slots
    every |               browse |               friend |            ai_narrow |               ai_pop |             ai_scout
-      50 | 20.45 (1.80)  11.4/100 | 19.70 (2.10)   5.5/100 |  4.15 (0.90)  13.9/100 |  5.10 (0.95)  17.0/100 | 20.10 (2.00)  69.8/100
-     100 | 10.05 (0.90)   8.3/100 |  8.80 (1.15)   4.1/100 |  3.35 (0.75)  11.5/100 |  4.70 (0.90)  15.7/100 |  8.95 (0.80)  56.6/100
-     300 |  3.05 (0.25)   9.4/100 |  1.90 (0.30)   3.2/100 |  0.70 (0.15)   9.7/100 |  2.05 (0.45)  26.3/100 |  1.60 (0.05)  33.3/100
+      50 | 20.55 (2.05)  11.4/100 | 20.65 (2.20)   5.7/100 |  4.15 (0.90)  13.8/100 |  5.10 (0.95)  17.0/100 | 21.00 (2.15)  70.0/100
+     100 | 20.55 (1.90)  11.4/100 | 20.65 (3.25)   5.7/100 |  4.15 (0.90)  13.8/100 |  5.10 (0.95)  17.0/100 | 21.00 (2.15)  70.0/100
+     300 | 20.40 (1.90)  11.3/100 | 20.60 (2.60)   5.7/100 |  4.15 (0.90)  13.8/100 |  5.10 (0.95)  17.0/100 | 21.00 (2.15)  70.0/100
 
 2. Discovery cost: each look's time x TRAVEL (same looks, more dead time)
    strategy chan    TRAVEL | A: acq liked  old  late  search | B: acq liked  old  late  search | B-A acq  B-A late
-   steady  browse   0.0  |  0.90 11.25 1.50 +1.369   0% | 10.05 20.55 6.00 +1.900   0% |  +9.15  +0.531
-   steady  browse   1.0  |  0.90 11.25 1.50 +1.337   4% | 10.05 20.55 6.65 +1.796   4% |  +9.15  +0.459
-   steady  browse   2.0  |  0.95 11.30 1.55 +1.338   8% | 10.05 20.55 6.60 +1.697   8% |  +9.10  +0.358
-   steady  browse   4.0  |  1.05 11.40 1.60 +1.223  16% | 10.00 20.50 6.50 +1.508  16% |  +8.95  +0.285
-   steady  browse   8.0  |  1.30 11.70 1.75 +1.039  32% |  9.95 20.45 6.20 +1.159  32% |  +8.65  +0.121
-   steady  friend   0.0  |  1.05 12.40 1.95 +1.489   0% |  8.80 20.35 5.45 +1.915   0% |  +7.75  +0.426
-   steady  friend   1.0  |  1.15 12.50 2.05 +1.485   7% |  8.80 20.35 6.05 +1.757   7% |  +7.65  +0.272
-   steady  friend   2.0  |  1.20 12.55 2.10 +1.411  14% |  8.80 20.35 5.90 +1.611  14% |  +7.60  +0.201
-   steady  friend   4.0  |  1.35 12.70 2.15 +1.242  28% |  8.80 20.35 5.70 +1.318  28% |  +7.45  +0.076
-   steady  friend   8.0  |  4.45 16.00 2.65 +0.701  52% |  8.65 20.20 5.30 +0.855  52% |  +4.20  +0.154
-   front   browse   0.0  |  1.50 13.20 0.05 +1.361   0% | 16.85 28.70 0.45 +2.019   0% | +15.35  +0.658
-   front   browse   1.0  |  1.55 13.25 0.10 +1.376   4% | 16.85 28.70 0.45 +2.023   4% | +15.30  +0.648
-   front   browse   2.0  |  1.70 13.40 0.25 +1.519   8% | 16.85 28.70 0.45 +2.026   8% | +15.15  +0.507
-   front   browse   4.0  |  2.20 13.85 0.30 +1.880  15% | 13.95 25.25 0.50 +2.015  13% | +11.75  +0.135
-   front   browse   8.0  |  1.65 12.95 0.20 +0.833  25% |  8.80 18.25 0.45 +2.009  16% |  +7.15  +1.176
-   front   friend   0.0  |  1.75 14.35 0.20 +1.445   0% | 15.55 28.35 0.45 +2.014   0% | +13.80  +0.569
-   front   friend   1.0  |  1.75 14.35 0.20 +1.655   7% | 15.55 28.35 0.50 +2.024   7% | +13.80  +0.370
-   front   friend   2.0  |  2.25 14.85 0.45 +1.961  13% | 13.90 26.40 0.45 +2.015  12% | +11.65  +0.054
-   front   friend   4.0  |  2.30 14.90 0.35 +1.009  25% |  8.70 19.50 0.50 +1.999  16% |  +6.40  +0.990
-   front   friend   8.0  |  1.05 10.40 0.30 +1.177  26% |  4.30 11.95 0.50 +1.981  19% |  +3.25  +0.804
+   steady  browse   0.0  |  1.90 15.10 0.00 +1.318   0% | 20.55 33.95 0.40 +2.010   0% | +18.65  +0.692
+   steady  browse   1.0  |  1.90 15.10 0.15 +1.340   6% | 20.55 33.95 0.40 +2.009   6% | +18.65  +0.669
+   steady  browse   2.0  |  2.60 15.80 0.60 +1.268  12% | 20.55 33.95 0.40 +2.014  12% | +17.95  +0.746
+   steady  browse   4.0  |  1.95 15.15 0.00 +0.749  24% | 20.50 33.90 0.35 +1.978  24% | +18.55  +1.229
+   steady  browse   8.0  |  1.90 15.10 0.00 +0.707  48% | 19.85 33.25 0.40 +1.970  48% | +17.95  +1.263
+   steady  friend   0.0  |  2.15 15.75 0.15 +1.401   0% | 20.65 34.45 0.45 +2.002   0% | +18.50  +0.601
+   steady  friend   1.0  |  3.25 16.90 0.65 +1.394  12% | 20.65 34.45 0.45 +2.002  12% | +17.40  +0.608
+   steady  friend   2.0  |  2.30 15.90 0.00 +0.905  24% | 20.65 34.45 0.45 +2.001  24% | +18.35  +1.096
+   steady  friend   4.0  |  2.25 15.85 0.20 +1.045  48% | 20.15 33.90 0.45 +1.941  48% | +17.90  +0.896
+   steady  friend   8.0  |  0.00  6.55 9.25 +0.091  96% | 14.95 28.25 5.20 +0.087  83% | +14.95  -0.003
+   front   browse   0.0  |  1.90 15.10 0.00 +1.282   0% | 20.55 33.95 0.40 +2.010   0% | +18.65  +0.728
+   front   browse   1.0  |  1.90 15.10 0.00 +0.689   6% | 20.40 33.75 0.40 +2.009   6% | +18.50  +1.320
+   front   browse   2.0  |  1.90 15.10 0.00 +0.706  12% | 18.65 31.55 0.35 +1.976   9% | +16.75  +1.270
+   front   browse   4.0  |  1.90 15.10 0.00 +0.706  24% | 14.45 26.25 0.40 +2.010  14% | +12.55  +1.304
+   front   browse   8.0  |  1.25 12.80 0.15 +0.948  26% | 10.45 20.70 0.40 +2.006  19% |  +9.20  +1.058
+   front   friend   0.0  |  2.15 15.75 0.15 +1.373   0% | 20.65 34.45 0.45 +2.002   0% | +18.50  +0.629
+   front   friend   1.0  |  2.30 15.90 0.20 +1.043  12% | 19.10 32.70 0.45 +2.001   9% | +16.80  +0.959
+   front   friend   2.0  |  2.30 15.90 0.20 +1.043  24% | 16.10 29.15 0.45 +2.002  13% | +13.80  +0.959
+   front   friend   4.0  |  2.20 15.05 0.40 +1.144  26% | 11.45 22.95 0.45 +2.000  19% |  +9.25  +0.856
+   front   friend   8.0  |  1.35 10.20 0.45 +1.303  26% |  6.75 15.80 0.45 +1.989  26% |  +5.40  +0.686
    known (free, exact cues): B-A acquired +19.05, B-A late +0.789
 
 3. Search strategies (browse): when to search
-  TRAVEL 1.0 steady A  liked 11.25 (acquired  0.90, easy 10.35) | old acq 1.50 | adopted 29.25, acquirable found 14.90/21.70 | pleasure +1.247 late +1.337 | search   4% | looks 40.6
-  TRAVEL 1.0 steady B  liked 20.55 (acquired 10.05, easy 10.50) | old acq 6.65 | adopted 29.25, acquirable found 14.90/21.70 | pleasure +1.729 late +1.796 | search   4% | looks 40.6
-  TRAVEL 1.0 front  A  liked 13.25 (acquired  1.55, easy 11.70) | old acq 0.10 | adopted 29.25, acquirable found 14.90/21.70 | pleasure +1.323 late +1.376 | search   4% | looks 40.6
-  TRAVEL 1.0 front  B  liked 28.70 (acquired 16.85, easy 11.85) | old acq 0.45 | adopted 29.25, acquirable found 14.90/21.70 | pleasure +1.812 late +2.023 | search   4% | looks 40.6
-  TRAVEL 1.0 mvt    A  liked  4.55 (acquired  0.40, easy  4.15) | old acq 0.00 | adopted  7.90, acquirable found  3.55/21.70 | pleasure +1.094 late +1.081 | search   1% | looks  8.4
-  TRAVEL 1.0 mvt    B  liked  3.40 (acquired  1.35, easy  2.05) | old acq 1.00 | adopted  3.45, acquirable found  1.35/21.70 | pleasure +1.480 late +1.472 | search   0% | looks  3.5
-  TRAVEL 4.0 steady A  liked 11.40 (acquired  1.05, easy 10.35) | old acq 1.60 | adopted 29.25, acquirable found 14.90/21.70 | pleasure +1.193 late +1.223 | search  16% | looks 40.6
-  TRAVEL 4.0 steady B  liked 20.50 (acquired 10.00, easy 10.50) | old acq 6.50 | adopted 29.25, acquirable found 14.90/21.70 | pleasure +1.518 late +1.508 | search  16% | looks 40.6
-  TRAVEL 4.0 front  A  liked 13.85 (acquired  2.20, easy 11.65) | old acq 0.30 | adopted 28.85, acquirable found 14.75/21.70 | pleasure +1.561 late +1.880 | search  15% | looks 37.5
-  TRAVEL 4.0 front  B  liked 25.25 (acquired 13.95, easy 11.30) | old acq 0.50 | adopted 25.60, acquirable found 13.00/21.70 | pleasure +1.655 late +2.015 | search  13% | looks 31.4
-  TRAVEL 4.0 mvt    A  liked  2.35 (acquired  0.25, easy  2.10) | old acq 0.00 | adopted  3.85, acquirable found  1.60/21.70 | pleasure +1.013 late +1.006 | search   2% | looks  3.9
-  TRAVEL 4.0 mvt    B  liked  2.95 (acquired  1.30, easy  1.65) | old acq 1.10 | adopted  3.00, acquirable found  1.30/21.70 | pleasure +1.331 late +1.334 | search   1% | looks  3.0
+  TRAVEL 1.0 steady A  liked 15.10 (acquired  1.90, easy 13.20) | old acq 0.15 | adopted 35.20, acquirable found 17.55/21.70 | pleasure +1.248 late +1.340 | search   6% | looks 60.0
+  TRAVEL 1.0 steady B  liked 33.95 (acquired 20.55, easy 13.40) | old acq 0.40 | adopted 35.20, acquirable found 17.55/21.70 | pleasure +1.717 late +2.009 | search   6% | looks 60.0
+  TRAVEL 1.0 front  A  liked 15.10 (acquired  1.90, easy 13.20) | old acq 0.00 | adopted 35.20, acquirable found 17.55/21.70 | pleasure +0.644 late +0.689 | search   6% | looks 60.0
+  TRAVEL 1.0 front  B  liked 33.75 (acquired 20.40, easy 13.35) | old acq 0.40 | adopted 34.95, acquirable found 17.45/21.70 | pleasure +1.722 late +2.009 | search   6% | looks 58.4
+  TRAVEL 1.0 mvt    A  liked  9.30 (acquired  0.80, easy  8.50) | old acq 0.10 | adopted 17.10, acquirable found  8.10/21.70 | pleasure +1.261 late +1.271 | search   2% | looks 19.2
+  TRAVEL 1.0 mvt    B  liked  7.65 (acquired  3.60, easy  4.05) | old acq 1.25 | adopted  7.80, acquirable found  3.50/21.70 | pleasure +1.783 late +1.811 | search   1% | looks  8.0
+  TRAVEL 4.0 steady A  liked 15.15 (acquired  1.95, easy 13.20) | old acq 0.00 | adopted 35.20, acquirable found 17.55/21.70 | pleasure +0.566 late +0.749 | search  24% | looks 60.0
+  TRAVEL 4.0 steady B  liked 33.90 (acquired 20.50, easy 13.40) | old acq 0.35 | adopted 35.20, acquirable found 17.55/21.70 | pleasure +1.340 late +1.978 | search  24% | looks 60.0
+  TRAVEL 4.0 front  A  liked 15.10 (acquired  1.90, easy 13.20) | old acq 0.00 | adopted 35.20, acquirable found 17.55/21.70 | pleasure +0.533 late +0.706 | search  24% | looks 60.0
+  TRAVEL 4.0 front  B  liked 26.25 (acquired 14.45, easy 11.80) | old acq 0.40 | adopted 26.95, acquirable found 13.55/21.70 | pleasure +1.623 late +2.010 | search  14% | looks 34.0
+  TRAVEL 4.0 mvt    A  liked  9.50 (acquired  1.40, easy  8.10) | old acq 0.60 | adopted 15.50, acquirable found  6.95/21.70 | pleasure +1.196 late +1.281 | search   7% | looks 16.8
+  TRAVEL 4.0 mvt    B  liked  7.65 (acquired  3.60, easy  4.05) | old acq 1.25 | adopted  7.80, acquirable found  3.50/21.70 | pleasure +1.739 late +1.811 | search   3% | looks  8.0
 
 4. AI bias BETA: narrowing (toward current taste) vs mainstream (toward the population mean)
    BETA | ai_narrow A: acq easy  late  | ai_narrow B: acq easy  late  | ai_pop B: acq easy  late
-   0.0  |    0.80 11.35 +1.385  |    8.95 11.55 +1.880  |   8.95 11.55 +1.880
-   0.3  |    0.90 11.60 +1.338  |    7.60 11.80 +1.922  |   7.85 11.60 +1.931
-   0.5  |    0.95 11.90 +1.325  |    6.10 12.10 +1.961  |   6.70 11.05 +1.954
-   0.7  |    0.75 11.55 +1.309  |    3.35 11.65 +1.969  |   4.70  8.35 +1.886
-   0.9  |    0.30  9.35 +1.284  |    0.60  9.35 +1.888  |   2.30  4.00 +1.454
-  A: ai_narrow - ai_scout, acquired     : -0.050 ± 0.211 (SE, 20 paired seeds)
-  A: ai_narrow - ai_scout, easy         : +0.200 ± 0.236 (SE, 20 paired seeds)
-  A: ai_narrow - ai_scout, late pleasure: -0.076 ± 0.033 (SE, 20 paired seeds)
-  B: ai_narrow - ai_scout, acquired     : -5.600 ± 0.916 (SE, 20 paired seeds)
-  B: ai_narrow - ai_scout, easy         : +0.100 ± 0.228 (SE, 20 paired seeds)
-  B: ai_narrow - ai_scout, late pleasure: +0.089 ± 0.023 (SE, 20 paired seeds)
+   0.0  |    2.15 13.70 +1.267  |   21.00 13.90 +2.000  |  21.00 13.90 +2.000
+   0.3  |    2.05 13.55 +1.261  |   14.10 13.75 +2.000  |  13.90 13.80 +2.000
+   0.5  |    1.75 13.45 +1.263  |    8.90 13.65 +2.001  |   9.20 12.15 +1.995
+   0.7  |    0.90 12.15 +1.262  |    4.15 12.30 +1.995  |   5.10  8.55 +1.891
+   0.9  |    0.30  9.35 +1.222  |    0.60  9.35 +1.892  |   2.30  4.00 +1.438
+  A: ai_narrow - ai_scout, acquired     : -1.250 ± 0.239 (SE, 20 paired seeds)
+  A: ai_narrow - ai_scout, easy         : -1.550 ± 0.359 (SE, 20 paired seeds)
+  A: ai_narrow - ai_scout, late pleasure: -0.005 ± 0.034 (SE, 20 paired seeds)
+  B: ai_narrow - ai_scout, acquired     : -16.850 ± 0.825 (SE, 20 paired seeds)
+  B: ai_narrow - ai_scout, easy         : -1.600 ± 0.358 (SE, 20 paired seeds)
+  B: ai_narrow - ai_scout, late pleasure: -0.005 ± 0.007 (SE, 20 paired seeds)
 
 5. Friend's bridge (BRIDGE added to the first N_BRIDGE uses), friend channel
-  BRIDGE 0.0: A acquired 1.10 old 2.05 late +1.330 | B acquired 8.80 late +1.741
-  BRIDGE 0.1: A acquired 1.15 old 2.05 late +1.352 | B acquired 8.80 late +1.749
-  BRIDGE 0.2: A acquired 1.15 old 2.05 late +1.485 | B acquired 8.80 late +1.757
-  BRIDGE 0.4: A acquired 1.25 old 2.25 late +1.591 | B acquired 8.80 late +1.773
-  BRIDGE 0.8: A acquired 1.40 old 2.15 late +1.770 | B acquired 8.80 late +1.800
+  BRIDGE 0.0: A acquired 2.55 old 0.45 late +1.269 | B acquired 20.65 late +2.002
+  BRIDGE 0.1: A acquired 2.85 old 0.55 late +1.346 | B acquired 20.65 late +2.002
+  BRIDGE 0.2: A acquired 3.25 old 0.65 late +1.394 | B acquired 20.65 late +2.002
+  BRIDGE 0.4: A acquired 3.80 old 0.80 late +1.516 | B acquired 20.65 late +2.002
+  BRIDGE 0.8: A acquired 4.65 old 0.80 late +1.746 | B acquired 20.65 late +2.002
 
 6. Measurement: LIKED threshold THETA and forgetting, browse, steady. acquired (old metric) for A / B
-  FORGET 0.000 THETA 0.1: A  3.30 (1.50) | B 10.20 (6.65)
-  FORGET 0.000 THETA 0.3: A  0.90 (1.50) | B 10.05 (6.65)
-  FORGET 0.000 THETA 0.6: A  0.05 (1.50) | B  9.45 (6.65)
-  FORGET 0.000 THETA 1.0: A  0.00 (1.50) | B  8.05 (6.65)
-  FORGET 0.002 THETA 0.1: A  0.05 (0.85) | B  1.80 (5.30)
-  FORGET 0.002 THETA 0.3: A  0.05 (0.85) | B  1.00 (5.30)
-  FORGET 0.002 THETA 0.6: A  0.05 (0.85) | B  0.50 (5.30)
-  FORGET 0.002 THETA 1.0: A  0.00 (0.85) | B  0.40 (5.30)
-  steady: B acquired by LIKED 10.05 vs old metric 6.65 (the old metric needs late use)
-  front: B acquired by LIKED 16.85 vs old metric 0.45 (the old metric needs late use)
+  FORGET 0.000 THETA 0.1: A  6.40 (0.15) | B 21.10 (0.40)
+  FORGET 0.000 THETA 0.3: A  1.90 (0.15) | B 20.55 (0.40)
+  FORGET 0.000 THETA 0.6: A  0.15 (0.15) | B 18.55 (0.40)
+  FORGET 0.000 THETA 1.0: A  0.10 (0.15) | B 14.60 (0.40)
+  FORGET 0.002 THETA 0.1: A  0.15 (0.15) | B  0.05 (0.05)
+  FORGET 0.002 THETA 0.3: A  0.15 (0.15) | B  0.05 (0.05)
+  FORGET 0.002 THETA 0.6: A  0.15 (0.15) | B  0.05 (0.05)
+  FORGET 0.002 THETA 1.0: A  0.10 (0.15) | B  0.00 (0.05)
+  steady: B acquired by LIKED 20.55 vs old metric 0.40 (the old metric needs late use)
+  front: B acquired by LIKED 20.40 vs old metric 0.40 (the old metric needs late use)
 
 7. Robustness: invented parameters redrawn log-uniformly within 3x (hx_stats.sweep); effect per world = mean over 4 seeds; THETA, FORGET=0 and the acquired-taste fit held fixed
    Redrawn: H, EMA, SW, N_TRY, GAP, FAM_L0, FAM_K, R_MIN, R_MAX, PATCH_SD, CAND_K, L_NEAR, SLOPE, L_SD, ADOPT, C_BROWSE, C_FRIEND, C_AI, N_BROWSE, N_FRIEND, N_AI, CAT_SD, CAT_TAU, FR_DIST, FR_BIAS, BRIDGE, N_BRIDGE, BETA, POP_DIST, SEARCH_EVERY, MAXLOOK, MAXTRIAL, RHO, EPS
-   B acquires more than A (browse, LIKED)                   median +5.125, middle half +3.250 to +8.375, holds (>0) in 100% of 40 worlds, ties (=0) 0%
-   B acquires more than A (browse, old metric)              median +1.750, middle half +0.500 to +3.250, holds (>0) in 90% of 40 worlds, ties (=0) 8%
-   B long-run pleasure > A (browse)                         median +0.307, middle half +0.117 to +0.612, holds (>0) in 95% of 40 worlds, ties (=0) 0%
-   discovery costs (browse vs known) cut B's acquired       median +0.750, middle half -0.750 to +3.750, holds (>0) in 65% of 40 worlds, ties (=0) 8%
-   discovery costs (browse vs known) shrink B's acq lead    median +0.750, middle half +0.000 to +7.688, holds (>0) in 70% of 40 worlds, ties (=0) 8%
-   costlier looks (TRAVEL 4 vs 1) narrow B's late lead      median +0.054, middle half -0.000 to +0.117, holds (>0) in 72% of 40 worlds, ties (=0) 0%
-   B: front-loaded search acquires more than steady         median +0.000, middle half +0.000 to +0.812, holds (>0) in 42% of 40 worlds, ties (=0) 40%
-   B: MVT-style search acquires fewer than steady           median +3.500, middle half +2.438 to +9.375, holds (>0) in 95% of 40 worlds, ties (=0) 2%
-   B: browse acquires more than friend                      median +0.875, middle half +0.250 to +1.562, holds (>0) in 78% of 40 worlds, ties (=0) 0%
-   B: browse acquires more than ai_scout                    median +1.125, middle half +0.500 to +1.750, holds (>0) in 85% of 40 worlds, ties (=0) 2%
-   B: friend acquires more than ai_scout                    median -0.250, middle half -0.500 to +0.250, holds (>0) in 28% of 40 worlds, ties (=0) 20%
-   B: narrowing AI acquires fewer than ai_scout             median +2.000, middle half +0.750 to +6.125, holds (>0) in 90% of 40 worlds, ties (=0) 8%
-   A: narrowing AI acquires fewer than ai_scout             median +0.000, middle half +0.000 to +0.500, holds (>0) in 42% of 40 worlds, ties (=0) 52%
-   B: narrowing AI acquires fewer than browse               median +3.875, middle half +1.750 to +6.562, holds (>0) in 90% of 40 worlds, ties (=0) 2%
-   B: narrowing AI acquires fewer than mainstream AI        median +0.250, middle half +0.000 to +0.812, holds (>0) in 65% of 40 worlds, ties (=0) 12%
-   B: narrowing AI finds more easy tastes than ai_scout     median -0.250, middle half -1.688 to +0.250, holds (>0) in 30% of 40 worlds, ties (=0) 18%
-   B: narrowing AI raises late pleasure vs ai_scout         median -0.046, middle half -0.177 to +0.008, holds (>0) in 30% of 40 worlds, ties (=0) 0%
-   A: friend's bridge raises acquired (vs no bridge)        median +0.000, middle half +0.000 to +0.312, holds (>0) in 40% of 40 worlds, ties (=0) 60%
-   scarce search (x3 gap), B: browse acquires > ai_scout    median +0.750, middle half +0.000 to +1.312, holds (>0) in 65% of 40 worlds, ties (=0) 20%
-   forgetting 0.002: B acquires more than A (LIKED)         median +1.250, middle half +0.188 to +2.375, holds (>0) in 75% of 40 worlds, ties (=0) 20%
+   B acquires more than A (browse, LIKED)                   median +7.500, middle half +4.500 to +13.188, holds (>0) in 100% of 40 worlds, ties (=0) 0%
+   B acquires more than A (browse, old metric)              median +0.375, middle half +0.000 to +2.375, holds (>0) in 57% of 40 worlds, ties (=0) 38%
+   B long-run pleasure > A (browse)                         median +0.457, middle half +0.296 to +0.688, holds (>0) in 90% of 40 worlds, ties (=0) 0%
+   discovery costs (browse vs known) cut B's acquired       median +0.500, middle half -0.750 to +2.000, holds (>0) in 55% of 40 worlds, ties (=0) 8%
+   discovery costs (browse vs known) shrink B's acq lead    median +0.250, middle half -0.562 to +2.062, holds (>0) in 55% of 40 worlds, ties (=0) 10%
+   costlier looks (TRAVEL 4 vs 1) narrow B's late lead      median +0.001, middle half -0.073 to +0.099, holds (>0) in 50% of 40 worlds, ties (=0) 0%
+   B: front-loaded search acquires more than steady         median +0.000, middle half -2.062 to +0.000, holds (>0) in 0% of 40 worlds, ties (=0) 65%
+   B: MVT-style search acquires fewer than steady           median +7.000, middle half +1.875 to +14.250, holds (>0) in 90% of 40 worlds, ties (=0) 8%
+   B: browse acquires more than friend                      median +0.125, middle half -0.562 to +1.625, holds (>0) in 50% of 40 worlds, ties (=0) 8%
+   B: browse acquires more than ai_scout                    median -0.125, middle half -1.062 to +0.500, holds (>0) in 38% of 40 worlds, ties (=0) 12%
+   B: friend acquires more than ai_scout                    median -0.250, middle half -1.312 to +0.062, holds (>0) in 25% of 40 worlds, ties (=0) 12%
+   B: narrowing AI acquires fewer than ai_scout             median +7.125, middle half +2.375 to +10.875, holds (>0) in 98% of 40 worlds, ties (=0) 2%
+   A: narrowing AI acquires fewer than ai_scout             median +0.250, middle half +0.000 to +1.062, holds (>0) in 65% of 40 worlds, ties (=0) 35%
+   B: narrowing AI acquires fewer than browse               median +6.250, middle half +4.250 to +10.812, holds (>0) in 88% of 40 worlds, ties (=0) 5%
+   B: narrowing AI acquires fewer than mainstream AI        median +0.250, middle half -0.188 to +1.000, holds (>0) in 62% of 40 worlds, ties (=0) 12%
+   B: narrowing AI finds more easy tastes than ai_scout     median -1.125, middle half -3.250 to -0.250, holds (>0) in 8% of 40 worlds, ties (=0) 15%
+   B: narrowing AI raises late pleasure vs ai_scout         median -0.030, middle half -0.118 to +0.019, holds (>0) in 35% of 40 worlds, ties (=0) 0%
+   A: friend's bridge raises acquired (vs no bridge)        median +0.000, middle half +0.000 to +0.500, holds (>0) in 45% of 40 worlds, ties (=0) 55%
+   scarce search (x3 gap), B: browse acquires > ai_scout    median -0.500, middle half -1.750 to +0.750, holds (>0) in 35% of 40 worlds, ties (=0) 5%
+   forgetting 0.002: B acquires more than A (LIKED)         median +0.750, middle half +0.000 to +2.250, holds (>0) in 70% of 40 worlds, ties (=0) 22%

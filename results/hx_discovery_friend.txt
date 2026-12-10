@@ -2,26 +2,26 @@ Discovery with costs: search strategies and scent channels for finding acquirabl
 --friend: friend channel only. One-step friend: FR_DIST=1, recommends near FR_STEP=1.5 from your taste (weight FR_STEP_W=0.5). Earlier friend: FR_DIST=1.5, FR_STEP_W=0. 20 seeds; steady search, TRAVEL=1.
 
   earlier friend (far, own region)
-    friend A  liked 12.50 (acquired  1.15, easy 11.35) | old acq 2.05 | adopted 28.55, acquirable found 14.90/21.70 | pleasure +1.452 late +1.485 | search   7%
-    friend B  liked 20.35 (acquired  8.80, easy 11.55) | old acq 6.05 | adopted 28.55, acquirable found 14.90/21.70 | pleasure +1.751 late +1.757 | search   7%
-    B - A acquired: +7.650 ± 0.850 (SE, 20 paired seeds); late pleasure: +0.272 ± 0.040 (SE, 20 paired seeds)
-    A: friend - ai_scout acquired: +0.350 ± 0.150 (SE, 20 paired seeds); friend - browse acquired: +0.250 ± 0.204 (SE, 20 paired seeds)
-    B: friend - ai_scout acquired: -0.150 ± 0.357 (SE, 20 paired seeds); friend - browse acquired: -1.250 ± 0.491 (SE, 20 paired seeds)
-    BRIDGE 0.0: A acquired 1.10 late +1.330 | B acquired 8.80 late +1.741
-    BRIDGE 0.2: A acquired 1.15 late +1.485 | B acquired 8.80 late +1.757
-    BRIDGE 0.8: A acquired 1.40 late +1.770 | B acquired 8.80 late +1.800
+    friend A  liked 17.20 (acquired  3.55, easy 13.65) | old acq 0.95 | adopted 35.05, acquirable found 19.10/21.70 | pleasure +1.219 late +1.418 | search  12%
+    friend B  liked 34.45 (acquired 20.65, easy 13.80) | old acq 0.40 | adopted 35.05, acquirable found 19.10/21.70 | pleasure +1.589 late +1.961 | search  12%
+    B - A acquired: +17.100 ± 0.903 (SE, 20 paired seeds); late pleasure: +0.544 ± 0.045 (SE, 20 paired seeds)
+    A: friend - ai_scout acquired: +1.400 ± 0.234 (SE, 20 paired seeds); friend - browse acquired: +1.650 ± 0.233 (SE, 20 paired seeds)
+    B: friend - ai_scout acquired: -0.350 ± 0.477 (SE, 20 paired seeds); friend - browse acquired: +0.100 ± 0.512 (SE, 20 paired seeds)
+    BRIDGE 0.0: A acquired 2.65 late +1.306 | B acquired 20.65 late +1.961
+    BRIDGE 0.2: A acquired 3.55 late +1.418 | B acquired 20.65 late +1.961
+    BRIDGE 0.8: A acquired 4.60 late +1.746 | B acquired 20.65 late +1.999
 
   one-step friend (new default)
-    friend A  liked 12.55 (acquired  1.20, easy 11.35) | old acq 1.95 | adopted 28.55, acquirable found 15.00/21.70 | pleasure +1.462 late +1.501 | search   7%
-    friend B  liked 20.35 (acquired  8.85, easy 11.50) | old acq 6.10 | adopted 28.55, acquirable found 15.00/21.70 | pleasure +1.748 late +1.761 | search   7%
-    B - A acquired: +7.650 ± 0.825 (SE, 20 paired seeds); late pleasure: +0.260 ± 0.042 (SE, 20 paired seeds)
-    A: friend - ai_scout acquired: +0.400 ± 0.134 (SE, 20 paired seeds); friend - browse acquired: +0.300 ± 0.193 (SE, 20 paired seeds)
-    B: friend - ai_scout acquired: -0.100 ± 0.332 (SE, 20 paired seeds); friend - browse acquired: -1.200 ± 0.457 (SE, 20 paired seeds)
-    BRIDGE 0.0: A acquired 1.15 late +1.344 | B acquired 8.85 late +1.745
-    BRIDGE 0.2: A acquired 1.20 late +1.501 | B acquired 8.85 late +1.761
-    BRIDGE 0.8: A acquired 1.65 late +1.740 | B acquired 8.85 late +1.808
+    friend A  liked 16.90 (acquired  3.25, easy 13.65) | old acq 0.65 | adopted 35.05, acquirable found 19.10/21.70 | pleasure +1.201 late +1.394 | search  12%
+    friend B  liked 34.45 (acquired 20.65, easy 13.80) | old acq 0.45 | adopted 35.05, acquirable found 19.10/21.70 | pleasure +1.615 late +2.002 | search  12%
+    B - A acquired: +17.400 ± 0.988 (SE, 20 paired seeds); late pleasure: +0.608 ± 0.043 (SE, 20 paired seeds)
+    A: friend - ai_scout acquired: +1.100 ± 0.270 (SE, 20 paired seeds); friend - browse acquired: +1.350 ± 0.293 (SE, 20 paired seeds)
+    B: friend - ai_scout acquired: -0.350 ± 0.477 (SE, 20 paired seeds); friend - browse acquired: +0.100 ± 0.512 (SE, 20 paired seeds)
+    BRIDGE 0.0: A acquired 2.55 late +1.269 | B acquired 20.65 late +2.002
+    BRIDGE 0.2: A acquired 3.25 late +1.394 | B acquired 20.65 late +2.002
+    BRIDGE 0.8: A acquired 4.65 late +1.746 | B acquired 20.65 late +2.002
 
   Robustness, one-step friend: invented parameters (P) redrawn within 3x, 4 seeds per world; FR_STEP and FR_STEP_W held fixed
-   B: browse acquires more than friend                      median +0.500, middle half -0.250 to +1.250, holds (>0) in 68% of 40 worlds, ties (=0) 5%
-   B: friend acquires more than ai_scout                    median +0.250, middle half -0.250 to +0.750, holds (>0) in 55% of 40 worlds, ties (=0) 18%
-   A: friend's bridge raises acquired (vs no bridge)        median +0.000, middle half +0.000 to +0.250, holds (>0) in 32% of 40 worlds, ties (=0) 68%
+   B: browse acquires more than friend                      median +0.125, middle half -0.500 to +0.812, holds (>0) in 50% of 40 worlds, ties (=0) 8%
+   B: friend acquires more than ai_scout                    median +0.000, middle half -0.688 to +0.750, holds (>0) in 40% of 40 worlds, ties (=0) 18%
+   A: friend's bridge raises acquired (vs no bridge)        median +0.000, middle half +0.000 to +0.250, holds (>0) in 30% of 40 worlds, ties (=0) 70%

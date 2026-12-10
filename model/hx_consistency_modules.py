@@ -31,10 +31,15 @@ hx_drift's per-slot rates; results/hx_consistency_modules_drift3.txt is --drift 
 --dur lasts|equal|wears reruns everything with the candidates' durability variant from hx_durability.py
 (refitted to Szpunar et al. 2004); the default is the repo's form ("lasts"). Saved: results/
 hx_consistency_modules.txt (default) and hx_consistency_modules_wears.txt (--dur wears --no-budget).
---only 14,16,22 runs only those findings. results/hx_consistency_modules_seeds100.txt is HX_SEEDS=100
+--only 14,16,22 runs only those findings. --T n sets the horizon to n periods (default hx_combined's 300,
+i.e. 900 slots; results/hx_consistency_modules_T1000.txt is --T 1000, 3,000 slots, comparable to the isolated
+scripts); "late" is always the last third. HX_PROCS > 1 spreads each contrast's seeds over processes
+(same numbers). Search sessions run every look (Dec 2026 default); --first-find restores the earlier rule
+(stop at the first adoption), which the saved default, _drift3, _wears and _seeds100 files used. results/hx_consistency_modules_seeds100.txt is HX_SEEDS=100
 --no-diagnose (Dec 2026 audit): at 10 seeds several "weakens" were seed noise.
 """
 import contextlib
+import multiprocessing as mp
 import os
 import sys
 import time
@@ -55,6 +60,12 @@ if DUR:
 else:
     _ctx = contextlib.nullcontext
 BASE = dict(pi=0.0)                                   # hx_combined's claim-test world, liking steers
+TLEN = int(sys.argv[sys.argv.index("--T") + 1]) if "--T" in sys.argv else None   # horizon in periods
+if TLEN:
+    BASE["T"] = TLEN
+if "--first-find" in sys.argv:                        # the pre-Dec 2026 search sessions (stop at the first adoption)
+    BASE["session"] = "first"
+PROCS = int(os.environ.get("HX_PROCS", 1))
 _CACHE = {}
 
 
@@ -67,15 +78,34 @@ def run(cfg, s):
     if k not in _CACHE:
         with _ctx():
             V, log = H.run(dict(cfg), s)
-        _CACHE[k] = dict(V=V.mean(), late=V[200:].mean(), liked=log.get("liked", 0),
+        _CACHE[k] = dict(V=V.mean(), late=V[len(V) - len(V) // 3:].mean(), liked=log.get("liked", 0),
                          liked_all=log.get("liked_all", 0), curve=log.get("curve", []),
                          shared=sum(1 for w in log["W"] if w.get("cand") and w["shared"] and w["rested"]
                                     and min(w["rested"]) >= H.PM["THETA"] and w["l00"] < 0))
     return _CACHE[k]
 
 
+_F = None
+
+
+def _one(s):
+    """One seed of the current contrast in a worker; returns the value and the runs it added to the cache."""
+    before = set(_CACHE)
+    v = _F(s)
+    return v, {k: _CACHE[k] for k in _CACHE if k not in before}
+
+
 def contrast(f):
-    d = np.array([f(s) for s in range(SEEDS)], float)
+    global _F
+    if PROCS > 1:
+        _F = f
+        with mp.get_context("fork").Pool(PROCS) as pool:
+            out = pool.map(_one, range(SEEDS))
+        for _, c in out:
+            _CACHE.update(c)
+        d = np.array([v for v, _ in out], float)
+    else:
+        d = np.array([f(s) for s in range(SEEDS)], float)
     return d.mean(), d.std(ddof=1) / np.sqrt(len(d))
 
 
@@ -140,7 +170,7 @@ def f13():
     print("\nF13. Count what a return builds (hx_foraging, hx_learning_forager)")
     check(13, "13a committed returns acquire more tastes (LIKED) than the leave rule",
           "2.8 vs 0.05 of 4 (results/hx_foraging.txt)", C4, (LEAVE, RET))
-    check(13, "13b committed returns raise late pleasure (t200-300)",
+    check(13, "13b committed returns raise late pleasure (last third)",
           "+0.66 per slot if complex tastes last longer", C4, (LEAVE, RET), metric="late")
     check(13, "13c anticipating growth (ant hook) acquires without committed returns: LIKED(ant) - LIKED(leave)",
           "3.65 vs 0.05 of 4 (results/hx_learning_forager.txt)", C4, (LEAVE, dict(LEAVE, ant=1.0)))
@@ -333,6 +363,8 @@ def table():
 if __name__ == "__main__":
     print(__doc__.split("\n")[0])
     print(f"{SEEDS} paired seeds per contrast. ALL_ON = {H.ALL_ON}")
+    print(f"Horizon {BASE.get('T', H.P['T'])} periods ({BASE.get('T', H.P['T']) * H.P['SLOTS']} slots); search sessions: "
+          + ("stop at the first adoption (--first-find)" if BASE.get("session") == "first" else "every look (default since Dec 2026)"))
     if DUR:
         print(f"Durability variant: {DUR} (beta = {DU.VARIANTS[DUR]:+.0f})")
     ONLY = ({int(x) for x in sys.argv[sys.argv.index("--only") + 1].split(",")} if "--only" in sys.argv
