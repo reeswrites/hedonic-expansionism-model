@@ -1,0 +1,143 @@
+Search as a dial, and general inner work: what keeps expansion going once it is upkeep?
+Part (t) only: contentment traps. Run with the argument 'traps'.
+Invented parameters: RHO=0.3, EPS=0.005, H=3000, EMA=0.02, SW=0.1, N_TRY=12, GAP=4, MAXTRIAL=3, FAM_L0=0.3, FAM_K=0.5, FORGET=0.002, R_MIN=0.3, R_MAX=4, PATCH_SD=0.3, CAND_K=2, L_NEAR=0.8, SLOPE=0.7, L_SD=0.2, ADOPT=0.3, C_LOOK=3, N_CUE=0.6, SEARCH_EVERY=100, MAXLOOK=8, R_LO=0.02, R_HI=0.2, SIG_RATE=0.05, P_SLOW=0.005, P_DROP=0.2, G_REF=0.05, PR_RATE=0.01, PR_DECAY=0.0005, ENTRY=0.5, UPKEEP=0.5, DOM_GAIN=3, AIM=0.3, R_B=0.05, D_FAR=2, FAR_COST=2 NOISE=0.1 BIAS=0.0 THETA=0.3
+New (t): REF=0.6, G=0.7, REL_DROP=0.05, PROMPT=150, DELTA=0.2; (a) {'adapt': 0.01}; (b) {'sq': 0.3, 'exit': 0.2}; 20 seeds; durability variants {'lasts': 1.0, 'equal': 0.0, 'wears': -1.0}
+
+(t) CONTENTMENT TRAPS. A trap = the forager's long-run (last third) pleasure is at least DELTA = 0.2 per slot below
+    the benchmark in the same world (committed returns, steady search 0.05, adoption by cue alone, no gate; world
+    facts kept: adaptation and exit cost), AND its own long-run felt pleasure is at or above the good-enough bar
+    G = 0.7 (it doesn't feel bad: 'quiet trap'). Stuck but below G = 'felt rut'. Depth = benchmark - own late
+    pleasure (paired ± SE). home = share of last-third exploit slots on the original familiar sources.
+    Mechanisms: (a) liking of what you use adapts up toward REF 0.6 at rate 0.01 per use (felt: real pleasure);
+    (b) adopt only if the cue beats the status quo (habitat average E) by 0.3, and each trial slot costs 0.2 felt;
+    (c) search (share 0.05) only while the fast average of felt pleasure is below G; (c') only while it is 0.05 below
+    its own slow average (finding 22's pleasure dial with its floor removed).
+  [lasts] mechanisms
+   none                             late +1.594 (bench +1.594, depth +0.000 ± 0.000) | quiet trap   0% felt rut   0% | LIKED  9.05 home   0% search  5.0% adopted  26.9 | whole-life +1.346
+   (a) adaptation                   late +1.841 (bench +1.841, depth +0.000 ± 0.000) | quiet trap   0% felt rut   0% | LIKED  9.15 home   0% search  5.0% adopted  26.9 | whole-life +1.583
+   (b) leaving costs                late +1.551 (bench +1.573, depth +0.022 ± 0.020) | quiet trap   0% felt rut   0% | LIKED  5.50 home   1% search  5.0% adopted   8.1 | whole-life +1.294
+   (c) gate, good enough            late +0.826 (bench +1.594, depth +0.768 ± 0.042) | quiet trap 100% felt rut   0% | LIKED  1.60 home  37% search  0.5% adopted   2.2 | whole-life +0.814
+   (c') gate, no drop (rel)         late +0.876 (bench +1.594, depth +0.718 ± 0.043) | quiet trap  75% felt rut  25% | LIKED  1.55 home  35% search  0.5% adopted   2.1 | whole-life +0.870
+   (a)+(b)                          late +1.809 (bench +1.827, depth +0.018 ± 0.023) | quiet trap   5% felt rut   0% | LIKED  4.00 home   0% search  5.0% adopted   5.9 | whole-life +1.543
+   (a)+(c)                          late +0.885 (bench +1.841, depth +0.956 ± 0.035) | quiet trap 100% felt rut   0% | LIKED  0.35 home  79% search  0.1% adopted   0.4 | whole-life +0.864
+   (b)+(c)                          late +0.862 (bench +1.573, depth +0.712 ± 0.036) | quiet trap 100% felt rut   0% | LIKED  1.50 home  33% search  0.5% adopted   1.8 | whole-life +0.833
+   (a)+(b)+(c)                      late +0.872 (bench +1.827, depth +0.955 ± 0.041) | quiet trap 100% felt rut   0% | LIKED  0.25 home  83% search  0.1% adopted   0.3 | whole-life +0.850
+   (a)+(c')                         late +1.104 (bench +1.841, depth +0.737 ± 0.044) | quiet trap 100% felt rut   0% | LIKED  1.20 home  35% search  0.3% adopted   1.6 | whole-life +1.059
+   leave rule                       late +1.208 (bench +1.594, depth +0.386 ± 0.032) | quiet trap  90% felt rut   0% | LIKED  5.40 home   5% search  5.0% adopted  26.9 | whole-life +1.063
+   leave rule + (a)                 late +1.234 (bench +1.841, depth +0.607 ± 0.032) | quiet trap 100% felt rut   0% | LIKED  4.75 home  17% search  5.0% adopted  26.9 | whole-life +1.110
+   never search                     late +0.527 (bench +1.594, depth +1.067 ± 0.045) | quiet trap   0% felt rut 100% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.541
+   never search + (a)               late +0.807 (bench +1.841, depth +1.034 ± 0.032) | quiet trap 100% felt rut   0% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.791
+  [lasts] escapes, added to (a)+(b)+(c)
+   none                             late +0.872 (bench +1.827, depth +0.955 ± 0.041) | quiet trap 100% felt rut   0% | LIKED  0.25 home  83% search  0.1% adopted   0.3 | whole-life +0.850
+   scheduled floor 0.02             late +1.570 (bench +1.827, depth +0.256 ± 0.057) | quiet trap  55% felt rut   0% | LIKED  2.70 home  10% search  2.1% adopted   3.6 | whole-life +1.335
+   growth dial (finding 22)         late +1.939 (bench +1.827, depth -0.112 ± 0.031) | quiet trap   0% felt rut   0% | LIKED  8.70 home   0% search 13.4% adopted  12.8 | whole-life +1.722
+   inner work q=0.1 (finding 23)    late +0.822 (bench +1.827, depth +1.005 ± 0.036) | quiet trap  95% felt rut   5% | LIKED  0.25 home  82% search  0.1% adopted   0.2 | whole-life +0.792
+   prompts every 150 (company)      late +1.695 (bench +1.827, depth +0.132 ± 0.054) | quiet trap  45% felt rut   0% | LIKED  5.15 home   0% search  0.2% adopted  19.5 | whole-life +1.423
+   prompts + floor                  late +1.836 (bench +1.827, depth -0.009 ± 0.053) | quiet trap  15% felt rut   0% | LIKED  6.65 home   0% search  2.1% adopted  21.6 | whole-life +1.537
+  [lasts] escapes, added to (a)+(c)
+   scheduled floor 0.02             late +1.685 (bench +1.841, depth +0.156 ± 0.041) | quiet trap  40% felt rut   0% | LIKED  4.60 home   4% search  2.0% adopted  11.2 | whole-life +1.408
+   growth dial (finding 22)         late +1.863 (bench +1.841, depth -0.023 ± 0.032) | quiet trap   0% felt rut   0% | LIKED 13.25 home   0% search  7.7% adopted  42.6 | whole-life +1.663
+   inner work q=0.1 (finding 23)    late +0.825 (bench +1.841, depth +1.016 ± 0.032) | quiet trap  95% felt rut   5% | LIKED  0.30 home  80% search  0.1% adopted   0.3 | whole-life +0.797
+   prompts every 150 (company)      late +1.709 (bench +1.841, depth +0.132 ± 0.048) | quiet trap  45% felt rut   0% | LIKED  5.25 home   1% search  0.2% adopted  19.8 | whole-life +1.448
+  [equal] mechanisms
+   none                             late +1.315 (bench +1.315, depth +0.000 ± 0.000) | quiet trap   0% felt rut   0% | LIKED  9.15 home   1% search  5.0% adopted  23.2 | whole-life +1.136
+   (a) adaptation                   late +1.523 (bench +1.523, depth +0.000 ± 0.000) | quiet trap   0% felt rut   0% | LIKED  9.25 home   1% search  5.0% adopted  23.2 | whole-life +1.324
+   (b) leaving costs                late +1.244 (bench +1.293, depth +0.049 ± 0.014) | quiet trap   0% felt rut   0% | LIKED  5.45 home   4% search  5.0% adopted   7.6 | whole-life +1.074
+   (c) gate, good enough            late +0.776 (bench +1.315, depth +0.539 ± 0.032) | quiet trap  95% felt rut   0% | LIKED  1.00 home  64% search  0.3% adopted   1.4 | whole-life +0.771
+   (c') gate, no drop (rel)         late +0.822 (bench +1.315, depth +0.493 ± 0.036) | quiet trap  70% felt rut  25% | LIKED  1.30 home  54% search  0.4% adopted   1.9 | whole-life +0.822
+   (a)+(b)                          late +1.445 (bench +1.502, depth +0.058 ± 0.017) | quiet trap   0% felt rut   0% | LIKED  4.35 home   3% search  5.0% adopted   5.6 | whole-life +1.251
+   (a)+(c)                          late +0.917 (bench +1.523, depth +0.606 ± 0.031) | quiet trap 100% felt rut   0% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.904
+   (b)+(c)                          late +0.783 (bench +1.293, depth +0.511 ± 0.035) | quiet trap  95% felt rut   0% | LIKED  1.05 home  62% search  0.4% adopted   1.1 | whole-life +0.775
+   (a)+(b)+(c)                      late +0.917 (bench +1.502, depth +0.585 ± 0.032) | quiet trap  95% felt rut   0% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.904
+   (a)+(c')                         late +1.007 (bench +1.523, depth +0.516 ± 0.035) | quiet trap 100% felt rut   0% | LIKED  0.55 home  76% search  0.2% adopted   0.8 | whole-life +0.976
+   leave rule                       late +1.137 (bench +1.315, depth +0.178 ± 0.022) | quiet trap  30% felt rut   0% | LIKED  5.10 home   8% search  5.0% adopted  23.2 | whole-life +1.003
+   leave rule + (a)                 late +1.180 (bench +1.523, depth +0.342 ± 0.026) | quiet trap  90% felt rut   0% | LIKED  4.60 home  24% search  5.0% adopted  23.2 | whole-life +1.080
+   never search                     late +0.642 (bench +1.315, depth +0.673 ± 0.040) | quiet trap  20% felt rut  80% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.657
+   never search + (a)               late +0.917 (bench +1.523, depth +0.606 ± 0.031) | quiet trap 100% felt rut   0% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.904
+  [equal] escapes, added to (a)+(b)+(c)
+   none                             late +0.917 (bench +1.502, depth +0.585 ± 0.032) | quiet trap  95% felt rut   0% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.904
+   scheduled floor 0.02             late +1.235 (bench +1.502, depth +0.267 ± 0.028) | quiet trap  75% felt rut   0% | LIKED  2.25 home  25% search  2.0% adopted   2.9 | whole-life +1.108
+   growth dial (finding 22)         late +1.528 (bench +1.502, depth -0.025 ± 0.022) | quiet trap   0% felt rut   0% | LIKED  9.60 home   0% search 13.6% adopted  13.3 | whole-life +1.353
+   inner work q=0.1 (finding 23)    late +0.827 (bench +1.502, depth +0.675 ± 0.031) | quiet trap 100% felt rut   0% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.816
+   prompts every 150 (company)      late +1.407 (bench +1.502, depth +0.096 ± 0.033) | quiet trap  20% felt rut   0% | LIKED  5.05 home   3% search  0.1% adopted  19.2 | whole-life +1.194
+   prompts + floor                  late +1.415 (bench +1.502, depth +0.087 ± 0.036) | quiet trap  15% felt rut   0% | LIKED  6.45 home   2% search  2.1% adopted  21.6 | whole-life +1.221
+  [equal] escapes, added to (a)+(c)
+   scheduled floor 0.02             late +1.393 (bench +1.523, depth +0.130 ± 0.023) | quiet trap  20% felt rut   0% | LIKED  4.40 home   8% search  2.0% adopted   9.3 | whole-life +1.200
+   growth dial (finding 22)         late +1.520 (bench +1.523, depth +0.003 ± 0.022) | quiet trap   0% felt rut   0% | LIKED 14.55 home   0% search  8.7% adopted  41.9 | whole-life +1.370
+   inner work q=0.1 (finding 23)    late +0.827 (bench +1.523, depth +0.696 ± 0.031) | quiet trap 100% felt rut   0% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.816
+   prompts every 150 (company)      late +1.418 (bench +1.523, depth +0.105 ± 0.039) | quiet trap  30% felt rut   0% | LIKED  4.95 home   3% search  0.1% adopted  19.3 | whole-life +1.209
+  [wears] mechanisms
+   none                             late +1.078 (bench +1.078, depth +0.000 ± 0.000) | quiet trap   0% felt rut   0% | LIKED  8.00 home   2% search  5.0% adopted  18.9 | whole-life +0.957
+   (a) adaptation                   late +1.229 (bench +1.229, depth +0.000 ± 0.000) | quiet trap   0% felt rut   0% | LIKED  7.95 home   2% search  5.0% adopted  18.9 | whole-life +1.103
+   (b) leaving costs                late +1.008 (bench +1.058, depth +0.051 ± 0.014) | quiet trap   0% felt rut   0% | LIKED  4.50 home   8% search  5.0% adopted   6.3 | whole-life +0.898
+   (c) gate, good enough            late +0.750 (bench +1.078, depth +0.328 ± 0.029) | quiet trap  70% felt rut  10% | LIKED  0.55 home  78% search  0.3% adopted   0.8 | whole-life +0.749
+   (c') gate, no drop (rel)         late +0.720 (bench +1.078, depth +0.358 ± 0.031) | quiet trap  45% felt rut  35% | LIKED  0.25 home  91% search  0.1% adopted   0.3 | whole-life +0.730
+   (a)+(b)                          late +1.134 (bench +1.210, depth +0.076 ± 0.013) | quiet trap   0% felt rut   0% | LIKED  3.35 home  19% search  5.0% adopted   4.7 | whole-life +1.037
+   (a)+(c)                          late +0.915 (bench +1.229, depth +0.315 ± 0.024) | quiet trap  85% felt rut   0% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.913
+   (b)+(c)                          late +0.749 (bench +1.058, depth +0.309 ± 0.029) | quiet trap  60% felt rut  15% | LIKED  0.60 home  79% search  0.4% adopted   0.6 | whole-life +0.748
+   (a)+(b)+(c)                      late +0.915 (bench +1.210, depth +0.295 ± 0.024) | quiet trap  85% felt rut   0% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.913
+   (a)+(c')                         late +0.915 (bench +1.229, depth +0.315 ± 0.024) | quiet trap  85% felt rut   0% | LIKED  0.00 home 100% search  0.0% adopted   0.1 | whole-life +0.913
+   leave rule                       late +1.057 (bench +1.078, depth +0.021 ± 0.007) | quiet trap   0% felt rut   0% | LIKED  5.25 home   5% search  5.0% adopted  18.9 | whole-life +0.942
+   leave rule + (a)                 late +1.136 (bench +1.229, depth +0.094 ± 0.016) | quiet trap   0% felt rut   0% | LIKED  4.90 home  19% search  5.0% adopted  18.9 | whole-life +1.049
+   never search                     late +0.700 (bench +1.078, depth +0.378 ± 0.034) | quiet trap  40% felt rut  45% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.713
+   never search + (a)               late +0.915 (bench +1.229, depth +0.315 ± 0.024) | quiet trap  85% felt rut   0% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.913
+  [wears] escapes, added to (a)+(b)+(c)
+   none                             late +0.915 (bench +1.210, depth +0.295 ± 0.024) | quiet trap  85% felt rut   0% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.913
+   scheduled floor 0.02             late +1.060 (bench +1.210, depth +0.149 ± 0.017) | quiet trap  30% felt rut   0% | LIKED  1.70 home  46% search  2.0% adopted   2.1 | whole-life +1.000
+   growth dial (finding 22)         late +1.219 (bench +1.210, depth -0.010 ± 0.018) | quiet trap   0% felt rut   0% | LIKED  9.40 home   0% search 14.4% adopted  12.7 | whole-life +1.093
+   inner work q=0.1 (finding 23)    late +0.848 (bench +1.210, depth +0.362 ± 0.024) | quiet trap  90% felt rut   0% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.844
+   prompts every 150 (company)      late +1.104 (bench +1.210, depth +0.105 ± 0.021) | quiet trap  15% felt rut   0% | LIKED  4.70 home  12% search  0.3% adopted  19.4 | whole-life +0.995
+   prompts + floor                  late +1.148 (bench +1.210, depth +0.061 ± 0.019) | quiet trap   5% felt rut   0% | LIKED  6.05 home   4% search  2.1% adopted  21.2 | whole-life +1.027
+  [wears] escapes, added to (a)+(c)
+   scheduled floor 0.02             late +1.138 (bench +1.229, depth +0.091 ± 0.016) | quiet trap   5% felt rut   0% | LIKED  3.60 home  22% search  2.0% adopted   7.5 | whole-life +1.046
+   growth dial (finding 22)         late +1.220 (bench +1.229, depth +0.010 ± 0.020) | quiet trap   5% felt rut   0% | LIKED 16.95 home   0% search 10.3% adopted  40.8 | whole-life +1.124
+   inner work q=0.1 (finding 23)    late +0.848 (bench +1.229, depth +0.382 ± 0.024) | quiet trap  95% felt rut   0% | LIKED  0.00 home 100% search  0.0% adopted   0.0 | whole-life +0.844
+   prompts every 150 (company)      late +1.142 (bench +1.229, depth +0.087 ± 0.020) | quiet trap  15% felt rut   0% | LIKED  4.60 home  12% search  0.2% adopted  19.7 | whole-life +1.025
+  Sweeps (default durability):
+   G 0.5: (c) late +0.60 LIKED  0.3 home  84% | (a)+(c) late +0.81 LIKED  0.0 home 100%  (benchmarks +1.59 / +1.84)
+   G 0.7: (c) late +0.83 LIKED  1.6 home  37% | (a)+(c) late +0.89 LIKED  0.3 home  79%  (benchmarks +1.59 / +1.84)
+   G 1.0: (c) late +1.11 LIKED  2.9 home  10% | (a)+(c) late +1.27 LIKED  1.8 home  19%  (benchmarks +1.59 / +1.84)
+   G 1.3: (c) late +1.43 LIKED  4.7 home   0% | (a)+(c) late +1.52 LIKED  2.9 home   2%  (benchmarks +1.59 / +1.84)
+   G 1.6: (c) late +1.60 LIKED  6.5 home   0% | (a)+(c) late +1.77 LIKED  4.0 home   0%  (benchmarks +1.59 / +1.84)
+   G 2.0: (c) late +1.62 LIKED  8.8 home   0% | (a)+(c) late +1.96 LIKED  6.8 home   0%  (benchmarks +1.59 / +1.84)
+   REF 0.30: (a)+(c) late +0.91 LIKED  1.4 home  30% | never search + (a) +0.55 | benchmark +1.72
+   REF 0.45: (a)+(c) late +0.96 LIKED  1.1 home  37% | never search + (a) +0.66 | benchmark +1.78
+   REF 0.60: (a)+(c) late +0.89 LIKED  0.3 home  79% | never search + (a) +0.81 | benchmark +1.84
+   REF 0.90: (a)+(c) late +1.09 LIKED  0.0 home 100% | never search + (a) +1.09 | benchmark +1.97
+   adapt 0.001: (a)+(c) late +0.95 LIKED  1.2 home  34%
+   adapt 0.003: (a)+(c) late +1.00 LIKED  1.0 home  39%
+   adapt 0.010: (a)+(c) late +0.89 LIKED  0.3 home  79%
+   adapt 0.030: (a)+(c) late +0.81 LIKED  0.0 home 100%
+   premium 0.1 exit 0.1: (b) depth -0.00 LIKED  6.0 | (a)+(b) depth -0.04 LIKED  4.8 home   0%
+   premium 0.3 exit 0.2: (b) depth +0.02 LIKED  5.5 | (a)+(b) depth +0.02 LIKED  4.0 home   0%
+   premium 0.6 exit 0.4: (b) depth +0.06 LIKED  4.6 | (a)+(b) depth +0.09 LIKED  3.2 home   3%
+   premium 1.0 exit 0.6: (b) depth +0.21 LIKED  2.9 | (a)+(b) depth +0.30 LIKED  2.1 home   9%
+   floor 0.005 on (a)+(b)+(c): depth +0.62, quiet trap  95%
+   floor 0.010 on (a)+(b)+(c): depth +0.43, quiet trap  75%
+   floor 0.020 on (a)+(b)+(c): depth +0.26, quiet trap  55%
+   floor 0.050 on (a)+(b)+(c): depth +0.02, quiet trap   5%
+   prompt every  50 on (a)+(b)+(c): depth +0.07, quiet trap  35%
+   prompt every 150 on (a)+(b)+(c): depth +0.13, quiet trap  45%
+   prompt every 500 on (a)+(b)+(c): depth +0.42, quiet trap  70%
+   inner work q=0.1 on (a)+(b)+(c): depth +1.01, quiet trap  95%
+   inner work q=0.3 on (a)+(b)+(c): depth +1.20, quiet trap   5%
+   [1240s]
+
+(t robustness) Invented parameters redrawn as in (c) (same worlds); G, REF, PROMPT and the mechanism strengths
+   (adapt, premium, exit) also redrawn within 3x; DELTA fixed. 20 worlds, 4 seeds each
+   test (holds = share of worlds > 0)                                 | lasts                          | equal                          | wears                         
+   (a) adaptation alone: no trap (depth < DELTA)                      | 100% (tie  0%) med +0.200      | 100% (tie  0%) med +0.200      | 100% (tie  0%) med +0.200     
+   (b) leaving costs alone: no trap (depth < DELTA)                   | 100% (tie  0%) med +0.228      |  95% (tie  0%) med +0.228      |  95% (tie  0%) med +0.224     
+   (c) gate alone: a trap (depth >= DELTA)                            |  65% (tie  0%) med +0.232      |  55% (tie  0%) med +0.022      |  30% (tie  0%) med -0.160     
+   (c) gate alone: lower long-run pleasure than the benchmark         |  80% (tie  0%) med +0.432      |  75% (tie  0%) med +0.222      |  65% (tie  5%) med +0.040     
+   (a)+(c) deeper than (c) alone                                      |  75% (tie  0%) med +0.025      |  50% (tie  0%) med -0.003      |  55% (tie  0%) med +0.002     
+   (a)+(c) stays home more than (c) alone                             |  35% (tie 50%) med +0.000      |  35% (tie 50%) med +0.000      |  20% (tie 75%) med +0.000     
+   (a)+(b)+(c) feels fine: long-run pleasure >= G                     |  95% (tie  0%) med +0.452      |  95% (tie  0%) med +0.449      |  95% (tie  0%) med +0.377     
+   (c): long-run pleasure nearer G than the benchmark                 |  55% (tie  0%) med +0.261      |  55% (tie  0%) med +0.035      |  40% (tie  0%) med -0.033     
+   escape: floor 0.02 at least halves the (a)+(b)+(c) depth           |  85% (tie  0%) med +0.141      |  75% (tie  0%) med +0.041      |  75% (tie  0%) med +0.043     
+   escape: growth dial at least halves it                             |  90% (tie  0%) med +0.322      |  75% (tie  0%) med +0.128      |  60% (tie  0%) med +0.046     
+   escape: prompts (every PROMPT slots) at least halve it             |  70% (tie  0%) med +0.105      |  55% (tie  0%) med +0.014      |  45% (tie  0%) med -0.007     
+   escape: inner work q=0.1 at least halves it                        |   0% (tie  0%) med -0.297      |   5% (tie  0%) med -0.210      |   0% (tie  0%) med -0.114     
+   (a) under the leave rule lowers LIKED (finding 13's mechanism)     |  30% (tie 50%) med +0.000      |  25% (tie 65%) med +0.000      |  30% (tie 65%) med +0.000     
+   (a) under committed returns lowers LIKED                           |  25% (tie 20%) med -0.250      |  20% (tie 25%) med -0.250      |  20% (tie 20%) med -0.250     
+   [1850s]
