@@ -1,0 +1,44 @@
+Do findings 13-24 survive with every module on together? A second cross-model consistency check.
+100 paired seeds per contrast. ALL_ON = {'cands': 60, 'discover': 'schedule', 'forage': 'returns', 'upkeep': 'forget', 'drift': 1.0, 'cofor': (0.5, 0.4), 'vary': 0.4, 'memory': ('poor', 'try'), 'engage': True, 'push': True, 'practice': 'X', 'sched': {'practice': 3}, 'reset': True}
+Horizon 300 periods (900 slots); search sessions run every look (hx_combined default since Dec 2026)
+
+F18. Finding new tastes costs time; how you search decides what you find (hx_discovery)
+  18a with discovery costs, committed returns still acquire more than the leave rule
+    saved     100% of worlds (LIKED)
+    alone     holds  +8.110 ±0.294
+    all on    holds  +3.670 ±0.223   -> holds   (94s)
+    + budget  tie    -0.120 ±0.087   -> weakens
+  18b searching only when bored finds fewer than a fixed schedule (LIKED, returns)
+    saved     fewer acquisitions than a schedule in 95% of worlds
+    alone     holds  +3.580 ±0.243
+    all on    holds  +1.700 ±0.229   -> holds   (50s)
+    + budget  tie    -0.050 ±0.073   -> weakens
+  18c a recommender ranked by present liking finds fewer acquirable tastes than browsing
+    saved     3.4 vs 9.0 (90% of worlds)
+    alone     holds  +3.880 ±0.300
+    all on    FAILS  -0.680 ±0.304   -> flips   (97s)
+    + budget  FAILS  -0.420 ±0.091   -> flips
+
+F22. Search more when nothing is still growing, not when pleasure dips (hx_search_inner a)
+  22a growth dial finds more lasting tastes than the pleasure dial (LIKED)
+    saved     13.8 vs 8.3 of 300 (95-100% of worlds)
+    alone     holds  +2.040 ±0.166
+    all on    holds  +1.490 ±0.162   -> holds   (102s)
+    + budget  tie    +0.100 ±0.089   -> weakens
+  22b growth dial vs fixed schedule, pleasure (weak in the isolated model)
+    saved     +0.09 at defaults; 45-60% of worlds (a coin flip)
+    alone     holds  +0.117 ±0.027
+    all on    holds  +0.783 ±0.039   -> holds   (14s)
+    + budget  holds  +0.945 ±0.031   -> holds
+
+SUMMARY (direction only)
+  check                                                                                                alone  all on result   +budget
+  18a with discovery costs, committed returns still acquire more than the leave rule                   holds  holds  holds    weakens
+  18b searching only when bored finds fewer than a fixed schedule (LIKED, returns)                     holds  holds  holds    weakens
+  18c a recommender ranked by present liking finds fewer acquirable tastes than browsing               holds  FAILS  flips    flips
+  22a growth dial finds more lasting tastes than the pleasure dial (LIKED)                             holds  holds  holds    weakens
+  22b growth dial vs fixed schedule, pleasure (weak in the isolated model)                             holds  holds  holds    holds
+
+  by finding: 18 flips, 22 holds
+  checks: holds 4, weakens 0, flips 1, n/r 0
+  checks with the skills budget added: holds 1, weakens 3, flips 1, n/r 0 (not run where -)

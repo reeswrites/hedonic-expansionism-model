@@ -16,9 +16,11 @@ liked at once ("easy"), far ones start disliked; those with l0 < 0 and U >= THET
 
 Discovery. Candidates start undiscovered. A search is a run of looks: each look draws one
 undiscovered candidate through a scent channel, costs that channel's time (slots, scaled by
-TRAVEL), and gives a cue of the candidate's eventual liking. The run stops at the first cue
->= ADOPT (adopted) or after MAXLOOK looks; looked-at candidates that are not adopted are passed
-over for good. Search time is dead time: value 0, everything rests, and it counts in the
+TRAVEL), and gives a cue of the candidate's eventual liking. Every candidate whose cue is
+>= ADOPT is adopted; a session (a search) runs its full MAXLOOK looks by default (SESSION =
+"full", Dec 2026). The earlier rule, stopping at the first adoption, is SESSION = "first"
+(--first-find); it gave noisier channels more looks (cross-module audit). Looked-at candidates
+that are not adopted are passed over for good. Search time is dead time: value 0, everything rests, and it counts in the
 habitat average E (the marginal value theorem's travel time, Charnov 1976). The next use after
 a search pays the switch cost SW, as in hx_foraging.
 Scent channels (Pirolli & Card 1999: value judged from proximal cues; patch, scent, diet):
@@ -102,6 +104,7 @@ P = dict(
 FR_STEP, FR_STEP_W = 1.5, 0.5
 THETA = 0.3                      # LIKED threshold (rested liking), a measurement choice [assumed]
 TRAVEL = 1.0                     # multiplies every channel's look cost (experiment variable)
+SESSION = "first" if "--first-find" in sys.argv else "full"   # "full": every look of a session; "first": stop at the first adoption
 FAM, NPATCH, NPER = 3, 12, 5
 CHANNELS = ["browse", "friend", "ai_narrow", "ai_pop", "ai_scout"]
 
@@ -255,7 +258,8 @@ def run(policy, chan="browse", strat="steady", seed=0, full=False, beta=None, tr
                     c += cost
                     if cue >= P["ADOPT"]:
                         adopt(j)
-                        break
+                        if SESSION == "first":
+                            break
                 pend = int(np.floor(c)) + (rng.random() < c - np.floor(c))
                 next_search = t + (every / 4 if strat == "front" else every)
         # ---- spend the slot
@@ -327,7 +331,7 @@ _CACHE = {}
 
 def runs(policy, seeds, **kw):
     """Per-seed results, cached (only valid while P, THETA and TRAVEL are unchanged)."""
-    key = (policy, seeds, tuple(sorted(kw.items())), tuple(P.values()), THETA, TRAVEL, FR_STEP, FR_STEP_W)
+    key = (policy, seeds, tuple(sorted(kw.items())), tuple(P.values()), THETA, TRAVEL, FR_STEP, FR_STEP_W, SESSION)
     if key not in _CACHE:
         _CACHE[key] = [run(policy, seed=sd, **kw) for sd in range(seeds)]
     return _CACHE[key]
@@ -451,6 +455,45 @@ def friend_report():
               f"holds (>0) in {100 * r['pos']:.0f}% of {r['n']} worlds, ties (=0) {100 * np.mean(v == 0):.0f}%", flush=True)
 
 
+def sessions_report(seeds=100):
+    """--sessions: full sessions (default) against stopping at the first adoption, at 100 seeds, for finding 18."""
+    global SESSION
+    print(__doc__.split("\n")[0])
+    print(f"--sessions: search sessions of MAXLOOK={P['MAXLOOK']:g} looks, run in full (default since Dec 2026) or "
+          f"stopped at the first adoption (the earlier rule). {seeds} seeds; steady search, TRAVEL=1.")
+    keep = SESSION
+    for ses in ("first", "full"):
+        SESSION = ses
+        print(f"\n  sessions: {ses}")
+        for chan in CHANNELS:
+            for pol in "AB":
+                r = avg(pol, seeds, chan=chan)
+                print(f"    {chan:9s} {pol}  " + fmt(r) + f" | looks {r['looks']:4.1f}")
+        for pol in "AB":
+            for a, b, lab in [("ai_scout", "browse", "browse - ai_scout"), ("ai_narrow", "ai_scout", "ai_scout - ai_narrow"),
+                              ("ai_narrow", "browse", "browse - ai_narrow"), ("ai_scout", "friend", "friend - ai_scout"),
+                              ("friend", "browse", "browse - friend")]:
+                print(f"    {pol}: {lab:21s} acquired " + ST.fmt_paired(pair(pol, dict(chan=a), pol, dict(chan=b), "acq", seeds))
+                      + "; late pleasure " + ST.fmt_paired(pair(pol, dict(chan=a), pol, dict(chan=b), "late", seeds)))
+        k = dict(chan="browse")
+        print("    B - A (browse) acquired: " + ST.fmt_paired(pair("A", k, "B", k, "acq", seeds)))
+        print("    B: steady - mvt (browse) acquired: " + ST.fmt_paired(pair("B", dict(strat="mvt"), "B", {}, "acq", seeds)))
+        print("    B: front - steady (browse) acquired: " + ST.fmt_paired(pair("B", {}, "B", dict(strat="front"), "acq", seeds)))
+    SESSION = keep
+    print("\n  Robustness, full sessions: the channel tests, invented parameters (P) redrawn within 3x, 4 seeds per world")
+    for i, (name, f) in enumerate(TESTS):
+        if not any(c in name for c in ("ai_scout", "friend", "mvt", "front")):
+            continue
+        r = ST.sweep(P, f, KEYS, draws=40, seed=i)
+        v = r["vals"]
+        print(f"   {name:56s} median {r['median']:+.3f}, middle half {r['q1']:+.3f} to {r['q3']:+.3f}, "
+              f"holds (>0) in {100 * r['pos']:.0f}% of {r['n']} worlds, ties (=0) {100 * np.mean(v == 0):.0f}%", flush=True)
+
+
+if __name__ == "__main__" and "--sessions" in sys.argv:
+    sessions_report()
+    sys.exit()
+
 if __name__ == "__main__" and "--friend" in sys.argv:
     friend_report()
     sys.exit()
@@ -460,6 +503,7 @@ if __name__ == "__main__":
     print(f"Acquired-taste fit reused: A1={AT.A1:.2f} s1={AT.S1:.2f} a0={AT.A0:.3f}")
     print("Invented parameters:", ", ".join(f"{k}={v:g}" for k, v in P.items()), f"THETA={THETA}")
     print(f"World: {FAM} familiar sources, {NPATCH} patches x {NPER} candidates; {SEEDS} seeds (each redraws the world)")
+    print(f"Search sessions: {SESSION} ({'every look of a session' if SESSION == 'full' else 'stop at the first adoption'})")
     ws = [world(sd) for sd in range(SEEDS)]
     l0s = np.concatenate([x["l0"][FAM:] for x in ws])
     Us = np.concatenate([x["U"] for x in ws])

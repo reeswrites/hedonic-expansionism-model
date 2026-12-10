@@ -11,7 +11,7 @@ World: 3 familiar sources, 60 patches x 5 candidates; 20 seeds (each redraws the
    steady 0.05        LIKED  9.05 (acq  2.10, easy  6.95) | pleasure +1.346 late +1.594 dips   2% | search 5.0% practice   0% | adopted  26.9
    steady 0.10        LIKED 15.75 (acq  1.30, easy 14.45) | pleasure +1.390 late +1.602 dips   4% | search 10.0% practice   0% | adopted  55.3
    steady 0.20        LIKED 28.55 (acq  1.50, easy 27.05) | pleasure +1.072 late +1.141 dips   8% | search 20.0% practice   0% | adopted 110.8
-   schedule          LIKED  9.70 (acq  2.00, easy  7.70) | pleasure +1.398 late +1.613 dips   2% | search 5.4% practice   0% | adopted  29.9
+   schedule          LIKED 34.00 (acq  2.55, easy 31.45) | pleasure +0.912 late +0.952 dips  10% | search 23.3% practice   0% | adopted 129.6
    pleasure          LIKED  8.30 (acq  1.80, easy  6.50) | pleasure +1.323 late +1.482 dips   2% | search 4.5% practice   0% | adopted  25.3
    pleasure_mvt      LIKED  5.45 (acq  2.05, easy  3.40) | pleasure +1.197 late +1.412 dips   1% | search 2.2% practice   0% | adopted  12.2
    growth            LIKED 13.75 (acq  1.80, easy 11.95) | pleasure +1.485 late +1.699 dips   3% | search 7.7% practice   0% | adopted  42.6
@@ -20,13 +20,13 @@ World: 3 familiar sources, 60 patches x 5 candidates; 20 seeds (each redraws the
    growth - matched steady: pleasure +0.101 ± 0.044, LIKED +0.800 ± 0.803
    growth - pleasure: pleasure +0.162 ± 0.040, LIKED +5.450 ± 0.780
    growth - pleasure_mvt: pleasure +0.288 ± 0.052, LIKED +8.300 ± 0.768
-   growth - schedule: pleasure +0.087 ± 0.047, LIKED +4.050 ± 0.749
+   growth - schedule: pleasure +0.573 ± 0.040, LIKED -20.250 ± 1.474
   [equal]
    steady 0.02        LIKED  4.65 (acq  1.75, easy  2.90) | pleasure +0.970 late +1.119 dips   1% | search 2.0% practice   0% | adopted   9.1
    steady 0.05        LIKED  9.15 (acq  2.15, easy  7.00) | pleasure +1.136 late +1.315 dips   1% | search 5.0% practice   0% | adopted  23.2
    steady 0.10        LIKED 16.05 (acq  1.15, easy 14.90) | pleasure +1.193 late +1.363 dips   3% | search 10.0% practice   0% | adopted  48.1
    steady 0.20        LIKED 28.75 (acq  1.65, easy 27.10) | pleasure +1.023 late +1.105 dips   6% | search 20.0% practice   0% | adopted  96.2
-   schedule          LIKED 10.85 (acq  2.05, easy  8.80) | pleasure +1.186 late +1.342 dips   2% | search 6.2% practice   0% | adopted  29.9
+   schedule          LIKED 34.90 (acq  2.35, easy 32.55) | pleasure +0.883 late +0.939 dips   7% | search 23.8% practice   0% | adopted 114.0
    pleasure          LIKED  7.00 (acq  1.95, easy  5.05) | pleasure +1.090 late +1.227 dips   1% | search 3.3% practice   0% | adopted  15.2
    pleasure_mvt      LIKED  4.85 (acq  1.80, easy  3.05) | pleasure +0.999 late +1.135 dips   1% | search 2.1% practice   0% | adopted  10.0
    growth            LIKED 14.45 (acq  0.85, easy 13.60) | pleasure +1.256 late +1.420 dips   3% | search 8.6% practice   0% | adopted  41.9
@@ -35,13 +35,13 @@ World: 3 familiar sources, 60 patches x 5 candidates; 20 seeds (each redraws the
    growth - matched steady: pleasure +0.064 ± 0.021, LIKED -0.050 ± 0.860
    growth - pleasure: pleasure +0.167 ± 0.025, LIKED +7.450 ± 0.844
    growth - pleasure_mvt: pleasure +0.257 ± 0.035, LIKED +9.600 ± 0.816
-   growth - schedule: pleasure +0.070 ± 0.023, LIKED +3.600 ± 0.816
+   growth - schedule: pleasure +0.373 ± 0.022, LIKED -20.450 ± 1.574
   [wears]
    steady 0.02        LIKED  3.90 (acq  1.20, easy  2.70) | pleasure +0.856 late +0.924 dips   0% | search 2.0% practice   0% | adopted   7.3
    steady 0.05        LIKED  8.00 (acq  1.40, easy  6.60) | pleasure +0.957 late +1.078 dips   1% | search 5.0% practice   0% | adopted  18.9
    steady 0.10        LIKED 15.00 (acq  0.80, easy 14.20) | pleasure +1.011 late +1.148 dips   2% | search 10.0% practice   0% | adopted  39.1
    steady 0.20        LIKED 28.25 (acq  1.65, easy 26.60) | pleasure +0.922 late +0.987 dips   4% | search 20.0% practice   0% | adopted  77.8
-   schedule          LIKED 12.00 (acq  1.10, easy 10.90) | pleasure +1.009 late +1.125 dips   2% | search 7.5% practice   0% | adopted  29.4
+   schedule          LIKED 34.75 (acq  2.25, easy 32.50) | pleasure +0.810 late +0.857 dips   5% | search 24.0% practice   0% | adopted  93.3
    pleasure          LIKED  4.55 (acq  1.05, easy  3.50) | pleasure +0.889 late +0.972 dips   0% | search 2.6% practice   0% | adopted   9.4
    pleasure_mvt      LIKED  4.10 (acq  1.25, easy  2.85) | pleasure +0.864 late +0.931 dips   0% | search 2.1% practice   0% | adopted   8.0
    growth            LIKED 16.85 (acq  1.45, easy 15.40) | pleasure +1.032 late +1.138 dips   2% | search 10.4% practice   0% | adopted  41.1
@@ -50,22 +50,22 @@ World: 3 familiar sources, 60 patches x 5 candidates; 20 seeds (each redraws the
    growth - matched steady: pleasure +0.018 ± 0.019, LIKED +1.650 ± 0.907
    growth - pleasure: pleasure +0.143 ± 0.026, LIKED +12.300 ± 0.785
    growth - pleasure_mvt: pleasure +0.168 ± 0.028, LIKED +12.750 ± 0.771
-   growth - schedule: pleasure +0.023 ± 0.022, LIKED +4.850 ± 0.825
+   growth - schedule: pleasure +0.222 ± 0.018, LIKED -17.900 ± 1.690
 
   Noise sweep, growth dial (default durability). NOISE = sd of sensed growth per use (true growth per use:
   about 0.3 on a first try of a typical candidate, under 0.05 after a dozen; G_REF 0.05). BIAS = log-sd of a fixed
   per-source misjudgement of depth. Paired differences in whole-life pleasure against the best steady rate,
   steady at matched share, and the fixed schedule; LIKED against matched steady.
-   NOISE 0.00 BIAS 0.0: pleasure +1.458 LIKED 11.90 search 7.2% | vs best steady +0.068 ± 0.037 | vs matched +0.071 ± 0.039 (LIKED -0.800 ± 0.893) | vs schedule +0.060 ± 0.044
-   NOISE 0.03 BIAS 0.0: pleasure +1.506 LIKED 13.75 search 7.3% | vs best steady +0.116 ± 0.052 | vs matched +0.118 ± 0.053 (LIKED +1.200 ± 0.753) | vs schedule +0.108 ± 0.057
-   NOISE 0.10 BIAS 0.0: pleasure +1.485 LIKED 13.75 search 7.7% | vs best steady +0.095 ± 0.042 | vs matched +0.101 ± 0.044 (LIKED +0.800 ± 0.803) | vs schedule +0.087 ± 0.047
-   NOISE 0.30 BIAS 0.0: pleasure +1.470 LIKED 14.90 search 9.1% | vs best steady +0.079 ± 0.041 | vs matched +0.075 ± 0.041 (LIKED -0.300 ± 0.957) | vs schedule +0.072 ± 0.049
-   NOISE 1.00 BIAS 0.0: pleasure +1.420 LIKED 16.70 search 10.9% | vs best steady +0.030 ± 0.036 | vs matched +0.038 ± 0.033 (LIKED -0.050 ± 0.783) | vs schedule +0.022 ± 0.043
-   NOISE 3.00 BIAS 0.0: pleasure +1.423 LIKED 17.05 search 11.7% | vs best steady +0.033 ± 0.038 | vs matched +0.056 ± 0.037 (LIKED -1.050 ± 1.004) | vs schedule +0.025 ± 0.045
-   NOISE 0.10 BIAS 0.5: pleasure +1.456 LIKED 12.95 search 7.6% | vs best steady +0.066 ± 0.039 | vs matched +0.071 ± 0.042 (LIKED +0.100 ± 0.852) | vs schedule +0.058 ± 0.047
-   NOISE 0.10 BIAS 1.0: pleasure +1.437 LIKED 12.45 search 7.4% | vs best steady +0.047 ± 0.041 | vs matched +0.049 ± 0.042 (LIKED -0.500 ± 0.647) | vs schedule +0.039 ± 0.046
-   NOISE 0.10 BIAS 2.0: pleasure +1.484 LIKED 12.05 search 7.0% | vs best steady +0.094 ± 0.035 | vs matched +0.100 ± 0.037 (LIKED -0.200 ± 0.706) | vs schedule +0.086 ± 0.038
-   [135s]
+   NOISE 0.00 BIAS 0.0: pleasure +1.458 LIKED 11.90 search 7.2% | vs best steady +0.068 ± 0.037 | vs matched +0.071 ± 0.039 (LIKED -0.800 ± 0.893) | vs schedule +0.546 ± 0.036
+   NOISE 0.03 BIAS 0.0: pleasure +1.506 LIKED 13.75 search 7.3% | vs best steady +0.116 ± 0.052 | vs matched +0.118 ± 0.053 (LIKED +1.200 ± 0.753) | vs schedule +0.594 ± 0.044
+   NOISE 0.10 BIAS 0.0: pleasure +1.485 LIKED 13.75 search 7.7% | vs best steady +0.095 ± 0.042 | vs matched +0.101 ± 0.044 (LIKED +0.800 ± 0.803) | vs schedule +0.573 ± 0.040
+   NOISE 0.30 BIAS 0.0: pleasure +1.470 LIKED 14.90 search 9.1% | vs best steady +0.079 ± 0.041 | vs matched +0.075 ± 0.041 (LIKED -0.300 ± 0.957) | vs schedule +0.557 ± 0.032
+   NOISE 1.00 BIAS 0.0: pleasure +1.420 LIKED 16.70 search 10.9% | vs best steady +0.030 ± 0.036 | vs matched +0.038 ± 0.033 (LIKED -0.050 ± 0.783) | vs schedule +0.508 ± 0.025
+   NOISE 3.00 BIAS 0.0: pleasure +1.423 LIKED 17.05 search 11.7% | vs best steady +0.033 ± 0.038 | vs matched +0.056 ± 0.037 (LIKED -1.050 ± 1.004) | vs schedule +0.511 ± 0.033
+   NOISE 0.10 BIAS 0.5: pleasure +1.456 LIKED 12.95 search 7.6% | vs best steady +0.066 ± 0.039 | vs matched +0.071 ± 0.042 (LIKED +0.100 ± 0.852) | vs schedule +0.544 ± 0.032
+   NOISE 0.10 BIAS 1.0: pleasure +1.437 LIKED 12.45 search 7.4% | vs best steady +0.047 ± 0.041 | vs matched +0.049 ± 0.042 (LIKED -0.500 ± 0.647) | vs schedule +0.524 ± 0.032
+   NOISE 0.10 BIAS 2.0: pleasure +1.484 LIKED 12.05 search 7.0% | vs best steady +0.094 ± 0.035 | vs matched +0.100 ± 0.037 (LIKED -0.200 ± 0.706) | vs schedule +0.572 ± 0.028
+   [151s]
 
 (a') STRETCH: do long jumps pay where liking is sparse nearby? Steady search 0.05; patches near (< D_FAR = 2) with
     probability 0.9 (near-dense) or 0.1 (near-sparse); local looks land near, long looks anywhere at x2 cost,
@@ -146,7 +146,7 @@ World: 3 familiar sources, 60 patches x 5 candidates; 20 seeds (each redraws the
    aim      best q for LIKED 0, for pleasure 0.1; q=0.1 vs none: LIKED -0.100 ± 0.100, pleasure +0.066 ± 0.003, dips -0.003 ± 0.000
   DOM_GAIN (how much faster domain practice trains its one patch), q=0.1, default durability: LIKED / pleasure
    DOM_GAIN 1:  9.30 / +1.221 | DOM_GAIN 3:  9.65 / +1.227 | DOM_GAIN 10: 11.15 / +1.247 | general: 12.05 / +1.230
-   [302s]
+   [329s]
 
 (b2) Does general inner work stop the curve levelling off? Learned-liked count (l0 < 0.3, rested liking >= 0.3) every 250 slots, mean over seeds, H = 6000, steady search 0.05;
      '2nd half' = count(H)/count(H/2) - 1
@@ -174,7 +174,7 @@ World: 3 familiar sources, 60 patches x 5 candidates; 20 seeds (each redraws the
    domain q=0.1                                   t1000:  3.9 t2000:  7.4 t3000:  8.6 t4000:  9.2 t5000:  8.5 t6000:  8.7 | 2nd half   +1%
    aim q=0.1                                      t1000:  3.6 t2000:  6.6 t3000:  7.5 t4000:  7.6 t5000:  7.0 t6000:  7.3 | 2nd half   -2%
    no forgetting (FORGET=0), no practice          t1000:  4.1 t2000:  8.6 t3000: 13.3 t4000: 17.6 t5000: 21.9 t6000: 26.4 | 2nd half  +98%
-   [393s]
+   [435s]
 
 (c) Robustness: invented parameters redrawn log-uniformly within 3x (hx_stats.perturbed), 20 worlds, 4 seeds
    each, the same worlds for every test and durability variant; THETA, H and each variant's acquired-taste fit fixed
@@ -185,9 +185,9 @@ World: 3 familiar sources, 60 patches x 5 candidates; 20 seeds (each redraws the
    a growth dial: more LIKED than steady at matched share             |  45% (tie  5%) med -0.250      |  60% (tie  5%) med +0.750      |  40% (tie 10%) med -0.125     
    a growth dial: more pleasure than the pleasure dial                |  45% (tie  0%) med -0.016      |  45% (tie  0%) med -0.013      |  40% (tie  0%) med -0.012     
    a growth dial: more LIKED than the pleasure dial                   |  95% (tie  5%) med +3.875      | 100% (tie  0%) med +6.875      | 100% (tie  0%) med +6.875     
-   a growth dial: more pleasure than the fixed schedule               |  45% (tie  0%) med -0.018      |  60% (tie  0%) med +0.025      |  55% (tie  0%) med +0.015     
-   a growth dial: more LIKED than the fixed schedule                  |  75% (tie  0%) med +1.875      |  75% (tie  0%) med +1.875      |  65% (tie  0%) med +2.375     
-   a pleasure dial: less pleasure than the fixed schedule             |  60% (tie  0%) med +0.006      |  40% (tie  0%) med -0.022      |  50% (tie  0%) med -0.001     
+   a growth dial: more pleasure than the fixed schedule               |  85% (tie  0%) med +0.183      |  85% (tie  0%) med +0.184      |  80% (tie  0%) med +0.147     
+   a growth dial: more LIKED than the fixed schedule                  |  20% (tie 10%) med -7.875      |  30% (tie  0%) med -5.750      |  25% (tie  5%) med -6.250     
+   a pleasure dial: less pleasure than the fixed schedule             |  30% (tie  0%) med -0.178      |  25% (tie  0%) med -0.178      |  25% (tie  0%) med -0.115     
    a NOISE 1.0: growth dial loses to the best steady rate             |  85% (tie  0%) med +0.058      |  80% (tie  0%) med +0.064      |  85% (tie  0%) med +0.060     
    b general practice (best q) raises LIKED over none                 |  95% (tie  5%) med +5.500      |  95% (tie  5%) med +5.750      |  95% (tie  5%) med +5.000     
    b general practice q=0.1 lowers whole-life pleasure                |  95% (tie  0%) med +0.104      | 100% (tie  0%) med +0.107      | 100% (tie  0%) med +0.100     
@@ -200,4 +200,4 @@ World: 3 familiar sources, 60 patches x 5 candidates; 20 seeds (each redraws the
    b aim raises whole-life pleasure, net of practice time (q=0.1)     |  55% (tie  0%) med +0.025      |  60% (tie  0%) med +0.052      |  60% (tie  0%) med +0.049     
    b aim does not raise LIKED (q=0.1 vs none; ties count)             |  85% (tie  0%) med +0.250      |  80% (tie  0%) med +0.000      |  85% (tie  0%) med +0.000     
    b general raises LIKED more than aim (q=0.1)                       |  90% (tie 10%) med +3.375      |  80% (tie 20%) med +3.250      |  80% (tie 20%) med +3.125     
-   [724s]
+   [1216s]

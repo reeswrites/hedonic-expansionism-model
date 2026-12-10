@@ -109,8 +109,9 @@ g = lambda S: np.exp(-P["GS"] * S)        # distress numbs liking; p(S) = g(S) b
 #   upkeep        None | "forget" (unused capital fades, LAM0 per slot; hx_digestion_budget, hx_drift) |
 #                  "units" | "skills" (forgetting plus a budget: over CAP, all capital decays faster).
 #                  Applies to candidates and to the skill source's learned liking (struct is returned).
-#   discover      None | "schedule" (a session every SEARCH_EVERY periods, up to MAXLOOK looks, stop at
-#                  the first adoption; hx_discovery steady) | "bored" (a session only when no known source
+#   discover      None | "schedule" (a session every SEARCH_EVERY periods of MAXLOOK looks; every look by
+#                  default, or stop at the first adoption with session="first", the pre-Dec 2026 rule;
+#                  hx_discovery steady) | "bored" (a session only when no known source
 #                  scores >= the habitat average E; hx_discovery mvt) | ("steady", r) | "dial_growth" |
 #                  "dial_pleasure" (search share r(t); hx_search_inner). A look costs LOOK slots (dead
 #                  time, value 0) and draws one unfound candidate: channel "browse" (random; cue = eventual
@@ -437,7 +438,12 @@ def _search_slots(t, W, st, cfg, mrng):
         if cue >= PM["ADOPT"]:
             s["known"], s["mem"] = True, True
             s["trial"] = cfg.get("forage", "leave") == "returns"
-            st["session"] = 0
+            if cfg.get("session", "full") == "first":
+                st["session"] = 0
+            elif st["session"]:
+                st["session"] -= 1
+                if st["session"]:
+                    st["sdebt"] += PM["LOOK"]
         else:
             s["passed"] = True
             if st["session"]:

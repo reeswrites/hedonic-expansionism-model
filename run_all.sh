@@ -51,6 +51,7 @@ run hx_variation.py
 run hx_memory.py
 run hx_discovery.py
 run hx_discovery.py "--friend" "_friend"
+run hx_discovery.py "--sessions" "_sessions"   # full sessions vs stopping at the first adoption, 100 seeds (~7 min)
 run hx_drift.py
 run hx_consistency.py
 run hx_consistency.py "--ant" "_ant"
@@ -65,12 +66,14 @@ run hx_axes.py
 run hx_search_inner.py
 run hx_search_inner.py "pleasure" "_pleasure"   # (b3) the practice's pleasure side (~10 min on 2 cores)
 run hx_search_inner.py "traps" "_traps"         # (t) contentment traps, finding 27 (~30 min on 2 cores)
+run hx_search_inner.py "sessions" "_sessions"   # finding 22 against full vs first-find sessions, 100 seeds (~11 min on one core)
 # Fifth round: the forager modules inside hx_combined, and whether findings 13-24 hold with all of them on
 # together (~25 min each on one core; the durability rerun ~15 min; HX_SEEDS shrinks them).
-run hx_consistency_modules.py
-run hx_consistency_modules.py "--drift 3" "_drift3"
-run hx_consistency_modules.py "--dur wears --no-budget --no-diagnose" "_wears"
-(export HX_SEEDS=100; run hx_consistency_modules.py "--no-diagnose" "_seeds100")   # slow: the higher-seed rerun
+run hx_consistency_modules.py "--first-find"   # saved under the pre-Dec 2026 search sessions
+run hx_consistency_modules.py "--drift 3 --first-find" "_drift3"
+run hx_consistency_modules.py "--dur wears --no-budget --no-diagnose --first-find" "_wears"
+(export HX_SEEDS=100; run hx_consistency_modules.py "--no-diagnose --first-find" "_seeds100")   # slow: the higher-seed rerun
+(export HX_SEEDS=100; run hx_consistency_modules.py "--only 18,22 --no-diagnose" "_sessions")   # 18 and 22 under full sessions (~6 min)
 # Sixth round: the bar (~16 min on one core; HX_SEEDS and HX_WORLDS shrink it for smoke tests).
 run hx_bar.py
 run hx_bar.py "revision" "_revision"   # capped bar and company-raised tau (~4 min)
