@@ -1,0 +1,113 @@
+Medium: do screens (or any shared feature of how an activity is done) wear each other out?
+PM: {'WM': 0.25, 'SPILL': 0.5, 'WORK_ALPHA': 0.3, 'DRAIN': 0.2, 'DETACH': 0.15, 'NIGHT': 0.5, 'CAP': 0.7, 'MASTERY': 0.1, 'VDECAY': 0.5, 'WDIM': (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)}  base liking 0.9  seeds 8
+Profiles (eyes, body, attention, arousal, symbolic, direction, company):
+   work          1.0 1.0 1.0 0.5 1.0 0.3 0.6
+   tv            0.9 1.0 0.4 0.5 0.6 1.0 0.7
+   screen_read   1.0 1.0 0.8 0.3 1.0 1.0 1.0
+   video_game    1.0 0.9 0.9 0.7 0.4 0.6 0.8
+   video_essays  1.0 1.0 0.6 0.4 0.9 1.0 1.0
+   online_chat   1.0 1.0 0.6 0.5 0.9 0.6 0.3
+   puzzle_game   1.0 1.0 1.0 0.5 0.6 0.5 1.0
+   walk          0.0 0.2 0.1 0.3 0.1 0.8 0.8
+   cooking       0.2 0.3 0.6 0.4 0.1 0.0 0.6
+   climbing      0.0 0.0 0.8 0.8 0.0 0.2 0.3
+   paper_book    0.5 1.0 0.8 0.3 1.0 1.0 1.0
+   dance_along   1.0 0.1 0.3 0.7 0.1 0.5 0.8
+M1. Signatures: felt yield relative to a fresh day without work (1.00 = undimmed)
+   (a) after one workday (load 3 slot-equivalents of screen, sedentary, directed, symbolic work)
+   mech              tv screen_read  video_game        walk     cooking    climbing  paper_book dance_along
+   A               0.87        0.82        0.78        0.99        0.96        0.99        0.86        0.97
+   B               0.87        0.73        0.70        0.97        0.80        0.73        0.73        0.90
+   (b) next day, after a workday then a whole day of one rest activity (3 slots)
+   [A]
+   nothing (idle)                0.90        0.86        0.83        1.00        0.98        1.00        0.90        0.98
+   climbing all day              0.89        0.86        0.81        0.92        0.77        0.44        0.89        0.92
+   tv all day                    0.41        0.68        0.67        0.95        0.95        0.99        0.74        0.90
+   walk all day                  0.86        0.85        0.81        0.44        0.86        0.92        0.87        0.89
+   [B]
+   nothing (idle)                0.96        0.92        0.91        0.99        0.94        0.92        0.92        0.97
+   climbing all day              0.92        0.84        0.82        0.98        0.88        0.37        0.84        0.94
+   tv all day                    0.43        0.93        0.92        0.99        0.95        0.93        0.93        0.98
+   walk all day                  1.00        1.00        1.00        0.44        1.00        1.00        1.00        1.00
+
+M2. Breadth: mean value per period (300 periods, 8 seeds), and edges over screen variety
+   [with work (load 3, 5 of 7 periods)]
+   mech           base    +screen  +embodied     +twins     emb-screen  twin-screen
+   neither       0.777      0.881      0.881      0.881         +0.000       +0.000
+   A             0.533      0.522      0.706      0.676         +0.184       +0.155
+   B             0.571      0.665      0.747      0.665         +0.082       +0.000
+   A+B           0.422      0.435      0.628      0.534         +0.193       +0.099
+   [no work]
+   mech           base    +screen  +embodied     +twins     emb-screen  twin-screen
+   neither       0.777      0.881      0.881      0.881         +0.000       +0.000
+   A             0.672      0.659      0.763      0.740         +0.104       +0.080
+   B             0.691      0.767      0.837      0.767         +0.070       +0.000
+   A+B           0.602      0.632      0.731      0.659         +0.099       +0.028
+   Work load sweep (edge embodied - screen variety, with work):
+     load 0.0: A +0.104  B +0.070
+     load 1.5: A +0.108  B +0.098
+     load 3.0: A +0.184  B +0.082
+     load 4.5: A +0.199  B +0.059
+
+M3. Which feature carries A (with work; edge = + embodied breadth minus + screen variety)
+   (a) edge with all features +0.184; with one feature dropped from the kernel:
+       eyes +0.168  body +0.170  attention +0.188  arousal +0.183  symbolic +0.188  direction +0.192  company +0.191
+   (b) [A] gain over screen variety when the 3 screen additions have one feature flipped:
+       eyes +0.102  body +0.097  attention +0.074  arousal +0.045  symbolic +0.095  direction +0.020  company +0.040
+   (b) [B] gain over screen variety when the 3 screen additions have one feature flipped:
+       eyes +0.000  body +0.000  attention +0.164  arousal +0.000  symbolic +0.000  direction +0.036  company +0.000
+
+M4. Is 'screen' a proxy for sedentary + focused? (with work)
+   [A] +1: gain over the screen favourites alone; +3 moved: gain over + screen variety
+       +1 screen_read_copy                  -0.004
+       +1 paper_book                        +0.017
+       +1 dance_along                       +0.090
+       +3 moved: eyes only                  +0.102
+       +3 moved: body + attention           +0.113
+       +3 moved: eyes + body + attention    +0.150
+       +3 moved: eyes + body + symbolic     +0.155
+   [B] +1: gain over the screen favourites alone; +3 moved: gain over + screen variety
+       +1 screen_read_copy                  +0.036
+       +1 paper_book                        +0.036
+       +1 dance_along                       +0.110
+       +3 moved: eyes only                  +0.000
+       +3 moved: body + attention           +0.141
+       +3 moved: eyes + body + attention    +0.141
+       +3 moved: eyes + body + symbolic     +0.000
+
+M5. Robustness: 30 worlds (PM numbers and kernel weights within 3x, profiles jittered sd 0.1, work load 1.5-4.5), 4 seeds each
+   Signatures after one workday:
+     A: screen activities dulled more than embodied ones (mean of screen_read+video_game vs walk+climbing)     100%
+     A: climbing (demanding, off-screen) dulled less than TV (soft, on-screen)        100%
+     B: climbing dulled more than TV                                                100%
+     A: dimming across the 8 probes correlates with attention demand median +0.493 (middle half +0.419 to +0.599), with overlap with work (kernel) median +1.000 (middle half +1.000 to +1.000); overlap tracks it better in 100%
+     B: dimming across the 8 probes correlates with attention demand median +1.000 (middle half +1.000 to +1.000), with overlap with work (kernel) median +0.494 (middle half +0.419 to +0.596); overlap tracks it better in   0%
+   Restoration (next day, demanding screen = mean of screen_read and video_game):
+     A: a climbing day restores screen pleasures more than a TV day 100%; climbing is duller after a climbing day than after a TV day 100%
+     B: a climbing day restores screen pleasures more than a TV day  10%; climbing is duller after a climbing day than after a TV day 100%
+   Breadth edges (with work; mean value per period):
+     neither  embodied - screen: median +0.000 (middle half +0.000 to +0.000), positive   0%
+              twins - screen:    median +0.000 (middle half +0.000 to +0.000), positive   0%
+     A        embodied - screen: median +0.096 (middle half +0.057 to +0.121), positive 100%
+              twins - screen:    median +0.077 (middle half +0.050 to +0.097), positive 100%
+     B        embodied - screen: median +0.048 (middle half +0.028 to +0.070), positive 100%
+              twins - screen:    median +0.000 (middle half +0.000 to +0.000), positive   0%
+     A+B      embodied - screen: median +0.125 (middle half +0.099 to +0.157), positive 100%
+              twins - screen:    median +0.061 (middle half +0.039 to +0.081), positive 100%
+   M3 under A: feature whose removal from the kernel costs most of the embodied edge (count of worlds):
+     eyes 9  body 13  attention 1  arousal 2  symbolic 2  direction 3  company 0
+     eyes      share of edge lost when dropped: median +0.068 (middle half +0.013 to +0.126)
+     body      share of edge lost when dropped: median +0.070 (middle half +0.011 to +0.149)
+     attention share of edge lost when dropped: median -0.041 (middle half -0.187 to +0.017)
+     arousal   share of edge lost when dropped: median +0.016 (middle half -0.039 to +0.056)
+     symbolic  share of edge lost when dropped: median -0.079 (middle half -0.241 to +0.083)
+     direction share of edge lost when dropped: median -0.018 (middle half -0.245 to +0.089)
+     company   share of edge lost when dropped: median -0.062 (middle half -0.220 to -0.002)
+   M3 under A: single feature whose flip gains most (count): eyes 11  body 15  attention 2  arousal 0  symbolic 2  direction 0  company 0
+     rank of that feature's kernel weight in its world (0 = heaviest): mean 1.4
+   M4 under A:
+     dance-along video (screen, moving, soft) beats a paper book (no screen, still, focused) 100%
+     moving body + attention beats moving eyes only (3 screen additions)                   47%
+     paper book gain over a second copy of screen reading: median +0.014 (middle half +0.003 to +0.029)
+
+(1791 s)
