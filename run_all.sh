@@ -64,4 +64,9 @@ run hx_axes.py
 # Fourth round: search dial and inner work (~12 min on 2 cores; HX_SEEDS, HX_WORLDS, HX_PROCS as above).
 run hx_search_inner.py
 run hx_search_inner.py "pleasure" "_pleasure"   # (b3) the practice's pleasure side (~10 min on 2 cores)
+# Fifth round: the forager modules inside hx_combined, and whether findings 13-24 hold with all of them on
+# together (~25 min each on one core; the durability rerun ~15 min; HX_SEEDS shrinks them).
+run hx_consistency_modules.py
+run hx_consistency_modules.py "--drift 3" "_drift3"
+run hx_consistency_modules.py "--dur wears --no-budget --no-diagnose" "_wears"
 echo done

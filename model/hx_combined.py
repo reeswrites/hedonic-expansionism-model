@@ -12,6 +12,10 @@ Opt-in, off by default: felt craving (tension, ref_infl; hx_craving.py); flatten
   (ant = weight; hx_choice_mix.py): liking adds the rise in rested liking one more use would bring
   over the LP horizon, for skill, sensitizing AND acquired sources, in place of the flat curiosity
   bonus, and the acquired taste joins the free-choice pool before its scheduled trials end.
+Switchable modules from the forager scripts (findings 13-24), all off by default; with every one off
+  the model, its random draws and its saved results are unchanged. Parameters in PM, not P; each
+  module's defaults are the settings its finding used, converted to periods where needed (a period is
+  SLOTS = 3 slots). See MODULES below for the switches and EXTENSION POINTS for adding more.
 Felt yield of a use = g(S) * capacity * dull * attention(arousal, S, e) * base + competence.
   dull = 1 - K0*x*(1-cr) (categorizing load from expertise x) dulls positives AND felt suffering.
   attention = engagement(a) * (1+0.3a) / (1 + CAPT*S*(1-e)*(1+a))   (capture, inverted U)
@@ -23,7 +27,13 @@ Calibrated: LAM=LOSS=2 (Brown et al. 2024 loss aversion 1.8-2.1); phi by kind
 (adaptation_by_domain.md); acquired-taste A1=3.0, s1=1.46, a0=0.157 (hx_acquired_taste fit);
 2-5 close ties (Dunbar). Everything else: the most common value across the scripts, or invented.
 """
+import os
+import sys
+
 import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hx_acquired_taste as AT  # noqa: E402  (calibrated complexity forms for the candidate tastes)
 
 P = dict(T=300, SLOTS=3, LAM=2.0, LOSS=2.0, K_REF=0.03, REC=0.25, SPILL=0.5, MOTF=2.0, GS=0.3,
          PHI=dict(material=0.9, sensory=0.5, social=0.2, skill=0.15, sensitizing=0.2, feed=0.5,
@@ -42,6 +52,78 @@ ACTIVE = {"skill", "social", "sensitizing", "practice"}
 EXEMPT = {"relief", "numb"}
 g = lambda S: np.exp(-P["GS"] * S)        # distress numbs liking; p(S) = g(S) blocks learning
 
+# ------------------------------------------------------------------ MODULES (all off by default)
+# Candidate tastes are acquired-kind sources with their own complexity K (hx_acquired_taste forms:
+# A_K, sig_K, a_K, d_K) and starting liking l0; everything below acts on them unless stated.
+#   cands=N        N candidate tastes. Without `discover`: hx_foraging's habitat (CAND_K 6, l0 = -CAND_L0
+#                  x U(0.25, 1.75)), all known. With `discover`: hx_discovery's plane (NPATCH x NPER at
+#                  distance R_MIN..R_MAX, l0 = L_NEAR - SLOPE d + noise, patch complexity D_CAND_K).
+#   forage        "leave" (default): one sampling try per found candidate, then hx_combined's own liking
+#                  chooser decides (the myopic stand-in for the MVT leave rule, as in hx_consistency).
+#                  "returns": N_TRY committed tries, one every GAP periods, MAXTRIAL open at once, then the
+#                  liking chooser (hx_foraging B). "returns_best": returns only for the find with the best
+#                  first try so far (hx_axes). n_try overrides N_TRY. ant (existing hook) now covers them.
+#   upkeep        None | "forget" (unused capital fades, LAM0 per slot; hx_digestion_budget, hx_drift) |
+#                  "units" | "skills" (forgetting plus a budget: over CAP, all capital decays faster).
+#                  Applies to candidates and to the skill source's learned liking (struct is returned).
+#   discover      None | "schedule" (a session every SEARCH_EVERY periods, up to MAXLOOK looks, stop at
+#                  the first adoption; hx_discovery steady) | "bored" (a session only when no known source
+#                  scores >= the habitat average E; hx_discovery mvt) | ("steady", r) | "dial_growth" |
+#                  "dial_pleasure" (search share r(t); hx_search_inner). A look costs LOOK slots (dead
+#                  time, value 0) and draws one unfound candidate: channel "browse" (random; cue = eventual
+#                  liking + noise) or "narrow" (ranked by a mix of present and eventual liking).
+#   drift         d: candidates' and sensory sources' liking walks (OU, QSD, DTHETA x d), jumps (JUMP x d)
+#                  and candidates close (DEATH x d) and are replaced by new ones (hx_drift).
+#   cand_K, cand_l0  a given portfolio instead of a draw: every candidate has this K and l0 (finding 14).
+#   cofor         (w, p): share w of sensory sources and candidates are SHARED, the rest RIVAL; others
+#                  spend share p of their time on feeds. Rival yield x (1+CROWD)/(1+CROWD(1-p)); shared
+#                  yield follows partners' turnout with an Allee threshold, and shared learning scales with
+#                  turnout (TEACH) (hx_coforager).
+#   vary          s: each sensory use is a new item drawn at spread s around the liked centre (units of the
+#                  liking width VQ): liking x VQ^2/(VQ^2+s^2), the satiation deficit seen x VW^2/(VW^2+2s^2)
+#                  (the expectations of hx_variation's Gaussian liking and satiation kernels in 2-D).
+#   memory        (mode, log): mode "poor" | "good" forgetting hazard M/(1+STAB F) per unused slot for
+#                  candidates; a forgotten one is off the menu and its committed tries end; P_SPONT chance
+#                  of recall. log None | "liked" | "try": every LOG_GAP slots liked entries (and, with
+#                  "try", candidates with open tries, which are then never forgotten) come back (hx_memory).
+#   engage        True: a candidate use teaches fully only if engaged (not background, and the attention
+#                  budget C >= 1, refilled ENG_R (1 - S/5) per period up to CMAX); else PASS (hx_engagement).
+#   push          True: social bridge, + BPUSH exp(-uses/N_SOC) to a candidate's predicted value (choice
+#                  only; hx_bridges social).
+#   practice      new orders "X" (general inner work: trains X; candidates' first dislike x (1 - ENTRY X),
+#                  forgetting x (1 - UPKEEP X)), "N" (aimed at needing less: + AIM X per slot, felt only),
+#                  "0" (a practice with no effect). expand=False keeps X but drops entry/upkeep; reset=True
+#                  speeds every recovery clock by (1 + RESET X); pjoy sets a practice slot's felt value
+#                  (None: hx_combined's own practice yield) (hx_search_inner a/b/b3).
+# EXTENSION POINTS for modules still on branches: add the switch to the docs above, its parameters to
+# PM, its per-use effect in _use_module(), its per-period effect in _period_module(), and any change
+# to what a candidate is worth in _cand_base(); keep every effect behind `if cfg.get(<switch>)`.
+PM = dict(
+    NCAND=4, CAND_K=6.0, CAND_L0=0.6,                     # hx_foraging candidates
+    N_TRY=12, GAP=2, MAXTRIAL=3, TRIAL_SLOTS=1,           # returns: 12 tries every 2 periods (6 slots; hx_foraging 4)
+    THETA=0.3, CHECK=10,                                  # LIKED: rested liking >= THETA at every CHECK-period
+                                                          #   checkpoint of the last third (hx_discovery)
+    NPATCH=12, NPER=5, R_MIN=0.3, R_MAX=4.0, PATCH_SD=0.3, D_CAND_K=2.0,   # hx_discovery plane
+    L_NEAR=0.8, SLOPE=0.7, L_SD=0.2, ADOPT=0.3, N_CUE=0.6, N_AI=0.2, BETA=0.7,
+    LOOK=3, MAXLOOK=8, SEARCH_EVERY=33,                   # look = 3 slots; session every ~100 slots
+    R_LO=0.02, R_HI=0.2, SIG_RATE=0.05, P_SLOW=0.005, P_DROP=0.2, G_REF=0.05, NOISE=0.1, EMA=0.02,
+    LAM0=0.002, LAMB=0.02, CAP_U=40.0, CAP_N=3.0, S_SKILL=5.0,   # upkeep (per slot)
+    DEATH=0.0005, QSD=0.3, DTHETA=0.001, JUMP=0.0005,     # drift (per slot)
+    CROWD=1.0, N_PART=8.0, BASE_ATT=0.6, ATHR=2.0, HILL=4.0, ADJ=0.02, TEACH=0.5,   # co-foragers
+    VQ=1.0, VW=0.4,                                       # variation: liking width, satiation kernel
+    M_POOR=0.05, M_GOOD=0.005, STAB=0.1, P_SPONT=0.005, LOG_GAP=7,   # memory (per slot)
+    PASS=0.1, ENG_R=1.0, CMAX=2.0, BPUSH=1.0, N_SOC=8.0,  # engagement, social bridge
+    PR_RATE=0.01, PR_DECAY=0.0005, ENTRY=0.5, UPKEEP=0.5, AIM=0.3, RESET=1.0,   # inner work
+)
+# Everything on together, each at its finding's setting (hx_consistency_modules.py "all on").
+# Upkeep is forgetting without a budget (findings 19, 22-24); the skills budget of finding 14 is run as a
+# separate column, because whether a budget exists is untested and it dominates everything else.
+# drift=1: hx_drift's per-slot rates (hx_consistency_modules.py --drift 3 triples them, which
+# compresses its 5000-slot turnover into this 900-slot horizon; results/hx_consistency_modules_drift3.txt).
+ALL_ON = dict(cands=60, discover="schedule", forage="returns", upkeep="forget", drift=1.0,
+              cofor=(0.5, 0.4), vary=0.4, memory=("poor", "try"), engage=True, push=True,
+              practice="X", sched={"practice": 3}, reset=True)
+
 
 def src(kind, l=1.0, prof=None, **kw):
     return dict(dict(kind=kind, l=l, prof=prof, h=1.0, m=0.3, mot=1.0, ema=0.0, ov=0, v=l, w=0.0, sens=1.0,
@@ -57,7 +139,67 @@ def world(cfg):
     W += [src("feed", 0.5, m=1.0)] if cfg.get("feed") else []
     W += [src("numb", 0.3)] if cfg.get("numb") else []
     W += [src("acquired", P["ACQ_L0"])] if cfg.get("acq") else []
-    return W + ([src("practice", 0.2)] if cfg.get("practice") else [])
+    W += [src("practice", 0.2)] if cfg.get("practice") else []
+    return W + cands(cfg) if cfg.get("cands") else W
+
+
+def _new_cand(r, cfg, K=None, l0=None, pos=None):
+    if K is None:
+        K = PM["CAND_K"] * np.exp(r.uniform(-0.7, 0.7))
+    if l0 is None:
+        l0 = -PM["CAND_L0"] * r.uniform(0.25, 1.75)
+    A, sig, a, _ = AT.params(K)
+    gap = PM["GAP"] * P["SLOTS"]                     # eventual liking under spaced use (hx_discovery U)
+    er, ee = np.exp(-0.3 * gap), np.exp(-0.005 * gap)
+    phi = (1 - er) / (1 - (1 - a) * er) * (1 - a) * (1 - ee) / (1 - (1 - a / 5) * ee) * (1 - a / 5)
+    disc = cfg.get("discover") is not None
+    return src("acquired", l0, cand=True, K=K, A=A, sig=sig, a=a, l00=l0, U=l0 + A * phi, pos=pos,
+               known=not disc, passed=False, mem=True, tries=0, trial=False, last=-99, first=None,
+               rested=[], q=1.0, shared=False, att=PM["BASE_ATT"],
+               n_part=PM["N_PART"] * PM["BASE_ATT"], n0=PM["N_PART"] * PM["BASE_ATT"])
+
+
+def cands(cfg):
+    """Candidate tastes for the modules (own random stream, so the rest of the world is untouched)."""
+    r = np.random.default_rng(7000 + cfg.get("_seed", 0))
+    n = cfg["cands"]
+    if cfg.get("cand_K") is not None:                # a given portfolio (finding 14): fixed K and l0
+        out = [_new_cand(r, cfg, K=cfg["cand_K"], l0=cfg.get("cand_l0", 0.0)) for _ in range(n)]
+    elif cfg.get("discover") is None:
+        out = [_new_cand(r, cfg) for _ in range(n)]
+    else:                                            # hx_discovery's plane of patches
+        npt = max(1, n // PM["NPER"])
+        ang, rad = r.uniform(0, 2 * np.pi, npt), r.uniform(PM["R_MIN"], PM["R_MAX"], npt)
+        Kp = PM["D_CAND_K"] * np.exp(r.uniform(-1.2, 1.2, npt))
+        out = []
+        for i in range(n):
+            p = i % npt
+            pos = np.array([rad[p] * np.cos(ang[p]), rad[p] * np.sin(ang[p])]) + r.normal(0, PM["PATCH_SD"], 2)
+            l0 = PM["L_NEAR"] - PM["SLOPE"] * np.hypot(*pos) + r.normal(0, PM["L_SD"])
+            out.append(_new_cand(r, cfg, K=Kp[p] * np.exp(r.uniform(-0.3, 0.3)), l0=l0, pos=pos))
+    if cfg.get("cofor"):                             # the first round(w n) are shared, the rest rival
+        for i, s in enumerate(out):
+            s["shared"] = i < round(cfg["cofor"][0] * len(out))
+    return out
+
+
+def _cand_l(s, st):
+    """A candidate's present starting liking, after general inner work softens a first dislike."""
+    l = s["l"]
+    if l < 0 and st.get("Xent"):
+        l *= 1 - PM["ENTRY"] * st["X"]
+    return l
+
+
+def _cand_base(s, st):
+    l = _cand_l(s, st)
+    G = s["A"] * (1 - np.exp(-s["F"] / s["sig"])) * s["ha"] * s["ma"]
+    return min(l, 0.0) + s["q"] * (max(l, 0.0) + G)
+
+
+def rested(s, st):
+    """Rested liking of a candidate (freshness recovered, novelty as it stands): the LIKED measure."""
+    return _cand_l(s, st) + s["A"] * (1 - np.exp(-s["F"] / s["sig"])) * s["ma"]
 
 
 def base_yield(s, st):
@@ -67,11 +209,17 @@ def base_yield(s, st):
         b += P["BUNDLE"] * s["cl"] - P["AUT"] * (1 - s["cl"])
         return b * (1 - P["OVER"] * st["over"])
     if k == "acquired":
+        if s.get("cand"):
+            return _cand_base(s, st)
         return s["l"] + P["ACQ_A"] * (1 - np.exp(-s["F"] / P["ACQ_SIG"])) * s["ha"] * s["ma"]
     if k == "practice":
         return s["l"]
     nov = 1.0 if k == "feed" else 0.7 + 0.6 * s["m"]
-    return s["l"] * s["sens"] * s["h"] * nov
+    if k == "sensory" and st.get("vary") is not None:    # module: a new item from the region each use
+        v2, q2, w2 = st["vary"] ** 2, PM["VQ"] ** 2, PM["VW"] ** 2
+        h = 1 - (1 - s["h"]) * w2 / (w2 + 2 * v2)
+        return s["l"] * s["sens"] * h * nov * q2 / (q2 + v2) * s.get("q", 1.0)
+    return s["l"] * s["sens"] * s["h"] * nov * s.get("q", 1.0)
 
 
 def attention(st):
@@ -87,6 +235,8 @@ def felt(s, st, bg):
         return 0.8 * s["D"]
     if k == "numb":
         return s["l"] * g(st["S"]) * st["c"]
+    if k == "practice" and st.get("pjoy") is not None:   # module: practice slot's own felt value
+        return st["pjoy"]
     y = g(st["S"]) * st["c"] * st["dull"] * attention(st) * base_yield(s, st)
     y *= 0.5 if bg else 1.0
     if k in ACTIVE and not bg:
@@ -113,6 +263,8 @@ def liking_score(s, st, cfg):
             y += P["LP"] * 0.02 * learn
         if k == "sensitizing":
             y += P["LP"] * 0.04 * learn * (2.5 - s["sens"]) * s["l"] * 0.1
+    if s.get("cand") and cfg.get("push"):            # module: social bridge (prediction only)
+        y += PM["BPUSH"] * np.exp(-s["uses"] / PM["N_SOC"])
     if k == "social":                                # feel the battery about to run low
         B = st["B"] - P["DRAIN"] / P["SLOTS"] / max(st["gamma"], 0.2)
         y -= P["LAM"] * 0.3 * max(0.0, P["B_LOW"] - B) / P["B_LOW"]
@@ -133,8 +285,8 @@ def anticipation(s, st):
     if k == "sensitizing":
         return P["LP"] * 0.04 * learn * (2.5 - s["sens"]) * s["l"]
     if k == "acquired":
-        F, sig = s["F"], P["ACQ_SIG"]
-        return P["LP"] * P["ACQ_A"] * (np.exp(-F / sig) - np.exp(-(F + learn) / sig))
+        F, sig, A = s["F"], s.get("sig", P["ACQ_SIG"]), s.get("A", P["ACQ_A"])
+        return P["LP"] * A * (np.exp(-F / sig) - np.exp(-(F + learn) / sig))
     return 0.0
 
 
@@ -160,10 +312,13 @@ def plan(t, W, st, cfg):
     if cfg.get("soc_slots", 0) and (not cfg.get("rhythm", True) or st["B"] >= 0.4):
         ppl = sorted([s for s in W if s["kind"] == "social"], key=lambda s: -s["h"] * (0.5 + s["cl"]))
         out += ppl[:cfg["soc_slots"]]
+    if cfg.get("cands"):                             # module: first tries and committed returns
+        out += _cand_plan(t, W, cfg)
     if S <= cfg.get("expand_gate", np.inf):
         for kind, every in cfg.get("sched", {}).items():
             for s in W:
-                if s["kind"] != kind or t % every or (kind == "practice" and t >= 200):
+                if s["kind"] != kind or t % every or s.get("cand") or (
+                        kind == "practice" and t >= 200 and cfg.get("practice") not in ("X", "N", "0")):
                     continue
                 if kind == "acquired":
                     if s["quit"] or s["n"] >= P["ACQ_N"]:
@@ -174,18 +329,218 @@ def plan(t, W, st, cfg):
     return out
 
 
+def _cand_plan(t, W, cfg):
+    """First (sampling) try of every newly found candidate, then committed returns under `forage`."""
+    C = [s for s in W if s.get("cand") and s["known"]]
+    out = [s for s in C if s["tries"] == 0 and s["mem"]][:1]
+    pol = cfg.get("forage", "leave")
+    if pol in ("returns", "returns_best"):
+        ntry = cfg.get("n_try", PM["N_TRY"])
+        listed = (cfg.get("memory") or (None, None))[1] == "try"
+        opn = [s for s in C if s["trial"] and s["tries"] < ntry and (s["mem"] or listed)]
+        opn = sorted(opn, key=lambda s: s["last"])[:PM["MAXTRIAL"]]   # oldest first; the rest queue
+        due = [s for s in opn if t - s["last"] >= PM["GAP"] and all(s is not o for o in out)]
+        out += due[:PM["TRIAL_SLOTS"]]
+    return out
+
+
+def _search_slots(t, W, st, cfg, mrng):
+    """Module `discover`: how many of this period's slots go to looking, and the looks themselves."""
+    mode, SL = cfg["discover"], P["SLOTS"]
+    C = [s for s in W if s.get("cand")]
+    ntrial = sum(1 for s in C if s["trial"] and s["tries"] < cfg.get("n_try", PM["N_TRY"]))
+    if mode in ("schedule", "bored") and not st["session"] and ntrial < PM["MAXTRIAL"]:
+        if mode == "schedule":
+            start = t % PM["SEARCH_EVERY"] == 0
+        else:                                        # only when nothing known reaches the average
+            known = [s for s in W if s["kind"] not in ("material", "practice", "relief", "numb")
+                     and (not s.get("cand") or (s["known"] and s["mem"]))]
+            start = all(felt(s, st, False) < st["E"] for s in known)
+        if start:
+            st["session"], st["sdebt"] = PM["MAXLOOK"], st["sdebt"] + PM["LOOK"]
+    elif mode not in ("schedule", "bored"):
+        if isinstance(mode, tuple):
+            r = mode[1]
+        else:
+            if mode == "dial_growth":
+                x = np.clip(1 - st["ghat"] / PM["G_REF"], 0, 1)
+            else:
+                x = np.clip((st["pslow"] - st["pfast"]) / PM["P_DROP"], 0, 1)
+            r = PM["R_LO"] * (PM["R_HI"] / PM["R_LO"]) ** x
+        st["sdebt"] += r * SL
+    n = min(SL, int(st["sdebt"]))
+    st["sdebt"] -= n
+    st["lookprog"] += n
+    while st["lookprog"] >= PM["LOOK"]:
+        st["lookprog"] -= PM["LOOK"]
+        pool = [s for s in C if not s["known"] and not s["passed"]]
+        if not pool:
+            st["session"] = 0
+            break
+        if cfg.get("channel", "browse") == "narrow":  # ranked by present liking, mostly
+            sc = [(1 - PM["BETA"]) * s["U"] + PM["BETA"] * s["l"] + mrng.normal(0, PM["N_AI"]) for s in pool]
+            i = int(np.argmax(sc)); cue = sc[i]
+        else:
+            i = int(mrng.integers(len(pool))); cue = pool[i]["U"] + mrng.normal(0, PM["N_CUE"])
+        s = pool[i]
+        st["looks"] += 1
+        if cue >= PM["ADOPT"]:
+            s["known"], s["mem"] = True, True
+            s["trial"] = cfg.get("forage", "leave") == "returns"
+            st["session"] = 0
+        else:
+            s["passed"] = True
+            if st["session"]:
+                st["session"] -= 1
+                if st["session"]:
+                    st["sdebt"] += PM["LOOK"]
+    return n
+
+
+def _use_module(s, st, cfg, t, y, learn, bg):
+    """Per-use module effects on a candidate; returns the learning credited to its capital."""
+    s["tries"] += 1; s["last"] = t
+    if s["first"] is None:
+        s["first"] = y
+        if cfg.get("forage") == "returns_best":      # returns only for the best first impression so far
+            s["trial"] = y >= st["best_first"]
+            st["best_first"] = max(st["best_first"], y)
+        elif cfg.get("forage") == "returns" and cfg.get("discover") is None:
+            s["trial"] = True
+    if cfg.get("engage"):
+        if not bg and st["C"] >= 1.0:
+            st["C"] -= 1.0
+        else:
+            learn *= PM["PASS"]
+    if s["shared"]:
+        learn *= (1 - PM["TEACH"]) + PM["TEACH"] * min(s["n_part"] / s["n0"], 2.0)
+    return learn
+
+
+def _period_module(t, W, st, cfg, chosen, mrng):
+    """Per-period module effects: upkeep, drift, co-foragers, memory, inner work, LIKED checkpoints."""
+    SL, T = P["SLOTS"], cfg.get("T", P["T"])
+    C = [s for s in W if s.get("cand")]
+    used = {id(c): 0 for c in W}
+    for c in chosen:
+        used[id(c)] += 1
+    X = st["X"]
+    if cfg.get("upkeep"):
+        lam = PM["LAM0"] * (1 - PM["UPKEEP"] * X * st["Xent"])
+        sk = [s for s in W if s["kind"] == "skill"]
+        units = [s["F"] for s in C] + [max(0.0, s["l"] - s["l_base"]) / 0.02 for s in sk]
+        ex = 0.0
+        if cfg["upkeep"] in ("units", "skills"):
+            L = (sum(units) if cfg["upkeep"] == "units"
+                 else sum(1 - np.exp(-u / PM["S_SKILL"]) for u in units))
+            cap = PM["CAP_U"] if cfg["upkeep"] == "units" else PM["CAP_N"]
+            ex = min(0.5, PM["LAMB"] * (L / cap - 1)) if L > cap else 0.0
+        for s in C + sk:
+            keep = (1 - lam) ** (SL - used[id(s)]) * (1 - ex) ** SL
+            if s["kind"] == "skill":
+                lost = max(0.0, s["l"] - s["l_base"]) * (1 - keep)
+                s["l"] -= lost; s["struct"] += lost
+            else:
+                s["F"] *= keep
+    d = cfg.get("drift")
+    if d:
+        th, sd = PM["DTHETA"] * d * SL, PM["QSD"] * np.sqrt(2 * PM["DTHETA"] * d * SL)
+        for s in W:
+            if s["kind"] == "sensory":
+                s.setdefault("l_home", s["l"])
+                s["l"] += th * (s["l_home"] - s["l"]) + sd * mrng.normal()
+                if mrng.random() < PM["JUMP"] * d * SL:
+                    s["l"] = s["l_home"] + mrng.normal(0, PM["QSD"])
+            elif s.get("cand"):
+                s["l"] += th * (s["l00"] - s["l"]) + sd * mrng.normal()
+                if mrng.random() < PM["JUMP"] * d * SL:
+                    s["l"] = s["l00"] + mrng.normal(0, PM["QSD"])
+                if mrng.random() < PM["DEATH"] * d * SL:   # closes; a new source takes its place
+                    pos = None if s["pos"] is None else s["pos"] + mrng.normal(0, 0.5, 2)
+                    l0 = None if pos is None else PM["L_NEAR"] - PM["SLOPE"] * np.hypot(*pos) + mrng.normal(0, PM["L_SD"])
+                    K = s["K"] * np.exp(mrng.uniform(-0.3, 0.3)) if pos is not None else (
+                        s["K"] if cfg.get("cand_K") is not None else None)   # a given portfolio keeps its K
+                    if pos is None and cfg.get("cand_K") is not None:
+                        l0 = cfg.get("cand_l0", 0.0)
+                    new = _new_cand(mrng, cfg, K=K, l0=l0, pos=pos)
+                    new.update(shared=s["shared"], att=PM["BASE_ATT"])
+                    s.clear(); s.update(new)
+    if cfg.get("cofor"):
+        p = cfg["cofor"][1]
+        qr = (1 + PM["CROWD"]) / (1 + PM["CROWD"] * (1 - p))
+        n0 = PM["N_PART"] * PM["BASE_ATT"]
+        qs = lambda n: (1 + (PM["ATHR"] / n0) ** PM["HILL"]) / (1 + (PM["ATHR"] / max(n, 1e-9)) ** PM["HILL"])
+        for s in W:
+            if s["kind"] == "sensory" or s.get("cand"):
+                if s["shared"]:
+                    n = PM["N_PART"] * s["att"] + s["ema"]          # partners present + the focal person's regularity
+                    s["att"] += PM["ADJ"] * SL * (min(1.0, (1 - p) * PM["BASE_ATT"] * qs(n)) - s["att"])
+                    s["q"], s["n_part"], s["n0"] = qs(n), n, n0
+                else:
+                    s["q"] = qr
+    mem = cfg.get("memory")
+    if mem:
+        mode, log = mem
+        Mh = PM["M_POOR"] if mode == "poor" else PM["M_GOOD"]
+        for s in C:
+            if not s["known"]:
+                continue
+            if s["mem"] and not used[id(s)]:
+                listed = log == "try" and s["trial"] and s["tries"] < cfg.get("n_try", PM["N_TRY"])
+                if not listed and mrng.random() < 1 - (1 - Mh / (1 + PM["STAB"] * s["F"])) ** SL:
+                    s["mem"] = False
+                    if cfg.get("forage") in ("returns", "returns_best"):
+                        s["trial"] = False                    # the plan to return goes with the memory
+            elif not s["mem"] and mrng.random() < 1 - (1 - PM["P_SPONT"]) ** SL:
+                s["mem"] = True
+        if log and (t * SL) // PM["LOG_GAP"] != ((t + 1) * SL) // PM["LOG_GAP"]:
+            for s in C:
+                if s["known"] and rested(s, st) >= PM["THETA"]:
+                    s["mem"] = True
+    if cfg.get("engage"):
+        st["C"] = min(PM["CMAX"], st["C"] + PM["ENG_R"] * (1 - min(st["S"] / 5, 1)))
+    st["X"] *= (1 - PM["PR_DECAY"]) ** SL
+    if cfg.get("practice") == "N":
+        st["aimV"] = PM["AIM"] * st["X"] * SL
+    if C and t >= T - T // 3 and (T - 1 - t) % PM["CHECK"] == 0:
+        for s in C:
+            s["rested"].append(rested(s, st) if s["known"] else -9.0)
+
+
+def liked(W, st, acquired_only=True):
+    """LIKED count of candidates: rested liking >= THETA at every checkpoint of the last third
+    (acquired_only: those that started disliked, l0 < 0)."""
+    return sum(1 for s in W if s.get("cand") and s["rested"] and min(s["rested"]) >= PM["THETA"]
+               and (s["l00"] < 0 or not acquired_only))
+
+
 def run(cfg, seed=0):
     rng, env, lossr = (np.random.default_rng(seed + i * 10**6) for i in range(3))  # choice, shocks, losses
-    W, T, SL = world(cfg), P["T"], P["SLOTS"]
+    mrng = np.random.default_rng(seed + 3 * 10**6)     # modules' own stream (unused when all are off)
+    W, T, SL = world(dict(cfg, _seed=seed)), cfg.get("T", P["T"]), P["SLOTS"]
+    mods = bool(cfg.get("cands") or cfg.get("upkeep") or cfg.get("drift") or cfg.get("cofor")
+                or cfg.get("practice") in ("X", "N", "0"))
     st = dict(S=cfg.get("S0", 1.0), c=1.0, e=cfg.get("e", 0.0), cr=cfg.get("cr", 0.0),
               x=cfg.get("x", P["X0"]), a=cfg.get("a", 0.5), B=1.0, over=0.0,
               gamma=cfg.get("gamma", 1.0), flat=cfg.get("flat", 0.0), vivid=cfg.get("vivid", 0.0),
-              ybar=cfg.get("ybar0", 0.5))
+              ybar=cfg.get("ybar0", 0.5),
+              vary=cfg.get("vary"), pjoy=cfg.get("pjoy"), X=0.0, aimV=0.0,   # modules (inert when off)
+              Xent=float(cfg.get("practice") == "X" and cfg.get("expand", True)),
+              E=0.0, pfast=0.0, pslow=0.0, ghat=PM["G_REF"], sdebt=0.0, lookprog=0, session=0, looks=0,
+              C=PM["CMAX"], best_first=-np.inf)
+    if cfg.get("cofor"):
+        sen = [s for s in W if s["kind"] == "sensory"]
+        for i, s in enumerate(sen):
+            s.update(shared=i < round(cfg["cofor"][0] * len(sen)), att=PM["BASE_ATT"], q=1.0)
+    for s in W:
+        if s["kind"] == "skill":
+            s["l_base"] = s["l"]
     R = {k: 0.0 for k in P["PHI"]}
     carry, pend, build, pi = 0.0, 0.0, 0.0, cfg.get("pi", 0.0)
     rho_al, motf = cfg.get("rho_al", P["RHO_AL"]), cfg.get("motf", P["MOTF"])
     V, log = np.zeros(T), dict(uses={}, feed_y=[], other_y=[], pl=np.zeros(T), su=np.zeros(T), tens=np.zeros(T))
     tau, rc = cfg.get("tension", 0.0), cfg.get("ref_infl", 0.0)   # opt-in craving costs (hx_craving.py)
+    curve = []
     for t in range(T):
         if cfg.get("remove_at") == t:                    # lose the most-used sensory source
             W.remove(max((s for s in W if s["kind"] == "sensory"), key=lambda s: s["uses"]))
@@ -197,13 +552,15 @@ def run(cfg, seed=0):
         st["S"] += size * (shock and cfg.get("shocks", True))
         st["dull"] = 1 - P["K0"] * st["x"] * (1 - st["cr"])
         st["over"] = max(0.0, P["B_LOW"] - st["B"]) / P["B_LOW"]
-        planned = plan(t, W, st, cfg)[:SL]
+        nsrch = _search_slots(t, W, st, cfg, mrng) if cfg.get("discover") is not None else 0
+        planned = plan(t, W, st, cfg)[:SL - nsrch]
         chosen = list(planned)
         ban = set(cfg.get("ban", ())) | {"material", "practice"}
-        while len(chosen) < SL:
+        while len(chosen) < SL - nsrch:
             pool = [s for s in W if s["kind"] not in ban and all(s is not c for c in chosen)
-                    and not (s["kind"] == "acquired"
-                             and (s["quit"] or (s["n"] < P["ACQ_N"] and cfg.get("ant") is None)))]
+                    and not (s["kind"] == "acquired" and not s.get("cand")
+                             and (s["quit"] or (s["n"] < P["ACQ_N"] and cfg.get("ant") is None)))
+                    and not (s.get("cand") and not (s["known"] and s["mem"] and s["tries"] > 0))]
             if not pool:
                 break
             f = want_score if rng.random() < pi else liking_score
@@ -215,7 +572,7 @@ def run(cfg, seed=0):
         if tau:
             rest = [s for s in W if s["kind"] not in ban and all(s is not c for c in chosen)]
             unmet = max([max(0.0, want_score(s, st, cfg) - max(liking_score(s, st, cfg), 0.0)) for s in rest] or [0.0])
-        v, pos, nsoc = 0.0, 0.0, 0
+        v, pos, nsoc, ys = 0.0, 0.0, 0, []
         for i, s in enumerate(chosen):
             k = s["kind"]; s["uses"] += 1
             log["uses"][k] = log["uses"].get(k, 0) + 1
@@ -223,6 +580,7 @@ def run(cfg, seed=0):
             nz = 1 if k in EXEMPT else rng.uniform(0.8, 1.2)
             y = felt(s, st, bg) * nz
             (log["feed_y"] if k == "feed" else log["other_y"]).append(y)
+            ys.append(y)
             if st["flat"] and k not in EXEMPT:           # average of what would be felt unflattened
                 st["ybar"] += 0.05 * (felt(s, dict(st, flat=0.0), bg) * nz - st["ybar"])
             if i < len(planned):
@@ -253,12 +611,21 @@ def run(cfg, seed=0):
                 st["x"] += 0.004 * (1 - st["x"])
             if k == "sensitizing":
                 s["sens"] += 0.04 * learn * (2.5 - s["sens"])
-            if k == "acquired":
+            if s.get("cand"):                            # module candidates: own complexity, no quitting
+                if cfg.get("discover") == "dial_growth":
+                    o = anticipation(s, st) / P["LP"] + mrng.normal(0, PM["NOISE"])
+                    st["ghat"] += PM["SIG_RATE"] * (o - st["ghat"])
+                s["F"] += _use_module(s, st, cfg, t, y, learn, bg); s["n"] += 1
+                s["ha"] *= 1 - s["a"]; s["ma"] *= 1 - s["a"] / 5
+            elif k == "acquired":
                 s["F"] += learn; s["n"] += 1
                 s["ha"] *= 1 - P["ACQ_a"]; s["ma"] *= 1 - P["ACQ_a"] / 5
                 if s["n"] <= P["ACQ_N"] and y <= 0 and rng.random() > P["C0"] * (1 - min(st["S"] / 5, 1)):
                     s["quit"] = True                     # filed as a 'bad', never resampled
-            if k == "practice":                          # order: E, C, EC (e to 0.5 first), CE
+            if k == "practice" and cfg["practice"] in ("X", "N", "0"):   # module: inner work
+                if cfg["practice"] != "0":
+                    st["X"] += PM["PR_RATE"] * (1 - st["X"])
+            elif k == "practice":                        # order: E, C, EC (e to 0.5 first), CE
                 o = cfg["practice"]
                 q = "e" if o == "E" or (o == "EC" and st["e"] < 0.5) or (o == "CE" and st["cr"] >= 0.5) else "cr"
                 st[q] += 0.02 * learn * ((0.9 if q == "e" else 1.0) - st[q])
@@ -278,6 +645,13 @@ def run(cfg, seed=0):
         keep = 0.6 * (1 - st["a"]) + 0.2 * st["a"]
         Sfelt = st["S"] * (1 - st["e"]) * st["dull"] * (1 + 0.3 * st["a"])
         V[t] = v + carry + 0.2 * (1 - abs(st["a"] - 0.5)) - P["LAM"] * (Sfelt + tau * unmet)
+        if mods:
+            V[t] += st["aimV"]
+            if cfg.get("discover") is not None:
+                for y in ys + [0.0] * nsrch:         # habitat average and the pleasure dial's averages
+                    st["E"] += PM["EMA"] * (y - st["E"])
+                    st["pfast"] += PM["SIG_RATE"] * (y - st["pfast"])
+                    st["pslow"] += PM["P_SLOW"] * (y - st["pslow"])
         log["pl"][t] = v + carry; log["su"][t] = Sfelt + tau * unmet; log["tens"][t] = tau * unmet
         carry = keep * 0.5 * pos
         # relationship loss: convex grief in the share of (recent) time the person carried
@@ -296,18 +670,27 @@ def run(cfg, seed=0):
         for s in W:                                      # recovery clocks
             used = sum(1 for c in chosen if c is s)
             s["ema"] = 0.9 * s["ema"] + 0.1 * (used > 0)
-            r = P["REC"] * (0.5 + 1.5 * s["ema"]) * (0.4 if s["ov"] > 0 else 1.0)
+            rf = 1 + PM["RESET"] * st["X"] if cfg.get("reset") else 1.0   # module: practice resets adaptation
+            r = P["REC"] * (0.5 + 1.5 * s["ema"]) * (0.4 if s["ov"] > 0 else 1.0) * rf
             s["h"] += r * (1 - s["h"]); s["mot"] += 0.6 * r * (1 - s["mot"])
             s["ov"] = max(0, s["ov"] - 1); s["m"] += 0.004 * (1 - s["m"])
             s["w"] *= 1 - P["WDECAY"]
             if s["kind"] == "acquired":
                 idle = SL - used
-                s["ha"] = 1 - (1 - s["ha"]) * np.exp(-0.3 * idle); s["ma"] = 1 - (1 - s["ma"]) * np.exp(-0.005 * idle)
+                s["ha"] = 1 - (1 - s["ha"]) * np.exp(-0.3 * rf * idle)
+                s["ma"] = 1 - (1 - s["ma"]) * np.exp(-0.005 * rf * idle)
             if s["kind"] == "relief":
                 s["D"] = min(3.0, s["D"] + s["rate"])
             if s["kind"] == "sensitizing" and not used:
                 s["sens"] -= 0.01 * (s["sens"] - 1.0)
+        if mods:
+            _period_module(t, W, st, cfg, chosen, mrng)
+            if cfg.get("cands") and t % 25 == 24:        # liked curve: tastes that needed learning
+                curve.append(sum(1 for s in W if s.get("cand") and s["known"] and s["l00"] < PM["THETA"]
+                                 and rested(s, st) >= PM["THETA"]))
     log["W"], log["st"] = W, st
+    if cfg.get("cands"):
+        log.update(liked=liked(W, st), liked_all=liked(W, st, False), looks=st["looks"], curve=curve)
     return V, log
 
 
