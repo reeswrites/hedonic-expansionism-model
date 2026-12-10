@@ -10,6 +10,7 @@ From prior-art/stimulation_challenge.md: arousal acts on pleasure mainly through
               to distraction at high arousal: eng = 1 - 0.8*(2a-1)^2 (Aston-Jones & Cohen;
               Unsworth & Robison); aversive capture is not reduced by low engagement
   fit         small bonus 0.2*(1 - |a - ideal|) for matching the person's current ideal arousal
+              (the size is the argument `fit`; hx_temperament.py varies it)
   carryover   part of each hour's positive feeling carries into the next hour; calm pleasure
               decays slower (keep 0.6) than excited pleasure (keep 0.2); the excited share is a.
 Question: does equanimity matter more at high arousal? And how does calm vs excited
@@ -18,8 +19,9 @@ pleasure change daily totals?
 import numpy as np
 import hx_model_v1 as m
 
-def run(a, e, r=3.0, ideal=0.5, seed=0, days=30, keep=None, eng_on=True, A_=None):
-    """A_: attention slots, None (m.A), an int, or a callable (k, rng) -> int (see m.slots)."""
+def run(a, e, r=3.0, ideal=0.5, seed=0, days=30, keep=None, eng_on=True, A_=None, fit=0.2):
+    """A_: attention slots, None (m.A), an int, or a callable (k, rng) -> int (see m.slots).
+    fit: the ideal-arousal bonus (default 0.2; hx_temperament.py varies it)."""
     rng = np.random.default_rng(seed)
     arng = np.random.default_rng(seed + 7919)
     world = m.make_world(rng)
@@ -49,7 +51,7 @@ def run(a, e, r=3.0, ideal=0.5, seed=0, days=30, keep=None, eng_on=True, A_=None
                     else: neg += w * v
                 pos *= (1 + 0.3 * a) * eng; neg *= 1 + 0.3 * a
                 v = m.CAP * np.tanh(pos / m.CAP) - (1 - e) * m.CAP * np.tanh(neg / m.CAP)
-                v += 0.2 * (1 - abs(a - ideal))
+                v += fit * (1 - abs(a - ideal))
                 v_felt = v + carry
                 carry = keep * max(v, 0.0)
                 total += v_felt; neg_hours += v_felt < 0; n += 1
