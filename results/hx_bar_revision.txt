@@ -1,0 +1,36 @@
+Revision: can a bar make cheap wine steal attention from a good night? (12 seeds)
+(a) BAR_CAP = 1: the bar lowers liking but a feature that was not aversive stays >= -tau (no intrusion).
+(b) TAU_C = 1: in company moments tau doubles (attention absorbed by the evening).
+Flaws from depth (G_NEG) are unchanged: an item can still be aversive on its own.
+
+== depth widens both sides (flaws on)
+  shift (original)         none: low marg -0.96 detract  67% floor -0.05 | rank: low marg -1.72 detract  89% floor -0.76 | func: low marg -0.97 detract  67% floor -0.18
+                           company share 0.6 vs 0.3 under rank: pleasure -0.038; depth effect on liked (G vs 0): none -7.2, rank -9.0, feat -9.6, func -6.3
+  (a) capped bar           none: low marg -0.96 detract  67% floor -0.05 | rank: low marg -1.40 detract  67% floor -0.43 | func: low marg -0.94 detract  67% floor -0.16
+                           company share 0.6 vs 0.3 under rank: pleasure -0.004; depth effect on liked (G vs 0): none -7.2, rank -6.9, feat -7.3, func -6.5
+  (b) company raises tau   none: low marg -0.56 detract  36% floor -0.05 | rank: low marg -1.45 detract  69% floor -0.76 | func: low marg -0.53 detract  36% floor -0.18
+                           company share 0.6 vs 0.3 under rank: pleasure +0.029; depth effect on liked (G vs 0): none -7.2, rank -9.0, feat -9.6, func -6.3
+  (a) + (b)                none: low marg -0.56 detract  36% floor -0.05 | rank: low marg -1.40 detract  67% floor -0.43 | func: low marg -0.53 detract  36% floor -0.16
+                           company share 0.6 vs 0.3 under rank: pleasure +0.005; depth effect on liked (G vs 0): none -7.2, rank -6.9, feat -7.3, func -6.5
+
+== depth only raises the top (no flaws)
+  shift (original)         none: low marg +0.18 detract   4% floor +0.66 | rank: low marg -0.66 detract  65% floor +0.07 | func: low marg +0.19 detract   6% floor +0.53
+                           company share 0.6 vs 0.3 under rank: pleasure +0.154; depth effect on liked (G vs 0): none +0.0, rank -4.8, feat -3.6, func +0.2
+  (a) capped bar           none: low marg +0.18 detract   4% floor +0.66 | rank: low marg +0.15 detract   4% floor +0.53 | func: low marg +0.21 detract   4% floor +0.55
+                           company share 0.6 vs 0.3 under rank: pleasure +0.267; depth effect on liked (G vs 0): none +0.0, rank -0.4, feat -0.8, func +0.0
+  (b) company raises tau   none: low marg +0.23 detract   0% floor +0.66 | rank: low marg +0.05 detract   9% floor +0.07 | func: low marg +0.25 detract   0% floor +0.53
+                           company share 0.6 vs 0.3 under rank: pleasure +0.282; depth effect on liked (G vs 0): none +0.0, rank -4.8, feat -3.6, func +0.2
+  (a) + (b)                none: low marg +0.23 detract   0% floor +0.66 | rank: low marg +0.15 detract   4% floor +0.53 | func: low marg +0.25 detract   0% floor +0.55
+                           company share 0.6 vs 0.3 under rank: pleasure +0.269; depth effect on liked (G vs 0): none +0.0, rank -0.4, feat -0.8, func +0.0
+
+Robustness (10 worlds, same 15 parameters redrawn within 3x, 4 seeds), (a) + (b), flaws on:
+  detract_low            median +0.329  >0 in 100%  <0 in   0%
+  marg_low               median -0.605  >0 in   0%  <0 in 100%
+  depth_liked_none       median -3.625  >0 in   0%  <0 in 100%
+  top_only_liked_none    median +0.000  >0 in  10%  <0 in   0%
+  depth_liked_rank       median -3.875  >0 in   0%  <0 in 100%
+  top_only_liked_rank    median -0.375  >0 in   0%  <0 in  60%
+  depth_liked_func       median -3.125  >0 in   0%  <0 in 100%
+  top_only_liked_func    median +0.000  >0 in  20%  <0 in   0%
+
+(225 s)
