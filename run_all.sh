@@ -72,4 +72,7 @@ run hx_consistency_modules.py "--dur wears --no-budget --no-diagnose" "_wears"
 # Sixth round: the bar (~16 min on one core; HX_SEEDS and HX_WORLDS shrink it for smoke tests).
 run hx_bar.py
 run hx_bar.py "revision" "_revision"   # capped bar and company-raised tau (~4 min)
+# Seventh round: medium (shared-feature satiation vs a shared attention resource; ~10 min on 2 free
+# cores, mostly the 30-world robustness check; HX_SEEDS, HX_WORLDS, HX_PROCS as above).
+run hx_medium.py
 echo done

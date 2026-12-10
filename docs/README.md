@@ -14,7 +14,7 @@ Elsewhere in the repository:
 | [`../proofs/`](../proofs/README.md) | Proofs, each with setup, assumptions, statement, proof, numerical check and limits, plus an index with status labels |
 | [`../model/`](../model/) | Simulation scripts, one per section of the theory |
 | [`../results/`](../results/) | Saved output of every script (regenerate with `run_all.sh`) |
-| [`../prior-art/`](../prior-art/) | Literature checks with verification tags: [prior_art.md](../prior-art/prior_art.md) (the model's components), [evolution_cognition.md](../prior-art/evolution_cognition.md) (evolutionary and cognitive grounding, the strongest objections), [adaptation_by_domain.md](../prior-art/adaptation_by_domain.md) (how completely people adapt, by kind of good), [stimulation_challenge.md](../prior-art/stimulation_challenge.md) (arousal, stimulation and challenge) |
+| [`../prior-art/`](../prior-art/) | Literature checks with verification tags: [prior_art.md](../prior-art/prior_art.md) (the model's components), [evolution_cognition.md](../prior-art/evolution_cognition.md) (evolutionary and cognitive grounding, the strongest objections), [adaptation_by_domain.md](../prior-art/adaptation_by_domain.md) (how completely people adapt, by kind of good), [stimulation_challenge.md](../prior-art/stimulation_challenge.md) (arousal, stimulation, challenge and medium) |
 
 ## Suggested reading order
 

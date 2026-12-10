@@ -139,6 +139,15 @@ Tags: **[verified]** = bibliographic details and the claim were checked against 
 
 **Verdict:** "Compensatory stimulation" is **partly supported**. ASMR is a low-heart-rate, mildly activating, pleasant state *for a subgroup*, used for relaxation. Its use specifically as a *retreat from overstimulation* is untested (self-report motives only). Zentall supports the under-stimulation branch of compensation. Note that ASMR combines lower HR with higher SCL: it is not simply "low arousal," which fits Peifer's co-activation pattern.
 
+## 10. Medium: shared features and a shared resource
+
+Added 2026-12-10 for [hx_medium.py](../model/hx_medium.py), which tests whether activities done the same way (on a screen, sitting, with directed attention, in words) wear each other out. Two rival mechanisms, each with some backing and neither tested for "medium" as such:
+
+- **Shared-feature satiation.** Sensory-specific satiety is specific to what was eaten and spreads to foods with similar properties: Rolls, Rolls, Rowe & Sweeney (1981); Rolls, Rowe & Rolls (1982), satiety specific even to colour or shape; Maier, Vickers & Inman (2007), after satiety people chose unlike flavours. All three are in `prior_art.md` [verified: abstracts]. **No study found** extends this from sensory properties of food to the features of how an activity is done (screen, posture, attention, words). The model's stretch is invented.
+- **A shared directed-attention resource, restored by detachment.** Attention restoration theory proposes that directed attention is a depletable capacity that some settings (notably nature) restore. Ohly, H., White, M. P., Wheeler, B. W., Bethel, A., Ukoumunne, O. C., Nikolaou, V. & Garside, R. (2016). "Attention restoration theory: a systematic review of the attention restoration potential of exposure to natural environments." *Journal of Toxicology and Environmental Health, Part B* 19(7):305-343, doi:10.1080/10937404.2016.1196155 [verified: repository record and abstract, https://ore.exeter.ac.uk/repository/handle/10871/22927]. 31 studies; meta-analyses found benefits on 3 of 13 attention measures (Digit Span Forward and Backward, Trail Making B) and none on the other ten; the authors call the evidence diverse and uncertain. The recovery literature (section 4: Sonnentag & Fritz 2007; Bennett et al. 2018) supports two channels, detachment against fatigue and mastery/control for vigor, but measures recovery from *work*, not from a medium.
+
+**Verdict:** both mechanisms are plausible extrapolations, neither is established for screens or for "intellectual versus embodied" pleasure. Their predictions differ (see [README, finding 26](../README.md)), which is what makes them testable.
+
 ---
 
 ## Informal claims: scorecard
@@ -173,3 +182,4 @@ State variables: tonic arousal *a* ∈ [0,1]; ideal arousal *a\** (trait plus st
 3. **Switch-rate penalty:** within a feed session, enjoyment per item falls with switching rate. Urge (wanting) predicts return frequency better than end-of-session liking.
 4. **Ideal-arousal fit:** liking ratings are higher when an activity's arousal matches the day's stated ideal (calm vs excited) than activity arousal alone predicts. This can be checked in experience-sampling data.
 5. **Alternation (model prediction, no direct test found):** blocks of moderate-arousal engagement separated by detachment breaks yield more total weekly liking than sustained high arousal. The gain comes mostly through battery recovery and through ends placed at good moments (peak-end).
+6. **Medium (model prediction, [hx_medium.py](../model/hx_medium.py)):** if wear spreads by shared features, a screen workday dulls screen leisure but not demanding off-screen activity (climbing, an instrument), and a day off screens restores screen pleasure even if it is demanding. If one attention resource is drained, a workday dulls every demanding activity, on a screen or not, and a soft day (even on a screen) restores it.

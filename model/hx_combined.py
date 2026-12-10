@@ -12,6 +12,16 @@ Opt-in, off by default: felt craving (tension, ref_infl; hx_craving.py); flatten
   (ant = weight; hx_choice_mix.py): liking adds the rise in rested liking one more use would bring
   over the LP horizon, for skill, sensitizing AND acquired sources, in place of the flat curiosity
   bonus, and the acquired taste joins the free-choice pool before its scheduled trials end.
+  Medium (hx_medium.py; parameters in PMED, kept out of P and PM so this script's output is unchanged):
+  acts (a list of named sources with a 7-feature medium profile, replacing the default world),
+  work (a non-optional daily load with its own profile), force (named sources scheduled first),
+  probe_at (record felt yields after that period's work), and two rival mechanisms:
+  medA  shared-feature satiation: each use (and each slot of work) also wears every other source
+        by SPILL * K * drop, K a Gaussian kernel on the weighted profile distance;
+  medB  shared resource: a directed-attention battery da, drained by demanding uses (feature
+        "attention") whatever their other features, restored by low-demand uses (detachment) and
+        overnight; making (low "direction") adds vigor, which offsets fatigue. Felt yield of a use
+        is multiplied by 1 - CAP * demand * (1 - da) * (1 - vigor).
 Switchable modules from the forager scripts (findings 13-24), all off by default; with every one off
   the model, its random draws and its saved results are unchanged. Parameters in PM, not P; each
   module's defaults are the settings its finding used, converted to periods where needed (a period is
@@ -49,6 +59,39 @@ P = dict(T=300, SLOTS=3, LAM=2.0, LOSS=2.0, K_REF=0.03, REC=0.25, SPILL=0.5, MOT
          CONFLICT=0.03, IMPORT=0.027, Q=0.004, GRIEF=10.0, DRAIN=0.25, RECH=0.25, B_LOW=0.3, OVER=0.6,
          GAMMA=1.0,         ACQ_A=2.0, ACQ_SIG=4.38, ACQ_a=0.052, ACQ_L0=-0.5, ACQ_N=60, C0=0.8, LP=10.0)
 ACTIVE = {"skill", "social", "sensitizing", "practice"}
+# Medium hooks (hx_medium.py). Feature order and meaning, 0..1 (from Claude; invented scales):
+#   eyes (near focus / screen light), body (1 = sedentary), attention (1 = directed),
+#   arousal, symbolic (words and ideas vs sensation), direction (1 = consuming, 0 = making),
+#   company (1 = alone).
+DIMS = ("eyes", "body", "attention", "arousal", "symbolic", "direction", "company")
+PMED = dict(WM=0.25, SPILL=0.5, WORK_ALPHA=0.3,                # (A) kernel width, spill share, work wear
+          DRAIN=0.2, DETACH=0.15, NIGHT=0.5, CAP=0.7,           # (B) battery per slot-equivalent
+          MASTERY=0.1, VDECAY=0.5,                              # (B) vigor from making
+          WDIM=(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0))             # (A) kernel weight per feature
+
+
+def kern(a, b, w, norm=None):
+    """Medium similarity in [0, 1]: Gaussian in the weighted mean squared feature distance.
+    norm fixes the divisor (default: the weights' sum), so a feature can be dropped (weight 0)
+    without the others counting for more."""
+    w = np.asarray(w, float)
+    d2 = float(np.sum(w * (np.asarray(a) - np.asarray(b)) ** 2) / (norm or w.sum()))
+    return float(np.exp(-d2 / (2 * PMED["WM"] ** 2)))
+
+
+def med_wear(W, prof, drop, cfg, skip=None):
+    """(A) A use (or a slot of work) with profile prof wears every other profiled source."""
+    w = cfg.get("wdim", PMED["WDIM"])
+    for o in W:
+        if o is not skip and o.get("med") is not None:
+            o["h"] -= PMED["SPILL"] * kern(prof, o["med"], w, cfg.get("wnorm")) * drop * o["h"]
+
+
+def med_battery(st, prof, load=1.0):
+    """(B) Demand drains the battery; low demand detaches (restores); making adds vigor."""
+    d = prof[2]
+    st["da"] = min(1.0, max(0.0, st["da"] - load * (PMED["DRAIN"] * d - PMED["DETACH"] * (1 - d))))
+    st["vig"] = min(0.9, st["vig"] + load * PMED["MASTERY"] * (1 - prof[5]))
 EXEMPT = {"relief", "numb"}
 g = lambda S: np.exp(-P["GS"] * S)        # distress numbs liking; p(S) = g(S) blocks learning
 
@@ -127,10 +170,13 @@ ALL_ON = dict(cands=60, discover="schedule", forage="returns", upkeep="forget", 
 
 def src(kind, l=1.0, prof=None, **kw):
     return dict(dict(kind=kind, l=l, prof=prof, h=1.0, m=0.3, mot=1.0, ema=0.0, ov=0, v=l, w=0.0, sens=1.0,
-                     struct=0.0, D=0.0, cl=0.3, share=0.0, F=0.0, ha=1.0, ma=1.0, n=0, quit=False, uses=0), **kw)
+                     struct=0.0, D=0.0, cl=0.3, share=0.0, F=0.0, ha=1.0, ma=1.0, n=0, quit=False, uses=0,
+                     med=None, name=None), **kw)
 
 
 def world(cfg):
+    if cfg.get("acts") is not None:                  # opt-in (hx_medium.py): named, profiled sources
+        return [src(**a) for a in cfg["acts"]] + [src("relief", 0.0, rate=0.3)]
     profs = cfg.get("profs", [0, 0, 1, 2])
     W = [src("sensory", 1.0 - 0.05 * i, prof=p) for i, p in enumerate(profs)]
     W += [src("material", 0.5), src("relief", 0.0, rate=0.3)]
@@ -239,6 +285,8 @@ def felt(s, st, bg):
         return st["pjoy"]
     y = g(st["S"]) * st["c"] * st["dull"] * attention(st) * base_yield(s, st)
     y *= 0.5 if bg else 1.0
+    if st.get("medB") and s.get("med") is not None and y > 0:   # opt-in (hx_medium.py): battery
+        y *= 1 - PMED["CAP"] * s["med"][2] * (1 - st["da"]) * (1 - st["vig"])
     if k in ACTIVE and not bg:
         y += P["COMP"] * g(st["S"]) * st["c"]          # competence: producing effects
     if st.get("vivid") and y > 0:                    # opt-in (hx_equanimity.py): liking itself more vivid
@@ -300,6 +348,8 @@ def want_score(s, st, cfg):
 def plan(t, W, st, cfg):
     """Scheduled uses for period t (relief policy, habits, social plan, expansion plans)."""
     S, out = st["S"], []
+    if cfg.get("force"):                             # opt-in (hx_medium.py): named sources first
+        out += [s for nm in cfg["force"](t) for s in W if s.get("name") == nm]
     rel = next(s for s in W if s["kind"] == "relief")
     mode, thr = cfg.get("relief", "policy"), cfg.get("thr", 2.0)
     k_rel = {"gate": P["SLOTS"] * (S > thr), "fixed": 1,
@@ -527,7 +577,8 @@ def run(cfg, seed=0):
               vary=cfg.get("vary"), pjoy=cfg.get("pjoy"), X=0.0, aimV=0.0,   # modules (inert when off)
               Xent=float(cfg.get("practice") == "X" and cfg.get("expand", True)),
               E=0.0, pfast=0.0, pslow=0.0, ghat=PM["G_REF"], sdebt=0.0, lookprog=0, session=0, looks=0,
-              C=PM["CMAX"], best_first=-np.inf)
+              C=PM["CMAX"], best_first=-np.inf,
+              medB=cfg.get("medB", False), da=1.0, vig=0.0)   # medium (hx_medium.py)
     if cfg.get("cofor"):
         sen = [s for s in W if s["kind"] == "sensory"]
         for i, s in enumerate(sen):
@@ -552,6 +603,15 @@ def run(cfg, seed=0):
         st["S"] += size * (shock and cfg.get("shocks", True))
         st["dull"] = 1 - P["K0"] * st["x"] * (1 - st["cr"])
         st["over"] = max(0.0, P["B_LOW"] - st["B"]) / P["B_LOW"]
+        wk = cfg.get("work")                             # opt-in (hx_medium.py): non-optional load
+        if wk and t % 7 < wk.get("days", 5):
+            for _ in range(int(wk["load"])):
+                if cfg.get("medA"):
+                    med_wear(W, wk["med"], PMED["WORK_ALPHA"], cfg)
+            if st["medB"]:
+                med_battery(st, wk["med"], wk["load"])
+        if cfg.get("probe_at") == t:
+            log["probe"] = {s["name"]: felt(s, st, False) for s in W if s.get("name")}
         nsrch = _search_slots(t, W, st, cfg, mrng) if cfg.get("discover") is not None else 0
         planned = plan(t, W, st, cfg)[:SL - nsrch]
         chosen = list(planned)
@@ -605,6 +665,11 @@ def run(cfg, seed=0):
                 for o in W:
                     if o is not s and o["prof"] == s["prof"]:
                         o["h"] -= P["SPILL"] * drop * o["h"]
+            if s.get("med") is not None:                 # opt-in (hx_medium.py)
+                if cfg.get("medA"):
+                    med_wear(W, s["med"], drop, cfg, skip=s)
+                if st["medB"]:
+                    med_battery(st, s["med"])
             s["m"] -= 0.03 * s["m"] * (k != "feed")
             if k == "skill" and s["struct"] > 0:
                 d = min(0.02 * learn, s["struct"]); s["l"] += d; s["struct"] -= d
@@ -667,6 +732,8 @@ def run(cfg, seed=0):
         st["B"] = min(1, max(0, st["B"] - P["DRAIN"] * nsoc / SL / max(st["gamma"], 0.2) + P["RECH"] * nal / SL))
         st["S"] = max(0.0, st["S"] * (1 - P["FADE"]))
         st["c"] += P["PSI"] * (1 - st["c"]); build *= 0.9
+        if st["medB"]:                                   # overnight: battery refills, vigor fades
+            st["da"] += PMED["NIGHT"] * (1 - st["da"]); st["vig"] *= 1 - PMED["VDECAY"]
         for s in W:                                      # recovery clocks
             used = sum(1 for c in chosen if c is s)
             s["ema"] = 0.9 * s["ema"] + 0.1 * (used > 0)
