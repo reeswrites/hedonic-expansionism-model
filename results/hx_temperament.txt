@@ -1,0 +1,150 @@
+Advice by temperament: which of the model's "Try" lines hold for different kinds of forager?
+Temperament bundles (multipliers on defaults unless noted; all sizes [assumed]):
+   reference  repo defaults
+   neophobic  L0=1.5, SLOPE=1.4, ADOPT=0.2, s=0.3, e=0.2, ideal=0.3
+   open       L0=0.67, SLOPE=0.7, ADOPT=-0.15, P0=0.8, C0=0.9
+   seeker     WEAR=1.5, L0=0.8, SLOPE=0.85, ADOPT=-0.1, SRCH=2.0, look=mixed, P0=0.75, ideal=0.8
+   low_osl    WEAR=0.67, L0=1.2, SLOPE=1.15, ADOPT=0.1, SRCH=0.5, look=local, P0=0.5, ideal=0.2
+   hunter     look=local, C0=0.95
+   busybody   look=mixed, C0=0.6
+
+1. ADVICE BY TEMPERAMENT at defaults (mean paired effect; > 0 = the advice holds).
+   Mark: + / - when the mean is more than 2 SE from zero (seed noise only), ~ otherwise.
+   Seeds: F13 20, F18/F22 20, F14 6 (DB's own default).
+
+   durability: lasts
+   test                                                        reference  neophobic       open     seeker    low_osl     hunter   busybody
+   F13 returns: more LIKED tastes than the leave rule            +2.700+    +1.100+    +3.050+    +3.200+    +2.250+    +2.700+    +2.700+
+   F13 returns: more long-run pleasure than the leave rule       +0.657+    +0.212+    +0.782+    +0.646+    +0.568+    +0.657+    +0.657+
+   F13 returns: more LIKED than own try/continue habit (C)       +1.500+    +1.000+    +0.700+    +1.300+    +1.350+    +0.900+    +2.100+
+   F13 returns: more long-run pleasure than own habit (C)        +0.389+    +0.181+    +0.213+    +0.308+    +0.359+    +0.263+    +0.509+
+   F18 schedule: more LIKED than search-when-all-below-avg      +28.550+   +16.550+   +39.850+   +28.950+   +23.150+   +25.550+   +26.600+
+   F18 schedule: more pleasure than search-when-all-below-avg    -0.285-    +0.038~    -0.468-    -0.537-    -0.101~    -0.265-    -0.389-
+   F22 growth dial: more LIKED than boredom dial                 +5.450+    +5.000+    +2.300+    -3.000~    +6.500+    +5.950+    +5.850+
+   F22 growth dial: more pleasure than boredom dial              +0.162+    +0.235+    +0.139+    +0.143+    +0.290+    +0.128+    +0.032~
+   F22 growth dial: more pleasure than fixed schedule            +0.573+    +0.321+    +0.642+    +0.500+    +0.469+    +0.446+    +0.561+
+   F18 schedule: more LIKED than own habitual steady rate       +24.950+   +13.900+   +33.850+   +18.750+   +20.350+   +18.900+   +21.450+
+   F14 a few deep beat many shallow (no budget)                  +0.517+    +0.517+    +0.517+    +0.401+    +0.622+    +0.517+    +0.517+
+   F14 a skills budget makes depth and breadth compete more      +1.080+    +1.080+    +1.080+    +1.037+    +1.110+    +1.080+    +1.080+
+   F14 a mix does not beat pure depth (no budget)                +0.372+    +0.372+    +0.372+    +0.309+    +0.417+    +0.372+    +0.372+
+   (152 s)
+
+   durability: equal
+   test                                                        reference  neophobic       open     seeker    low_osl     hunter   busybody
+   F13 returns: more LIKED tastes than the leave rule            +2.750+    +0.450+    +3.600+    +3.550+    +2.350+    +2.750+    +2.750+
+   F13 returns: more long-run pleasure than the leave rule       +0.177+    +0.017~    +0.253+    +0.189+    +0.164+    +0.177+    +0.177+
+   F13 returns: more LIKED than own try/continue habit (C)       +1.800+    +0.450+    +1.250+    +2.000+    +1.500+    +1.200+    +2.150+
+   F13 returns: more long-run pleasure than own habit (C)        +0.108+    +0.012~    +0.086+    +0.098+    +0.101+    +0.076+    +0.130+
+   F18 schedule: more LIKED than search-when-all-below-avg      +30.050+   +17.050+   +42.800+   +28.450+   +23.800+   +25.850+   +26.500+
+   F18 schedule: more pleasure than search-when-all-below-avg    -0.116-    +0.096+    -0.281-    -0.327-    +0.045~    -0.094-    -0.192-
+   F22 growth dial: more LIKED than boredom dial                 +7.450+    +6.650+    +7.300+    +4.600+    +7.850+   +10.300+    +7.750+
+   F22 growth dial: more pleasure than boredom dial              +0.167+    +0.228+    +0.143+    +0.024~    +0.293+    +0.135+    +0.105+
+   F22 growth dial: more pleasure than fixed schedule            +0.373+    +0.197+    +0.499+    +0.348+    +0.308+    +0.306+    +0.408+
+   F18 schedule: more LIKED than own habitual steady rate       +25.750+   +13.950+   +35.950+   +18.300+   +20.250+   +19.000+   +20.900+
+   F14 a few deep beat many shallow (no budget)                  -0.354-    -0.354-    -0.354-    -0.464-    -0.197-    -0.354-    -0.354-
+   F14 a skills budget makes depth and breadth compete more      +0.708+    +0.708+    +0.708+    +0.616+    +0.779+    +0.708+    +0.708+
+   F14 a mix does not beat pure depth (no budget)                -0.150-    -0.150-    -0.150-    -0.229-    -0.051~    -0.150-    -0.150-
+   (115 s)
+
+   durability: wears
+   test                                                        reference  neophobic       open     seeker    low_osl     hunter   busybody
+   F13 returns: more LIKED tastes than the leave rule            +1.850+    +0.600+    +2.800+    +2.200+    +1.500+    +1.850+    +1.850+
+   F13 returns: more long-run pleasure than the leave rule       +0.017+    +0.003+    +0.030+    +0.019+    +0.016+    +0.017+    +0.017+
+   F13 returns: more LIKED than own try/continue habit (C)       +1.000+    +0.600+    +1.100+    +1.150+    +1.050+    +0.700+    +1.250+
+   F13 returns: more long-run pleasure than own habit (C)        +0.009+    +0.003+    +0.012+    +0.009+    +0.010+    +0.007+    +0.011+
+   F18 schedule: more LIKED than search-when-all-below-avg      +30.650+   +16.350+   +47.050+   +29.100+   +23.700+   +26.250+   +26.850+
+   F18 schedule: more pleasure than search-when-all-below-avg    -0.054-    +0.045+    -0.196-    -0.221-    +0.055+    -0.031~    -0.112-
+   F22 growth dial: more LIKED than boredom dial                +12.300+    +9.750+   +13.600+   +13.550+    +9.950+   +13.500+   +12.850+
+   F22 growth dial: more pleasure than boredom dial              +0.143+    +0.152+    +0.113+    -0.019~    +0.201+    +0.162+    +0.144+
+   F22 growth dial: more pleasure than fixed schedule            +0.222+    +0.116+    +0.336+    +0.233+    +0.157+    +0.226+    +0.284+
+   F18 schedule: more LIKED than own habitual steady rate       +26.750+   +14.150+   +40.000+   +18.150+   +20.300+   +18.600+   +21.400+
+   F14 a few deep beat many shallow (no budget)                  -0.731-    -0.731-    -0.731-    -0.768-    -0.642-    -0.731-    -0.731-
+   F14 a skills budget makes depth and breadth compete more      +0.279+    +0.279+    +0.279+    +0.208+    +0.344+    +0.279+    +0.279+
+   F14 a mix does not beat pure depth (no budget)                -0.411-    -0.411-    -0.411-    -0.445-    -0.349-    -0.411-    -0.411-
+   (113 s)
+
+2. LEVELS: what each temperament gets under the advice (durability 'lasts', 20 seeds).
+               A LIKED  B LIKED  C LIKED   A late   B late | sched LIKED sched pl mvt LIKED mvt srch grow srch |   deep shallow
+   reference      0.05     2.75     1.25   +0.473   +1.131 |       34.00   +0.912      5.45     2.2%      7.7% | +1.443  +0.926
+   neophobic      0.05     1.15     0.15   +0.338   +0.549 |       20.25   +1.051      3.70     2.3%      9.6% | +1.443  +0.926
+   open           0.05     3.10     2.40   +0.504   +1.285 |       47.60   +0.945      7.75     2.2%      6.3% | +1.443  +0.926
+   seeker         0.05     3.25     1.95   +0.394   +1.040 |       41.35   +1.011     12.40     4.3%     11.6% | +1.165  +0.764
+   low_osl        0.05     2.30     0.95   +0.599   +1.167 |       28.30   +1.262      5.15     1.2%      4.7% | +1.682  +1.059
+   hunter         0.05     2.75     1.85   +0.473   +1.131 |       34.45   +1.251      8.90     2.2%      7.1% | +1.443  +0.926
+   busybody       0.05     2.75     0.65   +0.473   +1.131 |       33.50   +1.035      6.90     2.3%      8.3% | +1.443  +0.926
+
+3. HOW MANY TRIES, HOW FAR APART (committed returns B; hx_foraging habitat; 20 seeds).
+   Best number of tries (of 6 / 12 / 24) and best spacing in slots (of 2 / 4 / 8 / 16), by LIKED and by
+   long-run pleasure; LIKED / late pleasure at each value shown. Repo default: 12 tries, spacing 4.
+   durability: lasts
+   reference  tries best 24/24 [1.80/+0.86 2.75/+1.13 3.50/+1.26]  gap best  2/2  [2.75/+1.13 2.75/+1.13 2.55/+1.09 2.50/+1.09]
+   neophobic  tries best 24/24 [0.15/+0.37 1.15/+0.55 2.40/+0.80]  gap best  8/16 [1.15/+0.55 1.15/+0.55 1.90/+0.76 1.90/+0.76]
+   open       tries best 24/24 [2.15/+1.00 3.10/+1.29 3.90/+1.45]  gap best  8/8  [3.10/+1.29 3.10/+1.29 3.25/+1.32 3.25/+1.31]
+   seeker     tries best 24/24 [1.75/+0.75 3.25/+1.04 4.00/+1.17]  gap best  8/8  [3.25/+1.04 3.25/+1.04 3.30/+1.06 3.25/+1.05]
+   low_osl    tries best 24/24 [1.35/+0.86 2.30/+1.17 2.70/+1.27]  gap best  2/16 [2.30/+1.17 2.30/+1.17 2.05/+1.17 2.05/+1.17]
+   hunter     tries best 24/24 [1.80/+0.86 2.75/+1.13 3.50/+1.26]  gap best  2/2  [2.75/+1.13 2.75/+1.13 2.55/+1.09 2.50/+1.09]
+   busybody   tries best 24/24 [1.80/+0.86 2.75/+1.13 3.50/+1.26]  gap best  2/2  [2.75/+1.13 2.75/+1.13 2.55/+1.09 2.50/+1.09]
+   durability: equal
+   reference  tries best 24/24 [1.65/+0.73 2.80/+0.80 3.80/+0.82]  gap best  2/2  [2.80/+0.80 2.80/+0.80 2.60/+0.79 2.55/+0.79]
+   neophobic  tries best 24/24 [0.10/+0.36 0.50/+0.42 2.10/+0.63]  gap best  8/8  [0.50/+0.42 0.50/+0.42 1.40/+0.63 1.35/+0.63]
+   open       tries best 24/24 [2.15/+0.78 3.65/+0.87 4.00/+0.89]  gap best  2/2  [3.65/+0.87 3.65/+0.87 3.60/+0.87 3.60/+0.87]
+   seeker     tries best 24/24 [2.00/+0.64 3.60/+0.71 4.00/+0.72]  gap best  2/2  [3.60/+0.71 3.60/+0.71 3.50/+0.71 3.55/+0.71]
+   low_osl    tries best 24/24 [1.15/+0.78 2.40/+0.87 3.05/+0.89]  gap best  2/2  [2.40/+0.87 2.40/+0.87 2.05/+0.87 2.05/+0.86]
+   hunter     tries best 24/24 [1.65/+0.73 2.80/+0.80 3.80/+0.82]  gap best  2/2  [2.80/+0.80 2.80/+0.80 2.60/+0.79 2.55/+0.79]
+   busybody   tries best 24/24 [1.65/+0.73 2.80/+0.80 3.80/+0.82]  gap best  2/2  [2.80/+0.80 2.80/+0.80 2.60/+0.79 2.55/+0.79]
+   durability: wears
+   reference  tries best 24/24 [0.85/+0.68 1.90/+0.69 2.20/+0.69]  gap best  2/16 [1.90/+0.69 1.90/+0.69 1.90/+0.69 1.90/+0.69]
+   neophobic  tries best 24/24 [0.25/+0.62 0.65/+0.62 0.95/+0.62]  gap best  2/2  [0.65/+0.62 0.65/+0.62 0.60/+0.62 0.60/+0.62]
+   open       tries best 24/24 [1.45/+0.69 2.90/+0.70 3.50/+0.71]  gap best  2/2  [2.90/+0.70 2.90/+0.70 2.85/+0.70 2.85/+0.70]
+   seeker     tries best 24/24 [1.10/+0.62 2.25/+0.63 2.45/+0.63]  gap best  2/2  [2.25/+0.63 2.25/+0.63 2.25/+0.63 2.25/+0.63]
+   low_osl    tries best 24/24 [0.50/+0.73 1.60/+0.74 1.85/+0.74]  gap best  2/2  [1.60/+0.74 1.60/+0.74 1.50/+0.74 1.45/+0.74]
+   hunter     tries best 24/24 [0.85/+0.68 1.90/+0.69 2.20/+0.69]  gap best  2/16 [1.90/+0.69 1.90/+0.69 1.90/+0.69 1.90/+0.69]
+   busybody   tries best 24/24 [0.85/+0.68 1.90/+0.69 2.20/+0.69]  gap best  2/16 [1.90/+0.69 1.90/+0.69 1.90/+0.69 1.90/+0.69]
+
+4. FINDING 9: IS MODERATE AROUSAL BEST? (hx_arousal, 20 seeds; ideal, equanimity and habituation per
+   temperament). Best arousal of 0.1-0.9, and moderate (best of 0.3/0.5/0.7) minus extreme (best of 0.1/0.9).
+              ideal    e ALPHA | fit 0.2: best  mod-ext | fit 0.4: best  mod-ext | fit 0.8: best  mod-ext
+   reference   0.50 0.50  0.50 |         0.5  +0.656 |         0.5  +0.747 |         0.5  +0.934
+   neophobic   0.30 0.20  0.50 |         0.3  +0.537 |         0.3  +0.585 |         0.3  +0.675
+   open        0.50 0.50  0.50 |         0.5  +0.656 |         0.5  +0.747 |         0.5  +0.934
+   seeker      0.80 0.50  0.75 |         0.5  +0.617 |         0.5  +0.715 |         0.5  +0.914
+   low_osl     0.20 0.50  0.34 |         0.3  +0.609 |         0.3  +0.599 |         0.3  +0.576
+   hunter      0.50 0.50  0.50 |         0.5  +0.656 |         0.5  +0.747 |         0.5  +0.934
+   busybody    0.50 0.50  0.50 |         0.5  +0.656 |         0.5  +0.747 |         0.5  +0.934
+
+5. DOSE: the temperament bundles at half and double strength (durability 'lasts'; same seeds as section 1).
+   Each cell: effect at strength 0.5 / 1 / 2. A sign change between strengths marks a threshold.
+   test                                                                        neophobic                       open                     seeker                    low_osl                     hunter                   busybody
+   F13 returns: more LIKED tastes than the leave rule                  +2.20/+1.10/+0.00          +2.90/+3.05/+3.30          +3.00/+3.20/+3.65          +2.55/+2.25/+2.00          +2.70/+2.70/+2.70          +2.70/+2.70/+2.70
+   F13 returns: more long-run pleasure than the leave rule             +0.50/+0.21/+0.00          +0.71/+0.78/+0.92          +0.66/+0.65/+0.58          +0.61/+0.57/+0.52          +0.66/+0.66/+0.66          +0.66/+0.66/+0.66
+   F13 returns: more LIKED than own try/continue habit (C)             +1.65/+1.00/+0.00          +1.10/+0.70/+0.00          +1.65/+1.30/+1.25          +1.45/+1.35/+1.30          +1.05/+0.90/+0.80          +1.70/+2.10/+2.35
+   F13 returns: more long-run pleasure than own habit (C)              +0.34/+0.18/+0.00          +0.34/+0.21/+0.00          +0.39/+0.31/+0.25          +0.35/+0.36/+0.34          +0.29/+0.26/+0.25          +0.44/+0.51/+0.57
+   F18 schedule: more LIKED than search-when-all-below-avg           +22.25/+16.55/+9.45       +33.75/+39.85/+57.55       +27.95/+28.95/+26.35       +25.15/+23.15/+20.60       +25.55/+25.55/+25.55       +26.60/+26.60/+26.60
+   F18 schedule: more pleasure than search-when-all-below-avg          -0.12/+0.04/+0.27          -0.40/-0.47/-0.49          -0.48/-0.54/-0.55          -0.18/-0.10/+0.09          -0.26/-0.26/-0.26          -0.39/-0.39/-0.39
+   F22 growth dial: more LIKED than boredom dial                       +5.65/+5.00/+4.55          +2.10/+2.30/+0.65         +3.35/-3.00/-20.65          +7.10/+6.50/+4.65          +5.95/+5.95/+5.95          +5.85/+5.85/+5.85
+   F22 growth dial: more pleasure than boredom dial                    +0.21/+0.24/+0.29          +0.13/+0.14/+0.21          -0.05/+0.14/+0.75          +0.19/+0.29/+0.47          +0.13/+0.13/+0.13          +0.03/+0.03/+0.03
+   F22 growth dial: more pleasure than fixed schedule                  +0.47/+0.32/+0.12          +0.63/+0.64/+0.64          +0.49/+0.50/+0.40          +0.47/+0.47/+0.45          +0.45/+0.45/+0.45          +0.56/+0.56/+0.56
+   F18 schedule: more LIKED than own habitual steady rate            +19.20/+13.90/+7.95       +29.00/+33.85/+46.85        +20.60/+18.75/+9.90       +20.60/+20.35/+18.60       +18.90/+18.90/+18.90       +21.45/+21.45/+21.45
+   F14 a few deep beat many shallow (no budget)                        +0.52/+0.52/+0.52          +0.52/+0.52/+0.52          +0.46/+0.40/+0.29          +0.57/+0.62/+0.71          +0.52/+0.52/+0.52          +0.52/+0.52/+0.52
+   F14 a skills budget makes depth and breadth compete more            +1.08/+1.08/+1.08          +1.08/+1.08/+1.08          +1.06/+1.04/+0.97          +1.10/+1.11/+1.13          +1.08/+1.08/+1.08          +1.08/+1.08/+1.08
+   F14 a mix does not beat pure depth (no budget)                      +0.37/+0.37/+0.37          +0.37/+0.37/+0.37          +0.34/+0.31/+0.23          +0.40/+0.42/+0.45          +0.37/+0.37/+0.37          +0.37/+0.37/+0.37
+
+6. ROBUSTNESS: 20 worlds, each module's invented parameters redrawn within 3x (hx_stats.perturbed),
+   4 seeds each, durability 'lasts'; the temperament is applied on top of the redrawn world.
+   Cell: share of worlds where the advice holds (effect > 0), ties in brackets.
+   test                                                        reference  neophobic       open     seeker    low_osl     hunter   busybody
+   F13 returns: more LIKED tastes than the leave rule           90% (10)   75% (25)  100%        90% (10)   90% (10)   90% (10)   90% (10)
+   F13 returns: more long-run pleasure than the leave rule      90%        75% (15)  100%         90% (5)   85% (10)   90%        90%     
+   F13 returns: more LIKED than own try/continue habit (C)      85% (10)   65% (35)   75% (20)   85% (15)   80% (15)   60% (30)   90% (10)
+   F13 returns: more long-run pleasure than own habit (C)       85%        80%        75%         80% (5)   85%         65% (5)   90%     
+   F18 schedule: more LIKED than search-when-all-below-avg      95%        95%        95%         90% (5)   95%        95%        95%     
+   F18 schedule: more pleasure than search-when-all-below-avg   60%        65%        50%        20%        50%        40%        35%     
+   F22 growth dial: more LIKED than boredom dial                 95% (5)   95%        95%        75%        95%        80% (15)  100%     
+   F22 growth dial: more pleasure than boredom dial             60%        75%        55%        35%        75%        65%        55%     
+   F22 growth dial: more pleasure than fixed schedule           75%        80%        70%        50%        90%        80%        80%     
+   F18 schedule: more LIKED than own habitual steady rate       85%        80%        85%        70%        80% (10)   80%        90%     
+   F14 a few deep beat many shallow (no budget)                 90%        90%        90%        90%        90%        90%        90%     
+   F14 a skills budget makes depth and breadth compete more      95% (5)    95% (5)    95% (5)    95% (5)    95% (5)    95% (5)    95% (5)
+   F14 a mix does not beat pure depth (no budget)               95%        95%        95%        95%        95%        95%        95%     
+
+(total 1413 s)

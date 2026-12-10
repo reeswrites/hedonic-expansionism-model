@@ -90,4 +90,7 @@ run hx_body_state.py
 run hx_sizes.py
 # Tenth round: equanimity as a costly skill (~25 min on 2 cores; HX_SEEDS, HX_FSEEDS, HX_PROCS shrink it).
 run hx_equanimity_skill.py
+# Eleventh round: advice by temperament (~50 min on one core under load; HX_WORLDS shrinks the robustness sweep).
+run hx_temperament.py
+run hx_temperament.py "parts" "_parts"   # which part of a bundle does it; search effort by policy
 echo done

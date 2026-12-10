@@ -1,0 +1,30 @@
+Advice by temperament: which of the model's "Try" lines hold for different kinds of forager? (parts 7 and 8: which part of a bundle does it; search effort by policy)
+
+7. WHICH PART OF THE BUNDLE DOES IT? Each part of a bundle alone, at strength 1 and 2 (durability 'lasts';
+   seeds as section 1). Cell: effect at strength 1 / 2.
+
+   neophobic
+   test                                                                          whole bundle        dislike only (L0, SLOPE)         bar to try only (ADOPT)               distress only (s)
+   F13 returns: more LIKED tastes than the leave rule                             +1.10/+0.00                     +1.90/+0.55                     +2.70/+2.70                     +2.45/+1.05
+   F13 returns: more long-run pleasure than the leave rule                        +0.21/+0.00                     +0.48/+0.15                     +0.66/+0.66                     +0.52/+0.20
+   F13 returns: more LIKED than own try/continue habit (C)                        +1.00/+0.00                     +1.25/+0.15                     +1.50/+1.50                     +2.20/+1.05
+
+   seeker
+   test                                                                          whole bundle         faster wear only (WEAR)        search only (SRCH, look)  milder dislike only (L0, SLOPE
+   F18 schedule: more LIKED than search-when-all-below-avg                      +28.95/+26.35                   +28.40/+27.25                   +23.05/+15.95                   +33.35/+38.15
+   F18 schedule: more pleasure than search-when-all-below-avg                     -0.54/-0.55                     -0.13/+0.03                     -0.58/-0.61                     -0.40/-0.47
+   F22 growth dial: more LIKED than boredom dial                                 -3.00/-20.65                     +5.10/+6.80                    -3.90/-12.70                     +2.80/+1.55
+   F22 growth dial: more pleasure than boredom dial                               +0.14/+0.75                     +0.18/+0.26                     +0.14/+0.91                     +0.14/+0.13
+   F18 schedule: more LIKED than own habitual steady rate                        +18.75/+9.90                   +24.40/+23.35                    +14.50/+6.15                   +28.80/+32.60
+
+8. SEARCH EFFORT BY POLICY (hx_search_inner world, durability 'lasts', 20 seeds): LIKED / share of time
+   searching / whole-life pleasure. The schedule runs full sessions (8 looks), so its share differs.
+                                     schedule            steady (habit)              pleasure_mvt                  pleasure                    growth
+   reference             34.0 / 23.3% / +0.91       9.1 /  5.0% / +1.35       5.5 /  2.2% / +1.20       8.3 /  4.5% / +1.32      13.8 /  7.7% / +1.49
+   neophobic             20.2 / 24.0% / +1.05       6.3 /  5.0% / +1.16       3.7 /  2.3% / +1.01       4.9 /  3.5% / +1.14       9.9 /  9.6% / +1.37
+   open                  47.6 / 20.4% / +0.95      13.8 /  5.0% / +1.53       7.8 /  2.2% / +1.41      14.7 /  5.4% / +1.45      17.0 /  6.3% / +1.59
+   seeker                41.4 / 29.9% / +1.01      22.6 / 10.0% / +1.55      12.4 /  4.3% / +1.55      26.8 / 13.3% / +1.37      23.8 / 11.6% / +1.51
+   seeker x2             50.6 / 29.9% / +0.96      40.7 / 20.0% / +1.27      24.2 /  8.3% / +1.51      55.7 / 47.8% / +0.62      35.0 / 15.2% / +1.37
+   low_osl               28.3 / 23.6% / +1.26       8.0 /  2.5% / +1.55       5.2 /  1.2% / +1.36       6.0 /  1.5% / +1.44      12.6 /  4.7% / +1.73
+   hunter                34.5 / 23.6% / +1.25      15.6 /  5.0% / +1.64       8.9 /  2.2% / +1.52      13.8 /  4.3% / +1.57      19.8 /  7.1% / +1.70
+   busybody              33.5 / 30.2% / +1.04      12.1 /  5.0% / +1.60       6.9 /  2.3% / +1.42       9.6 /  3.7% / +1.56      15.4 /  8.3% / +1.60
