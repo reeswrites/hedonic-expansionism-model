@@ -173,7 +173,7 @@ State variables: tonic arousal *a* ∈ [0,1]; ideal arousal *a\** (trait plus st
 5. **Switching:** each task-set switch costs ~0.2-1 s (complexity-scaled) plus residue *R* when the prior task is unfinished. *R* reduces attention to the new task. Content switching inside a medium adds a meaning penalty that raises boredom (Tam & Inzlicht), which *lowers* pleasure even though novelty rises.
 6. **Recovery:** detachment lowers fatigue (dB+); mastery/control raise vigor. Micro-breaks d ≈ .35 for both.
 7. **Decay:** LAP decays more slowly than HAP. Liu et al.: LAP still elevated at 2 h, HAP not.
-8. **Memory/anticipation:** remembered value ≈ mean(peak, end), duration weight ≈ 0. Anticipatory utility is added before scheduled pleasures.
+8. **Memory/anticipation:** remembered value ≈ mean(peak, end), duration weight ≈ 0. Anticipatory utility is added before scheduled pleasures. *Implemented (opt-in) in [hx_anticipation.py](../model/hx_anticipation.py): savoring and dread in hx_combined (`savor`, `dread`), peak-end memory in hx_memory (`peakend`); README finding 28.*
 
 ## Testable predictions
 

@@ -26,6 +26,10 @@ Switchable modules from the forager scripts (findings 13-24), all off by default
   the model, its random draws and its saved results are unchanged. Parameters in PM, not P; each
   module's defaults are the settings its finding used, converted to periods where needed (a period is
   SLOTS = 3 slots). See MODULES below for the switches and EXTENSION POINTS for adding more.
+Opt-in, off by default (hx_anticipation.py): savoring and dread (savor = L, dread = weight): a use
+  scheduled every k periods (cfg sched) is anticipated in each of the min(k, L) periods before it,
+  ANT * cached value per period, negative values (dread) weighted by dread; replaces the same-period
+  ANT credit for planned uses, which unscheduled plans (relief, social, numbing habit) then lose.
 Felt yield of a use = g(S) * capacity * dull * attention(arousal, S, e) * base + competence.
   dull = 1 - K0*x*(1-cr) (categorizing load from expertise x) dulls positives AND felt suffering.
   attention = engagement(a) * (1+0.3a) / (1 + CAPT*S*(1-e)*(1+a))   (capture, inverted U)
@@ -649,7 +653,13 @@ def run(cfg, seed=0):
             ys.append(y)
             if st["flat"] and k not in EXEMPT:           # average of what would be felt unflattened
                 st["ybar"] += 0.05 * (felt(s, dict(st, flat=0.0), bg) * nz - st["ybar"])
-            if i < len(planned):
+            if i < len(planned) and cfg.get("savor") is not None:   # opt-in (hx_anticipation.py): savoring
+                lead = min(cfg.get("sched", {}).get(k, 0), cfg["savor"])   # and dread over the wait for a
+                av = P["ANT"] * s["v"] * (cfg.get("dread", 1.0) if s["v"] < 0 else 1.0)   # scheduled use
+                for j in range(1, lead + 1):
+                    if t - j >= 0:
+                        V[t - j] += av; log["pl"][t - j] += av
+            elif i < len(planned):
                 v += P["ANT"] * max(s["v"], 0)           # anticipation of planned pleasures
             if k == "relief":
                 v += y; s["D"] = 0.0; st["S"] -= P["RHO_C"] * st["S"]

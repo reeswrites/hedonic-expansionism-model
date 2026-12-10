@@ -1,0 +1,69 @@
+Anticipation and remembered value: do savoring, dread and peak-end memory change the advice?
+ANT=0.1 (hx_combined), TRIAL=300, 20 seeds for forager cells, 10 for the combined model
+
+C. Combined model (mean V per period, 10 seeds). plan value = expansionist minus the same life
+   without its skill/sensitizing schedule; spaced - massed = expansionist minus its massed-
+   acquired-taste variant; c6 = acquired taste alone, spaced every 3 minus massed 3 per period.
+   existing ANT (same period, no dread)   expansionist 2.568 default -0.602 gap +3.170 | plan value -0.130 | spaced - massed -0.036 | c6 spaced - massed +0.108
+   no anticipation (ANT credit off)       expansionist 2.425 default -0.602 gap +3.027 | plan value -0.160 | spaced - massed -0.037 | c6 spaced - massed +0.104
+   savor L=1                              expansionist 2.477 default -0.602 gap +3.079 | plan value -0.122 | spaced - massed -0.034 | c6 spaced - massed +0.108
+   savor L=3                              expansionist 2.583 default -0.602 gap +3.185 | plan value -0.047 | spaced - massed -0.021 | c6 spaced - massed +0.118
+   savor L=8                              expansionist 2.597 default -0.602 gap +3.199 | plan value -0.033 | spaced - massed -0.021 | c6 spaced - massed +0.118
+   savor L=3, dread x2                    expansionist 2.581 default -0.602 gap +3.183 | plan value -0.047 | spaced - massed -0.021 | c6 spaced - massed +0.118
+
+F1. Finding 13: committed returns (B) minus the leave rule (A), perfect memory (= hx_foraging).
+   Columns: edge without anticipation (whole / first 300 slots / late third) -> with it.
+  default
+   scheduled returns, L=4             +0.649 / +0.527 / +0.657  ->  +0.651 / +0.548 / +0.657
+   scheduled returns, L=8             +0.649 / +0.527 / +0.657  ->  +0.651 / +0.548 / +0.657
+   scheduled returns, L=8, dread x2   +0.649 / +0.527 / +0.657  ->  +0.651 / +0.544 / +0.657
+   everything planned, L=4            +0.649 / +0.527 / +0.657  ->  +0.916 / +0.734 / +0.928
+  feed
+   scheduled returns, L=4             +0.613 / +0.467 / +0.624  ->  +0.615 / +0.489 / +0.624
+   scheduled returns, L=8             +0.613 / +0.467 / +0.624  ->  +0.615 / +0.488 / +0.624
+   scheduled returns, L=8, dread x2   +0.613 / +0.467 / +0.624  ->  +0.614 / +0.483 / +0.624
+   everything planned, L=4            +0.613 / +0.467 / +0.624  ->  +0.865 / +0.651 / +0.881
+
+F2. Finding 17 and remembered value: memory modes for valuing sources not in use.
+   true = recovery credited (hx_foraging's oracle); stale = last felt value; epmean = mean of the
+   last episode; peakend = (peak + end) / 2 of the last episode.
+  default
+   perfect       A: true LIKED 0.05 late +0.473 cand  3% ep 114.3 | stale LIKED 0.00 late +0.346 cand  0% ep 182.9 | epmean LIKED 0.00 late +0.396 cand  0% ep 130.1 | peakend LIKED 0.00 late +0.396 cand  0% ep 130.1
+   perfect       B: true LIKED 2.75 late +1.131 cand 92% ep   2.1 | stale LIKED 3.15 late +0.739 cand 51% ep  16.8 | epmean LIKED 2.45 late +0.950 cand 94% ep   1.6 | peakend LIKED 2.45 late +0.947 cand 93% ep   1.6
+   poor          A: true LIKED 0.10 late +0.471 cand  5% ep 114.5 | stale LIKED 0.00 late +0.346 cand  0% ep 238.6 | epmean LIKED 0.00 late +0.368 cand  0% ep 132.1 | peakend LIKED 0.00 late +0.378 cand  0% ep 130.8
+   poor          B: true LIKED 2.35 late +0.931 cand 74% ep   2.8 | stale LIKED 0.60 late +0.490 cand 20% ep  38.2 | epmean LIKED 1.80 late +0.714 cand 68% ep   7.1 | peakend LIKED 1.75 late +0.701 cand 64% ep   7.6
+   poor+log      A: true LIKED 0.05 late +0.473 cand  3% ep 114.3 | stale LIKED 0.00 late +0.447 cand  0% ep 114.2 | epmean LIKED 0.00 late +0.399 cand  0% ep 130.1 | peakend LIKED 0.00 late +0.400 cand  0% ep 130.2
+   poor+log      B: true LIKED 2.00 late +0.934 cand 75% ep   2.1 | stale LIKED 1.80 late +0.927 cand 71% ep   2.6 | epmean LIKED 1.75 late +0.792 cand 77% ep   1.7 | peakend LIKED 1.75 late +0.789 cand 75% ep   1.7
+   poor+log+try  A: true LIKED 0.05 late +0.473 cand  3% ep 114.3 | stale LIKED 0.00 late +0.447 cand  0% ep 114.2 | epmean LIKED 0.00 late +0.399 cand  0% ep 130.1 | peakend LIKED 0.00 late +0.400 cand  0% ep 130.2
+   poor+log+try  B: true LIKED 2.70 late +1.102 cand 90% ep   2.1 | stale LIKED 2.25 late +1.086 cand 85% ep   3.1 | epmean LIKED 2.40 late +0.943 cand 94% ep   1.6 | peakend LIKED 2.35 late +0.943 cand 93% ep   1.6
+  feed
+   perfect       A: true LIKED 0.00 late +0.507 cand  0% ep  19.4 | stale LIKED 0.00 late +0.352 cand  0% ep  64.3 | epmean LIKED 0.00 late +0.410 cand  0% ep  18.3 | peakend LIKED 0.00 late +0.410 cand  0% ep  18.2
+   perfect       B: true LIKED 2.75 late +1.131 cand 92% ep   2.1 | stale LIKED 3.25 late +0.762 cand 56% ep  12.8 | epmean LIKED 2.50 late +0.950 cand 94% ep   1.6 | peakend LIKED 2.40 late +0.948 cand 93% ep   1.6
+   poor          A: true LIKED 0.05 late +0.469 cand  2% ep  28.9 | stale LIKED 0.00 late +0.351 cand  0% ep  73.5 | epmean LIKED 0.00 late +0.390 cand  0% ep  23.6 | peakend LIKED 0.00 late +0.382 cand  0% ep  24.4
+   poor          B: true LIKED 2.35 late +0.936 cand 80% ep   2.2 | stale LIKED 1.20 late +0.498 cand 22% ep  15.5 | epmean LIKED 1.75 late +0.763 cand 73% ep   1.8 | peakend LIKED 1.95 late +0.767 cand 78% ep   1.8
+   poor+log      A: true LIKED 0.00 late +0.506 cand  0% ep  19.4 | stale LIKED 0.00 late +0.481 cand  0% ep  18.9 | epmean LIKED 0.00 late +0.419 cand  0% ep  18.3 | peakend LIKED 0.00 late +0.417 cand  0% ep  18.2
+   poor+log      B: true LIKED 2.00 late +0.927 cand 75% ep   2.2 | stale LIKED 1.50 late +0.877 cand 64% ep   2.7 | epmean LIKED 1.60 late +0.741 cand 71% ep   1.8 | peakend LIKED 1.60 late +0.728 cand 72% ep   1.8
+   poor+log+try  A: true LIKED 0.00 late +0.506 cand  0% ep  19.4 | stale LIKED 0.00 late +0.481 cand  0% ep  18.9 | epmean LIKED 0.00 late +0.419 cand  0% ep  18.3 | peakend LIKED 0.00 late +0.417 cand  0% ep  18.2
+   poor+log+try  B: true LIKED 2.65 late +1.108 cand 91% ep   2.1 | stale LIKED 2.20 late +1.083 cand 85% ep   3.0 | epmean LIKED 2.40 late +0.959 cand 94% ep   1.6 | peakend LIKED 2.35 late +0.947 cand 94% ep   1.6
+   To-try list's LIKED gain over a liked-only log (rule B), by memory mode:
+   true     +0.70
+   stale    +0.45
+   epmean   +0.65
+   peakend  +0.60
+
+F3. Robustness: invented parameters redrawn log-uniformly within 3x (hx_stats.sweep), 20 worlds,
+   4 seeds each. Forager tests redraw hx_memory's keys (H, EMA, SW, N_TRY, GAP, SG, PI, SAL, SENS, ETA, WDECAY, FAM_L0, FAM_K, CAND_K, CAND_L0, RHO, EPS, M_POOR, M_GOOD, STAB, P_SPONT, LOG_GAP, CUE_COST, GALAK, BIAS);
+   combined tests redraw ANT, REC, K_REF, ETA, WDECAY, INFLOW, ACQ_SIG, LP.
+   anticipating scheduled returns raises B's whole-run edge (L=8)           median +0.001, middle half -0.001 to +0.005, holds (>0) in 60% of 20 worlds, ties 0%
+   ...with dread x2                                                         median +0.001, middle half -0.001 to +0.007, holds (>0) in 65% of 20 worlds, ties 0%
+   peak-end beats episode-mean memory on late pleasure (B, perfect)         median -0.000, middle half -0.006 to +0.001, holds (>0) in 30% of 20 worlds, ties 15%
+   peak-end beats episode-mean memory on LIKED (B, perfect)                 median +0.000, middle half +0.000 to +0.000, holds (>0) in 0% of 20 worlds, ties 95%
+   peak-end beats end-only (stale) memory on late pleasure (B, perfect)     median +0.054, middle half -0.000 to +0.135, holds (>0) in 65% of 20 worlds, ties 10%
+   true value beats peak-end memory on late pleasure (B, perfect)           median +0.120, middle half +0.048 to +0.188, holds (>0) in 100% of 20 worlds, ties 0%
+   to-try list raises LIKED under peak-end memory (B, poor)                 median +0.125, middle half +0.000 to +0.500, holds (>0) in 50% of 20 worlds, ties 40%
+   to-try list raises LIKED under true value (B, poor)                      median +0.500, middle half +0.438 to +1.250, holds (>0) in 80% of 20 worlds, ties 20%
+   plan value rises with savoring L=3 vs existing ANT                       median +0.115, middle half +0.065 to +0.185, holds (>0) in 100% of 20 worlds, ties 0%
+   plan value positive with savoring L=8                                    median -0.015, middle half -0.100 to +0.143, holds (>0) in 50% of 20 worlds, ties 0%
+   plan value positive with existing ANT                                    median -0.136, middle half -0.174 to -0.093, holds (>0) in 0% of 20 worlds, ties 0%
+   c6 spaced - massed falls with savoring L=3, dread x2 (vs existing ANT)   median -0.011, middle half -0.021 to -0.005, holds (>0) in 0% of 20 worlds, ties 0%
+   expansionist - default gap rises with savoring L=3 vs existing ANT       median +0.011, middle half +0.005 to +0.014, holds (>0) in 95% of 20 worlds, ties 0%
