@@ -70,6 +70,7 @@ run hx_search_inner.py "traps" "_traps"         # (t) contentment traps, finding
 run hx_consistency_modules.py
 run hx_consistency_modules.py "--drift 3" "_drift3"
 run hx_consistency_modules.py "--dur wears --no-budget --no-diagnose" "_wears"
+(export HX_SEEDS=100; run hx_consistency_modules.py "--no-diagnose" "_seeds100")   # slow: the higher-seed rerun
 # Sixth round: the bar (~16 min on one core; HX_SEEDS and HX_WORLDS shrink it for smoke tests).
 run hx_bar.py
 run hx_bar.py "revision" "_revision"   # capped bar and company-raised tau (~4 min)
