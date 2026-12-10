@@ -1,0 +1,125 @@
+Best sets the bar: judging a domain against its best, over time, and the ways out.
+Invented parameters: T=900, N=40, F=4, S=4, Q0=0.4, Q_SD=0.5, G_POS=2, G_NEG=2, G_E=0, N_S=200, E_MU=0.6, E_SD=0.4, R_QE=0.2, P_AV=0.15, KAP=0.8, A=3, CAP=3, TAU0=0.8, A_ITEM=0.3, RHO_I=0.3, A_GRP=0.1, RHO_G=0.1, W=0.25, U_UP=0.5, DRIFT=0.003, WR=1, MEM=60, P_SOC=0.3, N_C=2, C_V=0.8, SYN=0.5, AM=0.6, A_IR=0.15, RHO_IR=0.05, SW_T=300, SW_COST=20, LAM0=0.5, SW_HABIT=0.02, L0_ACQ=-0.8, K_ACQ=4, N_TRY=12, GAP=5 THETA=0.3
+Seeds per cell: 16. A_K, sig_K for K_ACQ from hx_acquired_taste: 2.400, 7.285
+
+Median rank deficit d at defaults (D_REF for the flat irony bonus): 0.459
+
+1-3. MODES (depth G_POS = G_NEG = 2). liked = items (of 40) with rested solo felt value > 0.3;
+     floor = mean rested solo value of the below-median-quality half; checkpoints at slots [50, 150, 300, 600, 900].
+     mode                                 liked over time                    floor over time                          pleasure     late     top
+     no judging                            34.4  32.0  30.2  29.2  29.1       +0.53  +0.30  +0.11  -0.02  -0.04          0.951    0.932   2.263
+     RANK: one bar per domain              30.6  26.6  24.6  24.1  24.1       +0.20  -0.25  -0.56  -0.73  -0.77          0.599    0.520   2.156
+     RANK + finer labels (Redden only)     30.6  26.6  24.6  24.1  24.1       +0.20  -0.25  -0.56  -0.73  -0.77          0.903    0.833   2.155
+     SPLIT by features                     31.8  28.2  25.6  24.7  24.4       +0.28  -0.13  -0.45  -0.62  -0.66          0.989    0.923   2.194
+     SPLIT by function                     32.4  30.1  28.8  27.7  27.7       +0.41  +0.17  -0.01  -0.15  -0.17          1.207    1.195   2.226
+     RANK -> function switch at T/3        30.6  26.6  24.6  27.7  27.7       +0.20  -0.25  -0.56  -0.14  -0.17          1.004    1.210   2.225
+
+   Depth's effect on the liked set at the end (G = 2 minus G = 0, same mode), and decomposition:
+     depth widens both sides (default)        none  -7.0 liked / -0.094 pl | rank  -8.8 liked / -0.301 pl | rank_lab  -8.8 liked / -0.282 pl | feat  -9.0 liked / -0.225 pl | func  -6.1 liked / -0.071 pl
+     depth only raises the top (G_NEG = 0)    none  +0.0 liked / +0.152 pl | rank  -4.2 liked / -0.031 pl | rank_lab  -4.2 liked / -0.002 pl | feat  -3.3 liked / +0.067 pl | func  +0.2 liked / +0.190 pl
+     depth only shows flaws (G_POS = 0)       none  -7.0 liked / -0.249 pl | rank  -6.4 liked / -0.297 pl | rank_lab  -6.4 liked / -0.315 pl | feat  -6.6 liked / -0.313 pl | func  -6.2 liked / -0.269 pl
+     depth also refines function (G_E = G)    none  -3.2 liked / +0.326 pl | rank  -4.8 liked / +0.133 pl | rank_lab  -4.9 liked / +0.270 pl | feat  -4.4 liked / +0.310 pl | func  -3.6 liked / +0.367 pl
+
+   Frequency principle on (WR = 0.5): liked at end / pleasure
+     rank 23.1 / 0.561 | feat 24.1 / 0.971 | func 27.7 / 1.192
+
+3. RANK -> FUNCTION SWITCH. Cost = SW_COST dead slots + old rank habit (LAM0 0.5, decays 0.02/use).
+     cost   0 slots, habit 0.0: liked  27.7 (rank  24.1)  floor -0.17 (rank -0.77)  pleasure +0.440 vs rank  late +0.675 vs rank
+     cost   0 slots, habit 0.5: liked  27.7 (rank  24.1)  floor -0.17 (rank -0.77)  pleasure +0.430 vs rank  late +0.675 vs rank
+     cost  20 slots, habit 0.0: liked  27.7 (rank  24.1)  floor -0.17 (rank -0.77)  pleasure +0.415 vs rank  late +0.689 vs rank
+     cost  20 slots, habit 0.5: liked  27.7 (rank  24.1)  floor -0.17 (rank -0.77)  pleasure +0.405 vs rank  late +0.689 vs rank
+     cost  60 slots, habit 0.0: liked  27.7 (rank  24.1)  floor -0.17 (rank -0.77)  pleasure +0.364 vs rank  late +0.678 vs rank
+     cost  60 slots, habit 0.5: liked  27.7 (rank  24.1)  floor -0.17 (rank -0.77)  pleasure +0.355 vs rank  late +0.678 vs rank
+     cost 150 slots, habit 0.0: liked  27.7 (rank  24.1)  floor -0.16 (rank -0.77)  pleasure +0.244 vs rank  late +0.691 vs rank
+     cost 150 slots, habit 0.5: liked  27.7 (rank  24.1)  floor -0.16 (rank -0.77)  pleasure +0.235 vs rank  late +0.688 vs rank
+     switch at slot 100 (cost 20): pleasure +0.532 vs rank, liked 27.7
+     switch at slot 300 (cost 20): pleasure +0.405 vs rank, liked 27.7
+     switch at slot 600 (cost 20): pleasure +0.197 vs rank, liked 27.7
+
+4. PAIRING. Company moments (share 0.3, 2 features of 0.8). Below-median-quality items served:
+     marginal = v(company + item) - v(company); detract = share with marginal < 0;
+     super-additive = share (all served items) with marginal > v(item alone).
+     none  e=0.0: low-item marginal -0.971, detract  65.7%  | all items: marginal -0.648, detract  50.6%, super-additive   3.9%
+     none  e=0.5: low-item marginal -0.236, detract  38.6%  | all items: marginal -0.083, detract  30.0%, super-additive   7.7%
+     none  e=0.8: low-item marginal +0.083, detract  22.2%  | all items: marginal +0.164, detract  17.4%, super-additive   9.1%
+     rank  e=0.0: low-item marginal -1.729, detract  89.1%  | all items: marginal -1.251, detract  68.3%, super-additive   2.8%
+     rank  e=0.5: low-item marginal -0.688, detract  69.0%  | all items: marginal -0.452, detract  53.1%, super-additive   6.6%
+     rank  e=0.8: low-item marginal -0.168, detract  57.1%  | all items: marginal -0.052, detract  44.0%, super-additive   7.9%
+     func  e=0.0: low-item marginal -0.968, detract  66.1%  | all items: marginal -0.604, detract  51.0%, super-additive   3.8%
+     func  e=0.5: low-item marginal -0.212, detract  38.6%  | all items: marginal -0.022, detract  30.0%, super-additive   7.4%
+     func  e=0.8: low-item marginal +0.109, detract  22.2%  | all items: marginal +0.226, detract  17.4%, super-additive   8.8%
+     Lemma (c) check: an item detracts only if one of its features intrudes (value < -tau(e));
+     tau = 0.80 at e=0, 1.60 at e=0.5, 2.08 at e=0.8.
+
+5. ESCAPES under RANK, at default strengths. floor recovered = share of the floor lost to depth (slot 50 -> end) that comes back.
+     rank: floor 0.201 at slot 50 -> -0.765 at end (lost 0.966); liked 30.6 -> 24.1; pleasure 0.599
+     function switch at T/3 (cost 20 slots, habit 0.5) floor -0.166 (recovered   62%)  liked  27.7  pleasure +0.405 vs rank  late +0.689
+     split by function from the start               floor -0.166 (recovered   62%)  liked  27.7  pleasure +0.609 vs rank  late +0.674
+     equanimity e = 0.5                             floor +0.034 (recovered   83%)  liked  27.9  pleasure +0.278 vs rank  late +0.316
+     equanimity e = 0.8                             floor +0.387 (recovered  119%)  liked  31.1  pleasure +0.396 vs rank  late +0.455
+     irony 0.5, bonus grows with the gap            floor -0.160 (recovered   63%)  liked  27.3  pleasure +0.187 vs rank  late +0.216
+     irony 0.5, flat bonus                          floor -0.299 (recovered   48%)  liked  26.8  pleasure +0.188 vs rank  late +0.214
+     irony 1.0, bonus grows                         floor +0.469 (recovered  128%)  liked  32.1  pleasure +0.392 vs rank  late +0.458
+     irony 1.0, flat bonus                          floor +0.209 (recovered  101%)  liked  30.4  pleasure +0.394 vs rank  late +0.453
+     pairing: company share 0.6 (was 0.3)           floor -0.722 (recovered    4%)  liked  24.3  pleasure -0.040 vs rank  late -0.090
+     switch + equanimity 0.5                        floor +0.306 (recovered  111%)  liked  30.2  pleasure +0.613 vs rank  late +0.888
+     rank + equanimity 0.5 + irony 0.5 grows        floor +0.479 (recovered  129%)  liked  32.3  pleasure +0.407 vs rank  late +0.463
+     (pairing changes no solo floor by construction; its effect is in section 4 and in pleasure.)
+     Redden's labels alone (rank_lab - rank): pleasure +0.305. Function split's bars net of labels (func - rank_lab): pleasure +0.304; switch - rank_lab: +0.101 (late +0.376).
+     Irony strength sweep (per-person parameter), RANK: floor / pleasure vs rank
+       grow  0.25: -0.47 / +0.090 | 0.50: -0.16 / +0.187 | 0.75: +0.15 / +0.286 | 1.00: +0.47 / +0.392
+       flat  0.25: -0.54 / +0.090 | 0.50: -0.30 / +0.188 | 0.75: -0.05 / +0.288 | 1.00: +0.21 / +0.394
+     Irony with no bar (mode none) has nothing to work on: the deficit is 0.
+
+6. DEPTH vs BREADTH (findings 14, 19). Same 40 items in 1 domain (deep) or 4 domains (broad); skill per domain;
+     each domain is its own satiation group in every mode.
+     none  deep: pleasure 0.951 liked  29.1 | broad: pleasure 1.302 liked  30.6 | broad - deep: +0.351 pleasure,  +1.4 liked
+     rank  deep: pleasure 0.599 liked  24.1 | broad: pleasure 1.080 liked  26.4 | broad - deep: +0.482 pleasure,  +2.4 liked
+     feat  deep: pleasure 0.989 liked  24.4 | broad: pleasure 1.288 liked  28.2 | broad - deep: +0.299 pleasure,  +3.8 liked
+     func  deep: pleasure 1.207 liked  27.7 | broad: pleasure 1.383 liked  29.6 | broad - deep: +0.176 pleasure,  +1.9 liked
+     none (depth only raises the top) deep: pleasure 1.196 liked  36.1 | broad: pleasure 1.443 liked  36.1 | broad - deep: +0.247 pleasure,  +0.0 liked
+     rank (depth only raises the top) deep: pleasure 0.869 liked  28.6 | broad: pleasure 1.255 liked  31.5 | broad - deep: +0.386 pleasure,  +2.9 liked
+     func (depth only raises the top) deep: pleasure 1.468 liked  34.0 | broad: pleasure 1.528 liked  34.9 | broad - deep: +0.059 pleasure,  +0.9 liked
+
+7. LEAVE RULE vs RETURNS (finding 13). 4 acquired-taste candidates (K = 4, l0 = -0.8) always on the menu.
+     A = choose in the moment; B = also 12 committed tries every 5 slots. Candidates liked at end (of 4) / pleasure.
+     none  A: 3.38 / 1.318   B: 4.00 / 1.829   B - A: +0.62 liked, +0.511 pleasure
+     rank  A: 1.00 / 0.806   B: 4.00 / 1.501   B - A: +3.00 liked, +0.695 pleasure
+     feat  A: 1.25 / 1.462   B: 4.00 / 1.865   B - A: +2.75 liked, +0.403 pleasure
+     func  A: 2.44 / 1.675   B: 4.00 / 2.094   B - A: +1.56 liked, +0.420 pleasure
+
+8. ROBUSTNESS: 20 worlds, parameters G_POS, G_NEG, N_S, W, U_UP, DRIFT, P_AV, KAP, TAU0, A_GRP, E_MU, C_V, AM, SW_COST, A_ITEM redrawn log-uniformly within 3x; 5 seeds per world.
+     depth_liked_rank       median -9.000  middle half [-11.800, -5.000]  >0 in   0%  <0 in 100%
+     depth_liked_feat       median -8.300  middle half [-11.400, -5.050]  >0 in   0%  <0 in 100%
+     depth_liked_func       median -4.800  middle half [-7.750, -3.300]  >0 in   0%  <0 in 100%
+     depth_liked_none       median -7.400  middle half [-9.850, -3.850]  >0 in   0%  <0 in 100%
+     rec_switch             median +0.791  middle half [+0.299, +0.999]  >0 in  80%  <0 in  20%
+     dpl_switch             median +0.366  middle half [+0.276, +0.560]  >0 in  95%  <0 in   5%
+     rec_equanimity         median +1.022  middle half [+0.741, +1.135]  >0 in  95%  <0 in   5%
+     dpl_equanimity         median +0.323  middle half [+0.211, +0.489]  >0 in  95%  <0 in   5%
+     rec_irony_grow         median +0.774  middle half [+0.338, +1.035]  >0 in  80%  <0 in  20%
+     dpl_irony_grow         median +0.170  middle half [+0.075, +0.342]  >0 in  80%  <0 in  20%
+     rec_irony_flat         median +0.584  middle half [+0.205, +0.900]  >0 in  80%  <0 in  20%
+     dpl_irony_flat         median +0.169  middle half [+0.075, +0.342]  >0 in  80%  <0 in  20%
+     top_only_depth_liked_rank median -4.500  middle half [-9.350, -1.950]  >0 in   0%  <0 in 100%
+     top_only_depth_liked_feat median -3.000  middle half [-7.000, -1.700]  >0 in   0%  <0 in 100%
+     top_only_depth_liked_func median +0.200  middle half [+0.000, +0.400]  >0 in  55%  <0 in   0%
+     redden_pl              median +0.284  middle half [+0.114, +0.394]  >0 in  95%  <0 in   5%
+     func_vs_ranklab_pl     median +0.303  middle half [+0.221, +0.465]  >0 in  90%  <0 in  10%
+     returns_edge_liked_none median +1.900  middle half [+0.750, +2.650]  >0 in  95%  <0 in   0%
+     returns_edge_pl_none   median +0.411  middle half [+0.287, +0.542]  >0 in 100%  <0 in   0%
+     returns_edge_liked_rank median +3.000  middle half [+2.800, +3.000]  >0 in 100%  <0 in   0%
+     returns_edge_pl_rank   median +0.549  middle half [+0.400, +0.746]  >0 in 100%  <0 in   0%
+     returns_edge_liked_func median +2.300  middle half [+1.350, +2.650]  >0 in 100%  <0 in   0%
+     returns_edge_pl_func   median +0.368  middle half [+0.233, +0.496]  >0 in 100%  <0 in   0%
+     broad_minus_deep_rank  median +0.427  middle half [+0.301, +0.623]  >0 in 100%  <0 in   0%
+     broad_minus_deep_func  median +0.157  middle half [+0.070, +0.239]  >0 in  85%  <0 in  15%
+     pair_detract_rank      median +0.935  middle half [+0.821, +1.000]  >0 in 100%  <0 in   0%
+     pair_marg_rank         median -1.781  middle half [-2.317, -1.434]  >0 in   0%  <0 in 100%
+     floor_lost             median +0.825  middle half [+0.546, +1.084]  >0 in 100%  <0 in   0%
+     func_vs_rank_pl        median +0.578  middle half [+0.491, +0.738]  >0 in 100%  <0 in   0%
+     feat_vs_rank_pl        median +0.366  middle half [+0.278, +0.476]  >0 in 100%  <0 in   0%
+     best floor recovery by world: irony_grow 4, equanimity 15, switch 1
+     best pleasure gain by world:  switch 14, equanimity 6
+
+(946 s)
