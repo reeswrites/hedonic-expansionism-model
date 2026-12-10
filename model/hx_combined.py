@@ -676,10 +676,10 @@ def run(cfg, seed=0):
                 st["x"] += 0.004 * (1 - st["x"])
             if k == "sensitizing":
                 s["sens"] += 0.04 * learn * (2.5 - s["sens"])
+            if cfg.get("discover") == "dial_growth":     # sensed growth of every use, not only candidates'
+                o = anticipation(s, st) / P["LP"] + mrng.normal(0, PM["NOISE"])   # (hx_search_inner senses
+                st["ghat"] += PM["SIG_RATE"] * (o - st["ghat"])                    # every use it makes)
             if s.get("cand"):                            # module candidates: own complexity, no quitting
-                if cfg.get("discover") == "dial_growth":
-                    o = anticipation(s, st) / P["LP"] + mrng.normal(0, PM["NOISE"])
-                    st["ghat"] += PM["SIG_RATE"] * (o - st["ghat"])
                 s["F"] += _use_module(s, st, cfg, t, y, learn, bg); s["n"] += 1
                 s["ha"] *= 1 - s["a"]; s["ma"] *= 1 - s["a"] / 5
             elif k == "acquired":

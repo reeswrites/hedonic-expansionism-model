@@ -31,6 +31,8 @@ hx_drift's per-slot rates; results/hx_consistency_modules_drift3.txt is --drift 
 --dur lasts|equal|wears reruns everything with the candidates' durability variant from hx_durability.py
 (refitted to Szpunar et al. 2004); the default is the repo's form ("lasts"). Saved: results/
 hx_consistency_modules.txt (default) and hx_consistency_modules_wears.txt (--dur wears --no-budget).
+--only 14,16,22 runs only those findings. results/hx_consistency_modules_seeds100.txt is HX_SEEDS=100
+--no-diagnose (Dec 2026 audit): at 10 seeds several "weakens" were seed noise.
 """
 import contextlib
 import os
@@ -333,8 +335,11 @@ if __name__ == "__main__":
     print(f"{SEEDS} paired seeds per contrast. ALL_ON = {H.ALL_ON}")
     if DUR:
         print(f"Durability variant: {DUR} (beta = {DU.VARIANTS[DUR]:+.0f})")
+    ONLY = ({int(x) for x in sys.argv[sys.argv.index("--only") + 1].split(",")} if "--only" in sys.argv
+            else None)                                # e.g. --only 14,16,22: rerun some findings
     for fn in (f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24):
-        fn()
+        if ONLY is None or int(fn.__name__[1:]) in ONLY:
+            fn()
     if "--no-diagnose" not in sys.argv:
         diagnose()
     table()

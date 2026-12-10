@@ -5,7 +5,7 @@ F13. Count what a return builds (hx_foraging, hx_learning_forager)
   13a committed returns acquire more tastes (LIKED) than the leave rule
     saved     2.8 vs 0.05 of 4 (results/hx_foraging.txt)
     alone     holds  +4.000 ±0.000
-    all on    holds  +1.500 ±0.477   -> holds   (16s)
+    all on    holds  +1.500 ±0.477   -> holds   (10s)
     + budget  holds  +0.500 ±0.224   -> holds
   13b committed returns raise late pleasure (t200-300)
     saved     +0.66 per slot if complex tastes last longer
@@ -15,7 +15,7 @@ F13. Count what a return builds (hx_foraging, hx_learning_forager)
   13c anticipating growth (ant hook) acquires without committed returns: LIKED(ant) - LIKED(leave)
     saved     3.65 vs 0.05 of 4 (results/hx_learning_forager.txt)
     alone     holds  +4.000 ±0.000
-    all on    holds  +1.400 ±0.400   -> holds   (7s)
+    all on    holds  +1.400 ±0.400   -> holds   (4s)
     + budget  holds  +1.000 ±0.258   -> holds
 
 F14. Depth and breadth compete once skills cost upkeep (hx_digestion_budget)
@@ -29,12 +29,12 @@ F15. Others' feeds: crowding relief on rival pleasures, collapse on shared ones 
   15a all rival: others on feeds (p=0.6) raise pleasure: V(p.6) - V(p0)
     saved     crowding relief helped in 100% of all-rival worlds
     alone     holds  +0.982 ±0.085
-    all on    holds  +0.797 ±0.127   -> holds   (8s)
+    all on    holds  +0.797 ±0.127   -> holds   (9s)
     + budget  holds  +0.787 ±0.106   -> holds
   15b all shared: others on feeds (p=0.8) lower pleasure: V(p0) - V(p.8)
     saved     the shared loss held in 85% of worlds
     alone     holds  +0.192 ±0.056
-    all on    holds  +0.448 ±0.051   -> holds   (9s)
+    all on    holds  +0.448 ±0.051   -> holds   (11s)
     + budget  holds  +0.311 ±0.090   -> holds
   15c all shared, past the tip: acquired tastes still LIKED fall: LIKED(p0) - LIKED(p.8)
     saved     4.0 -> 2.7 of 4 in an all-shared life (a half-shared life kept 3.9-4.0)
@@ -51,31 +51,31 @@ F16. Return to a region, not an item (hx_variation)
   16b too wide leaves the liked region: V(0.4) - V(2.0)
     saved     too far leaves what you like
     alone     tie    -0.015 ±0.008
-    all on    tie    +0.066 ±0.059   -> n/r   (4s)
+    all on    tie    +0.066 ±0.059   -> n/r   (6s)
     + budget  tie    +0.038 ±0.050   -> n/r
 
 F17. Remember what you're learning to like (hx_memory)
   17a forgetting costs committed returns more than the leave rule (LIKED)
     saved     75-78% of worlds; up to half a lasting taste of 4
     alone     holds  +2.400 ±0.306
-    all on    holds  +1.400 ±0.427   -> holds   (19s)
+    all on    holds  +1.400 ±0.427   -> holds   (20s)
     + budget  tie    -0.200 ±0.249   -> weakens
   17b a to-try list beats a liked-only log under poor memory (LIKED)
     saved     80-88% of worlds
     alone     holds  +2.400 ±0.306
-    all on    tie    +0.500 ±0.543   -> weakens   (6s)
+    all on    tie    +0.500 ±0.543   -> weakens   (5s)
     + budget  tie    +0.000 ±0.258   -> weakens
 
 F18. Finding new tastes costs time; how you search decides what you find (hx_discovery)
   18a with discovery costs, committed returns still acquire more than the leave rule
     saved     100% of worlds (LIKED)
     alone     holds  +3.400 ±0.340
-    all on    holds  +1.500 ±0.477   -> holds   (3s)
+    all on    holds  +1.500 ±0.477   -> holds   (2s)
     + budget  holds  +0.500 ±0.224   -> holds
   18b searching only when bored finds fewer than a fixed schedule (LIKED, returns)
     saved     fewer acquisitions than a schedule in 95% of worlds
     alone     tie    -0.200 ±0.467
-    all on    tie    -0.300 ±0.700   -> n/r   (7s)
+    all on    tie    -0.300 ±0.700   -> n/r   (5s)
     + budget  tie    +0.100 ±0.233   -> n/r
   18c a recommender ranked by present liking finds fewer acquirable tastes than browsing
     saved     3.4 vs 9.0 (90% of worlds)
@@ -87,13 +87,13 @@ F19. In a changing world, expansion is upkeep (hx_drift)
   19a change shrinks the returns' pleasure edge: edge(static) - edge(drift)
     saved     +0.4 static vs +0.11 moving (results/hx_drift.txt)
     alone     tie    +0.075 ±0.092
-    all on    tie    +0.017 ±0.203   -> n/r   (12s)
+    all on    tie    +0.017 ±0.203   -> n/r   (13s)
     + budget  tie    +0.132 ±0.155   -> n/r
     note: drift=1 x hx_drift's per-slot rates; the horizon is 900 slots, not 5000
   19b forgetting levels the liked count off: late growth without forgetting - with
     saved     steady size under forgetting; keeps growing without
     alone     holds  +1.100 ±0.433
-    all on    tie    +0.400 ±0.427   -> weakens   (3s)
+    all on    tie    +0.400 ±0.427   -> weakens   (4s)
     note: growth of the count of learned-and-liked candidates over the second half
 
 F20. Bridges: engage with a foothold; what blocks the way in (hx_engagement, hx_bridges)
@@ -110,7 +110,7 @@ F20. Bridges: engage with a foothold; what blocks the way in (hx_engagement, hx_
   20c distress slows learning: LIKED(calm) - LIKED(chronic inflow 0.15), engaged returns
     saved     88-94% of worlds
     alone     tie    +0.100 ±0.100
-    all on    tie    +0.000 ±0.537   -> n/r   (7s)
+    all on    tie    +0.000 ±0.537   -> n/r   (5s)
     + budget  tie    +0.400 ±0.221   -> n/r
 
 F21. When exploring, the returns matter more than the axis (hx_axes)
@@ -128,20 +128,20 @@ F21. When exploring, the returns matter more than the axis (hx_axes)
 F22. Search more when nothing is still growing, not when pleasure dips (hx_search_inner a)
   22a growth dial finds more lasting tastes than the pleasure dial (LIKED)
     saved     13.8 vs 8.3 of 300 (95-100% of worlds)
-    alone     tie    +0.200 ±0.512
-    all on    tie    -0.100 ±0.277   -> n/r   (10s)
-    + budget  tie    -0.100 ±0.180   -> n/r
+    alone     holds  +1.600 ±0.306
+    all on    holds  +1.200 ±0.467   -> holds   (12s)
+    + budget  tie    -0.300 ±0.153   -> weakens
   22b growth dial vs fixed schedule, pleasure (weak in the isolated model)
     saved     +0.09 at defaults; 45-60% of worlds (a coin flip)
-    alone     FAILS  -0.123 ±0.051
-    all on    tie    -0.076 ±0.060   -> n/r   (1s)
-    + budget  tie    +0.104 ±0.063   -> n/r
+    alone     tie    -0.061 ±0.072
+    all on    tie    -0.145 ±0.094   -> n/r   (2s)
+    + budget  tie    -0.022 ±0.116   -> n/r
 
 F23. General inner work raises the ceiling, costs time; aim decides (hx_search_inner b)
   23a general practice (1 slot in 9) raises lasting tastes (LIKED)
     saved     9.1 -> 12.1 (95%)
     alone     holds  +0.600 ±0.221
-    all on    tie    +0.700 ±0.473   -> weakens   (12s)
+    all on    tie    +0.700 ±0.473   -> weakens   (10s)
     + budget  tie    +0.300 ±0.260   -> weakens
   23b ... and costs whole-life pleasure: V(none) - V(practice)
     saved     about -0.1 per slot (95-100%)
@@ -168,7 +168,7 @@ F24. The practice's pleasure side: reset refreshes, doesn't widen (hx_search_inn
   24c reset lowers the expanding practice's cost: V(X + reset) - V(X)
     saved     break-even 0.32-0.46 vs 0.8-0.95 of a slot
     alone     holds  +0.092 ±0.004
-    all on    tie    +0.079 ±0.071   -> weakens   (6s)
+    all on    tie    +0.079 ±0.071   -> weakens   (7s)
     + budget  tie    -0.043 ±0.040   -> weakens
 
 WHICH MODULE DOES IT? Leave-one-out from ALL_ON (5 seeds; contrast as in the check)
@@ -209,8 +209,8 @@ SUMMARY (direction only)
   20c distress slows learning: LIKED(calm) - LIKED(chronic inflow 0.15), engaged returns               tie    tie    n/r      n/r
   21a four spaced returns per find beat none (LIKED)                                                   holds  holds  holds    weakens
   21b returning only to the best first impression loses most of it (LIKED)                             holds  tie    weakens  weakens
-  22a growth dial finds more lasting tastes than the pleasure dial (LIKED)                             tie    tie    n/r      n/r
-  22b growth dial vs fixed schedule, pleasure (weak in the isolated model)                             FAILS  tie    n/r      n/r
+  22a growth dial finds more lasting tastes than the pleasure dial (LIKED)                             holds  holds  holds    weakens
+  22b growth dial vs fixed schedule, pleasure (weak in the isolated model)                             tie    tie    n/r      n/r
   23a general practice (1 slot in 9) raises lasting tastes (LIKED)                                     holds  tie    weakens  weakens
   23b ... and costs whole-life pleasure: V(none) - V(practice)                                         holds  tie    weakens  weakens
   23c aimed at needing less, it widens taste less: LIKED(X) - LIKED(N)                                 holds  tie    weakens  weakens
@@ -218,6 +218,6 @@ SUMMARY (direction only)
   24b reset alone does not raise lasting tastes: LIKED(reset) - LIKED(null)                            holds  holds  holds    holds
   24c reset lowers the expanding practice's cost: V(X + reset) - V(X)                                  holds  tie    weakens  weakens
 
-  by finding: 13 holds, 14 weakens, 15 holds, 16 weakens, 17 weakens, 18 holds, 19 weakens, 20 weakens, 21 weakens, 22 n/r, 23 weakens, 24 weakens
-  checks: holds 11, weakens 11, flips 0, n/r 7
-  checks with the skills budget added: holds 8, weakens 10, flips 2, n/r 7 (not run where -)
+  by finding: 13 holds, 14 weakens, 15 holds, 16 weakens, 17 weakens, 18 holds, 19 weakens, 20 weakens, 21 weakens, 22 holds, 23 weakens, 24 weakens
+  checks: holds 12, weakens 11, flips 0, n/r 6
+  checks with the skills budget added: holds 8, weakens 11, flips 2, n/r 6 (not run where -)
