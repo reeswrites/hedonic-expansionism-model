@@ -1,0 +1,192 @@
+Non-grasping wanting: can liking grow while wanting stays flat, and what does wanting need?
+hx_choice_mix world; parameters: RHO=0.3, EPS=0.005, H=3000, EMA=0.02, SW=0.1, N_TRY=12, GAP=4, P0=0.6, C0=0.8, SG=0.5, A_FEED=0.05, PI=0.5, SAL=1.6, SENS=0.2, ETA=0.5, WDECAY=0.1, FAM_L0=0.3, FAM_K=0.5, CAND_K=6, CAND_L0=0.6, HZ=10, SAL_FAM=1, SAL_CAND=0.5, SENS_SRC=0.1, NLAST=10, MARGIN=0.5, TAU=0.5, DW=1, GOOD_TOL=0.05, EARLY=150
+suffering weight LAM=2 (hx_combined); 20 seeds per cell
+
+W1. Can liking grow while wanting stays flat? The reference chooser (liking + anticipation,
+   no wanting) next to wanting that is computed but steers little or not at all (pi = 0, 0.1).
+   Intensity = mean max_j w_j, first 150 slots vs last third.
+  default
+   reference (no wanting)             late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 0.00 -> 0.00 | cand  95% feed   0%
+   repo urge, pi=0.0                  late +1.197 sting 0.208 net +0.781 LIKED 3.60 | liking growth +1.417, wanting intensity 1.32 -> 1.21 | cand  95% feed   0%
+   calibrated, pi=0.0                 late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.67 -> 1.20 | cand  95% feed   0%
+   repo urge, flat, pi=0.0            late +1.197 sting 0.170 net +0.857 LIKED 3.60 | liking growth +1.417, wanting intensity 1.32 -> 1.21 | cand  95% feed   0%
+   repo urge, pi=0.1                  late +1.197 sting 0.149 net +0.898 LIKED 3.55 | liking growth +1.404, wanting intensity 1.30 -> 1.11 | cand  90% feed   0%
+   calibrated, pi=0.1                 late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.67 -> 1.20 | cand  95% feed   0%
+   repo urge, flat, pi=0.1            late +1.197 sting 0.129 net +0.939 LIKED 3.55 | liking growth +1.404, wanting intensity 1.30 -> 1.11 | cand  90% feed   0%
+  feed
+   reference (no wanting)             late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 0.00 -> 0.00 | cand  95% feed   0%
+   repo urge, pi=0.0                  late +1.197 sting 0.263 net +0.670 LIKED 3.60 | liking growth +1.417, wanting intensity 1.38 -> 1.32 | cand  95% feed   0%
+   calibrated, pi=0.0                 late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.67 -> 1.20 | cand  95% feed   0%
+   repo urge, flat, pi=0.0            late +1.197 sting 0.200 net +0.797 LIKED 3.60 | liking growth +1.417, wanting intensity 1.38 -> 1.32 | cand  95% feed   0%
+   repo urge, pi=0.1                  late +1.197 sting 0.150 net +0.897 LIKED 3.55 | liking growth +1.401, wanting intensity 1.38 -> 1.11 | cand  91% feed   0%
+   calibrated, pi=0.1                 late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.67 -> 1.20 | cand  95% feed   0%
+   repo urge, flat, pi=0.1            late +1.197 sting 0.128 net +0.940 LIKED 3.55 | liking growth +1.401, wanting intensity 1.38 -> 1.11 | cand  91% feed   0%
+  poor+feed
+   reference (no wanting)             late +1.172 sting 0.000 net +1.172 LIKED 3.65 | liking growth +1.418, wanting intensity 0.00 -> 0.00 | cand 100% feed   0%
+   repo urge, pi=0.0                  late +1.172 sting 0.275 net +0.621 LIKED 3.65 | liking growth +1.418, wanting intensity 1.32 -> 1.31 | cand 100% feed   0%
+   calibrated, pi=0.0                 late +1.172 sting 0.000 net +1.172 LIKED 3.65 | liking growth +1.418, wanting intensity 1.67 -> 1.17 | cand 100% feed   0%
+   repo urge, flat, pi=0.0            late +1.172 sting 0.211 net +0.750 LIKED 3.65 | liking growth +1.418, wanting intensity 1.32 -> 1.31 | cand 100% feed   0%
+   repo urge, pi=0.1                  late +1.170 sting 0.040 net +1.091 LIKED 3.65 | liking growth +1.420, wanting intensity 1.33 -> 0.84 | cand  99% feed   1%
+   calibrated, pi=0.1                 late +1.172 sting 0.000 net +1.172 LIKED 3.65 | liking growth +1.418, wanting intensity 1.67 -> 1.17 | cand 100% feed   0%
+   repo urge, flat, pi=0.1            late +1.170 sting 0.043 net +1.085 LIKED 3.65 | liking growth +1.420, wanting intensity 1.33 -> 0.84 | cand  99% feed   1%
+
+W2. Flat wanting: intensity held at 1 by rescaling every slot. Policy mix (wanting picks
+   w.p. pi): choices identical by construction, only sting changes. Signal mix (pi * w +
+   (1 - pi) * liking+anticipation): flat wanting's weight shrinks as liking grows.
+  feed
+   policy pi=0.25 raw : late +1.194 sting 0.081 net +1.033 LIKED 3.60 | liking growth +1.466, wanting intensity 1.40 -> 1.00 | cand  86% feed   0%
+   policy pi=0.25 flat: late +1.194 sting 0.075 net +1.044 LIKED 3.60 | liking growth +1.466, wanting intensity 1.40 -> 1.00 | cand  86% feed   0%
+   policy pi=0.50 raw : late +1.146 sting 0.045 net +1.056 LIKED 3.60 | liking growth +1.452, wanting intensity 1.61 -> 0.95 | cand  83% feed   0%
+   policy pi=0.50 flat: late +1.146 sting 0.044 net +1.059 LIKED 3.60 | liking growth +1.452, wanting intensity 1.61 -> 0.95 | cand  83% feed   0%
+   signal pi=0.25 raw : late +1.128 sting 0.234 net +0.660 LIKED 3.25 | liking growth +1.212, wanting intensity 1.36 -> 1.26 | cand  88% feed   0%
+   signal pi=0.25 flat: late +1.175 sting 0.194 net +0.788 LIKED 3.45 | liking growth +1.321, wanting intensity 1.38 -> 1.31 | cand  91% feed   0%
+   signal pi=0.50 raw : late +0.065 sting 0.001 net +0.063 LIKED 1.05 | liking growth +0.353, wanting intensity 2.04 -> 2.78 | cand   5% feed  95%
+   signal pi=0.50 flat: late +1.045 sting 0.082 net +0.882 LIKED 3.25 | liking growth +1.141, wanting intensity 1.35 -> 1.03 | cand  83% feed   1%
+  poor+feed
+   policy pi=0.25 raw : late +1.157 sting 0.025 net +1.107 LIKED 3.65 | liking growth +1.410, wanting intensity 1.36 -> 0.80 | cand 100% feed   0%
+   policy pi=0.25 flat: late +1.157 sting 0.031 net +1.095 LIKED 3.65 | liking growth +1.410, wanting intensity 1.36 -> 0.80 | cand 100% feed   0%
+   policy pi=0.50 raw : late +1.124 sting 0.024 net +1.076 LIKED 3.65 | liking growth +1.387, wanting intensity 1.68 -> 0.80 | cand 100% feed   0%
+   policy pi=0.50 flat: late +1.124 sting 0.030 net +1.064 LIKED 3.65 | liking growth +1.387, wanting intensity 1.68 -> 0.80 | cand 100% feed   0%
+   signal pi=0.25 raw : late +1.108 sting 0.242 net +0.624 LIKED 3.40 | liking growth +1.241, wanting intensity 1.32 -> 1.22 | cand  99% feed   1%
+   signal pi=0.25 flat: late +1.118 sting 0.212 net +0.694 LIKED 3.45 | liking growth +1.271, wanting intensity 1.32 -> 1.29 | cand  99% feed   1%
+   signal pi=0.50 raw : late +0.046 sting 0.001 net +0.044 LIKED 0.95 | liking growth +0.294, wanting intensity 2.38 -> 2.77 | cand   5% feed  95%
+   signal pi=0.50 flat: late +1.012 sting 0.076 net +0.861 LIKED 3.40 | liking growth +1.124, wanting intensity 1.33 -> 0.93 | cand  98% feed   2%
+
+W3. Factorial: calibration x no sting x direction, wanting steering w.p. pi, the rest by
+   'ant' (liking + anticipation) or 'present' (myopic liking). Good = net within 0.05 of the reference and LIKED within 0.5.
+  default: reference late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 0.00 -> 0.00 | cand  95% feed   0%
+   ant     pi=0.5 none                      late +1.149 sting 0.047 net +1.054 LIKED 3.60 | liking growth +1.461, wanting intensity 1.23 -> 0.95 | cand  84% feed   0%
+   ant     pi=0.5 dir                       late +1.222 sting 0.043 net +1.136 LIKED 4.00 | liking growth +1.691, wanting intensity 1.39 -> 0.96 | cand  87% feed   0%
+   ant     pi=0.5 nosting              GOOD late +1.149 sting 0.000 net +1.149 LIKED 3.60 | liking growth +1.461, wanting intensity 1.23 -> 0.95 | cand  84% feed   0%
+   ant     pi=0.5 nosting+dir          GOOD late +1.222 sting 0.000 net +1.222 LIKED 4.00 | liking growth +1.691, wanting intensity 1.39 -> 0.96 | cand  87% feed   0%
+   ant     pi=0.5 cal                  GOOD late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.67 -> 1.20 | cand  95% feed   0%
+   ant     pi=0.5 cal+dir              GOOD late +1.281 sting 0.000 net +1.281 LIKED 4.00 | liking growth +1.678, wanting intensity 2.35 -> 1.28 | cand  96% feed   0%
+   ant     pi=0.5 cal+nosting          GOOD late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.67 -> 1.20 | cand  95% feed   0%
+   ant     pi=0.5 cal+nosting+dir      GOOD late +1.281 sting 0.000 net +1.281 LIKED 4.00 | liking growth +1.678, wanting intensity 2.35 -> 1.28 | cand  96% feed   0%
+   ant     pi=1.0 none                      late +0.329 sting 0.000 net +0.329 LIKED 0.00 | liking growth +0.000, wanting intensity 1.24 -> 1.23 | cand   0% feed   0%
+   ant     pi=1.0 dir                       late +0.314 sting 0.000 net +0.314 LIKED 3.45 | liking growth +1.141, wanting intensity 1.35 -> 1.21 | cand   0% feed   0%
+   ant     pi=1.0 nosting                   late +0.329 sting 0.000 net +0.329 LIKED 0.00 | liking growth +0.000, wanting intensity 1.24 -> 1.23 | cand   0% feed   0%
+   ant     pi=1.0 nosting+dir               late +0.314 sting 0.000 net +0.314 LIKED 3.45 | liking growth +1.141, wanting intensity 1.35 -> 1.21 | cand   0% feed   0%
+   ant     pi=1.0 cal                  GOOD late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.67 -> 1.20 | cand  95% feed   0%
+   ant     pi=1.0 cal+dir              GOOD late +1.281 sting 0.000 net +1.281 LIKED 4.00 | liking growth +1.678, wanting intensity 2.30 -> 1.28 | cand  96% feed   0%
+   ant     pi=1.0 cal+nosting          GOOD late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.67 -> 1.20 | cand  95% feed   0%
+   ant     pi=1.0 cal+nosting+dir      GOOD late +1.281 sting 0.000 net +1.281 LIKED 4.00 | liking growth +1.678, wanting intensity 2.30 -> 1.28 | cand  96% feed   0%
+   present pi=0.5 none                      late +0.469 sting 0.054 net +0.360 LIKED 0.00 | liking growth +0.000, wanting intensity 1.18 -> 0.99 | cand   0% feed   0%
+   present pi=0.5 dir                       late +1.214 sting 0.043 net +1.128 LIKED 4.00 | liking growth +1.641, wanting intensity 1.44 -> 0.96 | cand  86% feed   0%
+   present pi=0.5 nosting                   late +0.469 sting 0.000 net +0.469 LIKED 0.00 | liking growth +0.000, wanting intensity 1.18 -> 0.99 | cand   0% feed   0%
+   present pi=0.5 nosting+dir          GOOD late +1.214 sting 0.000 net +1.214 LIKED 4.00 | liking growth +1.641, wanting intensity 1.44 -> 0.96 | cand  86% feed   0%
+   present pi=0.5 cal                  GOOD late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.73 -> 1.20 | cand  95% feed   0%
+   present pi=0.5 cal+dir              GOOD late +1.281 sting 0.000 net +1.281 LIKED 4.00 | liking growth +1.678, wanting intensity 2.65 -> 1.28 | cand  96% feed   0%
+   present pi=0.5 cal+nosting          GOOD late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.73 -> 1.20 | cand  95% feed   0%
+   present pi=0.5 cal+nosting+dir      GOOD late +1.281 sting 0.000 net +1.281 LIKED 4.00 | liking growth +1.678, wanting intensity 2.65 -> 1.28 | cand  96% feed   0%
+  feed: reference late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 0.00 -> 0.00 | cand  95% feed   0%
+   ant     pi=0.5 none                      late +1.146 sting 0.045 net +1.056 LIKED 3.60 | liking growth +1.452, wanting intensity 1.61 -> 0.95 | cand  83% feed   0%
+   ant     pi=0.5 dir                       late +1.214 sting 0.044 net +1.126 LIKED 4.00 | liking growth +1.673, wanting intensity 1.70 -> 0.97 | cand  86% feed   0%
+   ant     pi=0.5 nosting                   late +1.146 sting 0.000 net +1.146 LIKED 3.60 | liking growth +1.452, wanting intensity 1.61 -> 0.95 | cand  83% feed   0%
+   ant     pi=0.5 nosting+dir          GOOD late +1.214 sting 0.000 net +1.214 LIKED 4.00 | liking growth +1.673, wanting intensity 1.70 -> 0.97 | cand  86% feed   0%
+   ant     pi=0.5 cal                  GOOD late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.67 -> 1.20 | cand  95% feed   0%
+   ant     pi=0.5 cal+dir              GOOD late +1.281 sting 0.000 net +1.281 LIKED 4.00 | liking growth +1.678, wanting intensity 2.35 -> 1.28 | cand  96% feed   0%
+   ant     pi=0.5 cal+nosting          GOOD late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.67 -> 1.20 | cand  95% feed   0%
+   ant     pi=0.5 cal+nosting+dir      GOOD late +1.281 sting 0.000 net +1.281 LIKED 4.00 | liking growth +1.678, wanting intensity 2.35 -> 1.28 | cand  96% feed   0%
+   ant     pi=1.0 none                      late +0.000 sting 0.000 net +0.000 LIKED 0.00 | liking growth +0.000, wanting intensity 2.76 -> 2.88 | cand   0% feed 100%
+   ant     pi=1.0 dir                       late +0.022 sting 0.000 net +0.022 LIKED 2.40 | liking growth +0.773, wanting intensity 2.34 -> 2.80 | cand   0% feed  95%
+   ant     pi=1.0 nosting                   late +0.000 sting 0.000 net +0.000 LIKED 0.00 | liking growth +0.000, wanting intensity 2.76 -> 2.88 | cand   0% feed 100%
+   ant     pi=1.0 nosting+dir               late +0.022 sting 0.000 net +0.022 LIKED 2.40 | liking growth +0.773, wanting intensity 2.34 -> 2.80 | cand   0% feed  95%
+   ant     pi=1.0 cal                  GOOD late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.67 -> 1.20 | cand  95% feed   0%
+   ant     pi=1.0 cal+dir              GOOD late +1.281 sting 0.000 net +1.281 LIKED 4.00 | liking growth +1.678, wanting intensity 2.30 -> 1.28 | cand  96% feed   0%
+   ant     pi=1.0 cal+nosting          GOOD late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.67 -> 1.20 | cand  95% feed   0%
+   ant     pi=1.0 cal+nosting+dir      GOOD late +1.281 sting 0.000 net +1.281 LIKED 4.00 | liking growth +1.678, wanting intensity 2.30 -> 1.28 | cand  96% feed   0%
+   present pi=0.5 none                      late +0.443 sting 0.136 net +0.171 LIKED 0.00 | liking growth +0.000, wanting intensity 1.56 -> 1.35 | cand   0% feed  28%
+   present pi=0.5 dir                       late +1.215 sting 0.044 net +1.127 LIKED 4.00 | liking growth +1.671, wanting intensity 1.71 -> 0.96 | cand  86% feed   0%
+   present pi=0.5 nosting                   late +0.443 sting 0.000 net +0.443 LIKED 0.00 | liking growth +0.000, wanting intensity 1.56 -> 1.35 | cand   0% feed  28%
+   present pi=0.5 nosting+dir          GOOD late +1.215 sting 0.000 net +1.215 LIKED 4.00 | liking growth +1.671, wanting intensity 1.71 -> 0.96 | cand  86% feed   0%
+   present pi=0.5 cal                  GOOD late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.73 -> 1.20 | cand  95% feed   0%
+   present pi=0.5 cal+dir              GOOD late +1.281 sting 0.000 net +1.281 LIKED 4.00 | liking growth +1.679, wanting intensity 2.65 -> 1.28 | cand  96% feed   0%
+   present pi=0.5 cal+nosting          GOOD late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.73 -> 1.20 | cand  95% feed   0%
+   present pi=0.5 cal+nosting+dir      GOOD late +1.281 sting 0.000 net +1.281 LIKED 4.00 | liking growth +1.679, wanting intensity 2.65 -> 1.28 | cand  96% feed   0%
+  poor+feed: reference late +1.172 sting 0.000 net +1.172 LIKED 3.65 | liking growth +1.418, wanting intensity 0.00 -> 0.00 | cand 100% feed   0%
+   ant     pi=0.5 none                      late +1.124 sting 0.024 net +1.076 LIKED 3.65 | liking growth +1.387, wanting intensity 1.68 -> 0.80 | cand 100% feed   0%
+   ant     pi=0.5 dir                  GOOD late +1.207 sting 0.025 net +1.157 LIKED 4.00 | liking growth +1.610, wanting intensity 1.69 -> 0.84 | cand 100% feed   0%
+   ant     pi=0.5 nosting              GOOD late +1.124 sting 0.000 net +1.124 LIKED 3.65 | liking growth +1.387, wanting intensity 1.68 -> 0.80 | cand 100% feed   0%
+   ant     pi=0.5 nosting+dir          GOOD late +1.207 sting 0.000 net +1.207 LIKED 4.00 | liking growth +1.610, wanting intensity 1.69 -> 0.84 | cand 100% feed   0%
+   ant     pi=0.5 cal                  GOOD late +1.172 sting 0.000 net +1.172 LIKED 3.65 | liking growth +1.418, wanting intensity 1.67 -> 1.17 | cand 100% feed   0%
+   ant     pi=0.5 cal+dir              GOOD late +1.258 sting 0.000 net +1.258 LIKED 4.00 | liking growth +1.653, wanting intensity 2.35 -> 1.26 | cand 100% feed   0%
+   ant     pi=0.5 cal+nosting          GOOD late +1.172 sting 0.000 net +1.172 LIKED 3.65 | liking growth +1.418, wanting intensity 1.67 -> 1.17 | cand 100% feed   0%
+   ant     pi=0.5 cal+nosting+dir      GOOD late +1.258 sting 0.000 net +1.258 LIKED 4.00 | liking growth +1.653, wanting intensity 2.35 -> 1.26 | cand 100% feed   0%
+   ant     pi=1.0 none                      late +0.000 sting 0.000 net +0.000 LIKED 0.00 | liking growth +0.000, wanting intensity 2.76 -> 2.88 | cand   0% feed 100%
+   ant     pi=1.0 dir                       late +0.000 sting 0.000 net +0.000 LIKED 2.45 | liking growth +0.796, wanting intensity 2.42 -> 2.88 | cand   0% feed 100%
+   ant     pi=1.0 nosting                   late +0.000 sting 0.000 net +0.000 LIKED 0.00 | liking growth +0.000, wanting intensity 2.76 -> 2.88 | cand   0% feed 100%
+   ant     pi=1.0 nosting+dir               late +0.000 sting 0.000 net +0.000 LIKED 2.45 | liking growth +0.796, wanting intensity 2.42 -> 2.88 | cand   0% feed 100%
+   ant     pi=1.0 cal                  GOOD late +1.172 sting 0.000 net +1.172 LIKED 3.65 | liking growth +1.418, wanting intensity 1.67 -> 1.17 | cand 100% feed   0%
+   ant     pi=1.0 cal+dir              GOOD late +1.258 sting 0.000 net +1.258 LIKED 4.00 | liking growth +1.655, wanting intensity 2.30 -> 1.26 | cand 100% feed   0%
+   ant     pi=1.0 cal+nosting          GOOD late +1.172 sting 0.000 net +1.172 LIKED 3.65 | liking growth +1.418, wanting intensity 1.67 -> 1.17 | cand 100% feed   0%
+   ant     pi=1.0 cal+nosting+dir      GOOD late +1.258 sting 0.000 net +1.258 LIKED 4.00 | liking growth +1.655, wanting intensity 2.30 -> 1.26 | cand 100% feed   0%
+   present pi=0.5 none                      late +0.201 sting 0.274 net -0.347 LIKED 0.35 | liking growth +0.060, wanting intensity 1.78 -> 1.60 | cand  18% feed  51%
+   present pi=0.5 dir                  GOOD late +1.208 sting 0.025 net +1.158 LIKED 4.00 | liking growth +1.579, wanting intensity 1.56 -> 0.84 | cand 100% feed   0%
+   present pi=0.5 nosting                   late +0.201 sting 0.000 net +0.201 LIKED 0.35 | liking growth +0.060, wanting intensity 1.78 -> 1.60 | cand  18% feed  51%
+   present pi=0.5 nosting+dir          GOOD late +1.208 sting 0.000 net +1.208 LIKED 4.00 | liking growth +1.579, wanting intensity 1.56 -> 0.84 | cand 100% feed   0%
+   present pi=0.5 cal                  GOOD late +1.172 sting 0.000 net +1.172 LIKED 3.65 | liking growth +1.417, wanting intensity 1.70 -> 1.17 | cand 100% feed   0%
+   present pi=0.5 cal+dir              GOOD late +1.258 sting 0.000 net +1.258 LIKED 4.00 | liking growth +1.654, wanting intensity 2.57 -> 1.26 | cand 100% feed   0%
+   present pi=0.5 cal+nosting          GOOD late +1.172 sting 0.000 net +1.172 LIKED 3.65 | liking growth +1.417, wanting intensity 1.70 -> 1.17 | cand 100% feed   0%
+   present pi=0.5 cal+nosting+dir      GOOD late +1.258 sting 0.000 net +1.258 LIKED 4.00 | liking growth +1.654, wanting intensity 2.57 -> 1.26 | cand 100% feed   0%
+
+W3b. Necessary / sufficient across the cells above (each property: on in every good cell?
+   every cell with it on good?), and which combinations are good everywhere.
+   calibration  good when on 36/36, good when off 10/36  -> sufficient, not necessary
+   no sting     good when on 26/36, good when off 20/36  -> not sufficient, not necessary
+   direction    good when on 26/36, good when off 20/36  -> not sufficient, not necessary
+   none                 good in 0/9 settings
+   dir                  good in 2/9 settings
+   nosting              good in 2/9 settings
+   nosting+dir          good in 6/9 settings
+   cal                  good in 9/9 settings
+   cal+dir              good in 9/9 settings
+   cal+nosting          good in 9/9 settings
+   cal+nosting+dir      good in 9/9 settings
+
+W4. Taking calibration apart: calibrated to present liking only ('now': no lag, bias or
+   sensitization, no growth) vs to eventual liking, with and without direction. pi = 0.5 and 1,
+   other = present (myopic); feed habitat. Then fallible beliefs: 2 of 4 candidates duds (believed
+   to grow, never do), believed growth off by a lognormal factor (sd 1).
+  true beliefs: reference (liking + anticipation) late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 0.00 -> 0.00 | cand  95% feed   0%
+   pi=0.5 none                   late +0.443 sting 0.136 net +0.171 LIKED 0.00 | liking growth +0.000, wanting intensity 1.56 -> 1.35 | cand   0% feed  28%
+   pi=0.5 dir                    late +1.215 sting 0.044 net +1.127 LIKED 4.00 | liking growth +1.671, wanting intensity 1.71 -> 0.96 | cand  86% feed   0%
+   pi=0.5 cal(now)               late +0.526 sting 0.000 net +0.526 LIKED 0.00 | liking growth +0.000, wanting intensity 0.76 -> 0.53 | cand   0% feed   9%
+   pi=0.5 cal(now)+dir           late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.73 -> 1.20 | cand  95% feed   0%
+   pi=0.5 cal                    late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.73 -> 1.20 | cand  95% feed   0%
+   pi=0.5 cal+dir                late +1.281 sting 0.000 net +1.281 LIKED 4.00 | liking growth +1.679, wanting intensity 2.65 -> 1.28 | cand  96% feed   0%
+   pi=1.0 none                   late +0.000 sting 0.000 net +0.000 LIKED 0.00 | liking growth +0.000, wanting intensity 2.76 -> 2.88 | cand   0% feed 100%
+   pi=1.0 dir                    late +0.022 sting 0.000 net +0.022 LIKED 2.40 | liking growth +0.773, wanting intensity 2.34 -> 2.80 | cand   0% feed  95%
+   pi=1.0 cal(now)               late +0.526 sting 0.000 net +0.526 LIKED 0.00 | liking growth +0.000, wanting intensity 0.76 -> 0.53 | cand   0% feed   9%
+   pi=1.0 cal(now)+dir           late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.67 -> 1.20 | cand  95% feed   0%
+   pi=1.0 cal                    late +1.197 sting 0.000 net +1.197 LIKED 3.60 | liking growth +1.417, wanting intensity 1.67 -> 1.20 | cand  95% feed   0%
+   pi=1.0 cal+dir                late +1.281 sting 0.000 net +1.281 LIKED 4.00 | liking growth +1.678, wanting intensity 2.30 -> 1.28 | cand  96% feed   0%
+  2 duds, belief sd 1: reference (liking + anticipation) late +0.802 sting 0.000 net +0.802 LIKED 1.60 | liking growth +0.494, wanting intensity 0.00 -> 0.00 | cand  63% feed   2%
+   pi=0.5 none                   late +0.443 sting 0.136 net +0.171 LIKED 0.00 | liking growth +0.000, wanting intensity 1.56 -> 1.35 | cand   0% feed  28%
+   pi=0.5 dir                    late +0.720 sting 0.112 net +0.496 LIKED 1.40 | liking growth +0.501, wanting intensity 2.35 -> 1.16 | cand  46% feed  10%
+   pi=0.5 cal(now)               late +0.526 sting 0.000 net +0.526 LIKED 0.00 | liking growth +0.000, wanting intensity 0.76 -> 0.53 | cand   0% feed   9%
+   pi=0.5 cal(now)+dir           late +0.803 sting 0.000 net +0.803 LIKED 1.60 | liking growth +0.494, wanting intensity 1.98 -> 0.80 | cand  63% feed   2%
+   pi=0.5 cal                    late +0.871 sting 0.000 net +0.871 LIKED 2.00 | liking growth +0.656, wanting intensity 1.43 -> 0.87 | cand  75% feed   1%
+   pi=0.5 cal+dir                late +0.871 sting 0.000 net +0.871 LIKED 2.00 | liking growth +0.656, wanting intensity 2.57 -> 0.87 | cand  75% feed   1%
+   pi=1.0 none                   late +0.000 sting 0.000 net +0.000 LIKED 0.00 | liking growth +0.000, wanting intensity 2.76 -> 2.88 | cand   0% feed 100%
+   pi=1.0 dir                    late +0.022 sting 0.000 net +0.022 LIKED 0.80 | liking growth +0.349, wanting intensity 2.71 -> 2.80 | cand   0% feed  95%
+   pi=1.0 cal(now)               late +0.526 sting 0.000 net +0.526 LIKED 0.00 | liking growth +0.000, wanting intensity 0.76 -> 0.53 | cand   0% feed   9%
+   pi=1.0 cal(now)+dir           late +0.802 sting 0.000 net +0.802 LIKED 1.60 | liking growth +0.494, wanting intensity 1.60 -> 0.80 | cand  63% feed   2%
+   pi=1.0 cal                    late +0.871 sting 0.000 net +0.871 LIKED 2.00 | liking growth +0.656, wanting intensity 1.36 -> 0.87 | cand  75% feed   1%
+   pi=1.0 cal+dir                late +0.871 sting 0.000 net +0.871 LIKED 2.00 | liking growth +0.657, wanting intensity 2.05 -> 0.87 | cand  75% feed   1%
+
+W5. Robustness: invented parameters redrawn log-uniformly within 3x (hx_stats.sweep), 20 worlds,
+   4 seeds each. Redrawn: H, EMA, SW, N_TRY, GAP, SG, A_FEED, PI, SAL, SENS, ETA, WDECAY, FAM_L0, FAM_K, CAND_K, CAND_L0, RHO, EPS, HZ, SAL_FAM, SAL_CAND, SENS_SRC, TAU. Effects are differences in net
+   (or LIKED) between the two named wantings on the same seeds.
+   calibration raises net, pi=1 (feed)                                            median +0.987, middle half +0.845 to +1.211, holds (>0) in 100% of 20 worlds, ties 0%
+   calibration raises net, pi=0.5, present (default)                              median +0.668, middle half +0.424 to +0.969, holds (>0) in 100% of 20 worlds, ties 0%
+   calibrated wanting at pi=1 within 0.05 of reference (feed)                     median +0.050, middle half +0.050 to +0.050, holds (>0) in 100% of 20 worlds, ties 0%
+   direction raises net, uncalibrated, pi=0.5, present (feed)                     median +0.260, middle half +0.000 to +0.574, holds (>0) in 60% of 20 worlds, ties 35%
+   direction raises LIKED, uncalibrated, pi=0.5, present (feed)                   median +2.625, middle half +1.062 to +3.625, holds (>0) in 90% of 20 worlds, ties 10%
+   direction raises net, uncalibrated, pi=1 (feed)                                median +0.000, middle half +0.000 to +0.000, holds (>0) in 25% of 20 worlds, ties 60%
+   no sting raises net, uncalibrated, pi=0.5 (feed)                               median +0.681, middle half +0.230 to +1.543, holds (>0) in 100% of 20 worlds, ties 0%
+   direction without calibration reaches the reference, pi=0.5, present (feed)    median -0.227, middle half -0.502 to +0.025, holds (>0) in 35% of 20 worlds, ties 0%
+   flat wanting (signal mix pi=0.25) raises net (feed)                            median +0.104, middle half -0.001 to +0.468, holds (>0) in 70% of 20 worlds, ties 0%
+   liking grows under the reference chooser (late - early, feed)                  median +1.079, middle half +0.904 to +1.311, holds (>0) in 95% of 20 worlds, ties 5%
+   repo urge's intensity rises as liking grows, pi=0 (feed)                       median -0.241, middle half -0.416 to -0.051, holds (>0) in 10% of 20 worlds, ties 0%
+   calibration to now plus direction within 0.05 of reference, pi=1 (feed)        median +0.050, middle half +0.050 to +0.050, holds (>0) in 100% of 20 worlds, ties 0%

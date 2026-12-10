@@ -25,6 +25,12 @@ remembers, and its memory fades.
                  BIAS < 0 rosy retrospection.
           stale  the estimate is the value experienced at the last use (credits no recovery);
                  a log review resets it to the best liking the log recorded.
+          peakend  (hx_anticipation.py) remembered value of the last episode (a run of consecutive
+                 uses of one source): (peak + end) / 2 of its felt values (Kahneman et al. 1993;
+                 Alaybek et al. 2022). Credits no recovery; a log review does not change it. The
+                 source in use is valued at its last felt value, as in 'stale'; memory covers the rest.
+          epmean (hx_anticipation.py) the mean felt value of the last episode: the duration-weighted
+                 comparison for peakend.
   (3) Recall cues: a liking log. Every LOG_GAP slots the forager reviews its log; every entry
       comes back to mind (and, in the value modes, its estimate is refreshed). LOG scope
           liked  an entry is written when a source is first experienced above LIKE_T, so a
@@ -140,6 +146,9 @@ def run(policy, forager="poor", F=None, s=0.0, seed=0, value="true", cap_decay=0
     logged = np.zeros(n, bool)
     logval = np.full(n, -np.inf)                   # best experienced value seen (what the log says)
     lastv = np.zeros(n)                            # value at last use ('stale' mode)
+    ep_pk, ep_sum, ep_n = np.zeros(n), np.zeros(n), np.zeros(n)   # last episode ('peakend', 'epmean')
+    mem_pe, mem_em = np.zeros(n), np.zeros(n)
+    trace_i, trace_v, trace_due = np.zeros(H, int), np.zeros(H), np.zeros(H, bool)
     late_use = np.zeros(n, int)
     T3 = H - H // 3
     use3 = np.zeros(n, int)
@@ -158,6 +167,11 @@ def run(policy, forager="poor", F=None, s=0.0, seed=0, value="true", cap_decay=0
             return predict()
         if value == "stale":
             return lastv.copy()
+        if value in ("peakend", "epmean"):
+            est = (mem_pe if value == "peakend" else mem_em).copy()
+            if cur >= 0:
+                est[cur] = lastv[cur]                  # the source in use is felt, not remembered
+            return est
         tau = t - np.maximum(last, lastcue)
         mi = M / (1 + P["STAB"] * S)
         return predict() - P["BIAS"] * (1 - np.exp(-mi * tau))   # 'fade'
@@ -192,6 +206,7 @@ def run(policy, forager="poor", F=None, s=0.0, seed=0, value="true", cap_decay=0
             due = np.where(trial_open & avail & (t - last >= gap))[0]
             if len(due):
                 i = due[np.argmin(last[due])]
+                trace_due[t] = True
             else:
                 ok = avail
                 if pred[cur] >= E:
@@ -215,6 +230,11 @@ def run(policy, forager="poor", F=None, s=0.0, seed=0, value="true", cap_decay=0
         known[i] = True
         vf = v + (P["SW"] if (i != cur and not isfeed[i]) else 0.0)   # felt liking, before travel
         logval[i] = max(logval[i], vf)
+        if i != cur:                               # a new episode starts
+            ep_pk[i], ep_sum[i], ep_n[i] = vf, 0.0, 0.0
+        ep_pk[i] = max(ep_pk[i], vf); ep_sum[i] += vf; ep_n[i] += 1
+        mem_pe[i], mem_em[i] = 0.5 * (ep_pk[i] + vf), ep_sum[i] / ep_n[i]
+        trace_i[t], trace_v[t] = i, vf
         if vf > P["LIKE_T"] and not isfeed[i]:
             logged[i] = True
         if trial_open[i] and tries[i] >= ntry:
@@ -261,7 +281,8 @@ def run(policy, forager="poor", F=None, s=0.0, seed=0, value="true", cap_decay=0
                fresh_liked=int((cand & (fresh > 0)).sum()),
                known=float(np.mean(known_t)), forgets=forgets, cues=ncues / H, cost=cue_cost / H)
     if full:
-        out.update(mean3=mean3, use3=use3, fresh=fresh)
+        out.update(mean3=mean3, use3=use3, fresh=fresh, trace_i=trace_i, trace_v=trace_v, trace_due=trace_due,
+                   vals=vals, cand=cand, n=n)
     return out
 
 

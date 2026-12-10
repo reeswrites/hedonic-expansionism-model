@@ -82,4 +82,7 @@ run hx_bar.py "revision" "_revision"   # capped bar and company-raised tau (~4 m
 # Seventh round: medium (shared-feature satiation vs a shared attention resource; ~10 min on 2 free
 # cores, mostly the 30-world robustness check; HX_SEEDS, HX_WORLDS, HX_PROCS as above).
 run hx_medium.py
+# Eighth round: wanting's properties (~3 min of CPU) and anticipation and remembered value (~5 min of CPU).
+run hx_wanting.py
+run hx_anticipation.py
 echo done
