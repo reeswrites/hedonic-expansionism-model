@@ -149,7 +149,7 @@ g = lambda S: np.exp(-P["GS"] * S)        # distress numbs liking; p(S) = g(S) b
 #                  "0" (a practice with no effect). expand=False keeps X but drops entry/upkeep; reset=True
 #                  speeds every recovery clock by (1 + RESET X); pjoy sets a practice slot's felt value
 #                  (None: hx_combined's own practice yield) (hx_search_inner a/b/b3).
-# EXTENSION POINTS for modules still on branches: add the switch to the docs above, its parameters to
+# EXTENSION POINTS for further modules: add the switch to the docs above, its parameters to
 # PM, its per-use effect in _use_module(), its per-period effect in _period_module(), and any change
 # to what a candidate is worth in _cand_base(); keep every effect behind `if cfg.get(<switch>)`.
 PM = dict(
