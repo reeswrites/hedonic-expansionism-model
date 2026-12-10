@@ -85,4 +85,7 @@ run hx_medium.py
 # Eighth round: wanting's properties (~3 min of CPU) and anticipation and remembered value (~5 min of CPU).
 run hx_wanting.py
 run hx_anticipation.py
+# Ninth round: body state (~2 min) and fixed sizes (~1 min): attention slots and two kinds of suffering.
+run hx_body_state.py
+run hx_sizes.py
 echo done

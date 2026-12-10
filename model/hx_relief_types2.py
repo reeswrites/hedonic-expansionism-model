@@ -30,13 +30,14 @@ def best(S0, mu, reb, d, clean_ok=True, numb_ok=True):
         out.append((V, sn, th, k))
     return max(out)
 
-for d in [0.0, 0.03]:
-    print(f"=== natural fading d={d}, S0=8")
-    print(f"{'mu':>5} {'reb':>4} | {'best':>7} numb>S clean>S #numb | {'clean only':>10} {'numb only':>9} {'nothing':>8}")
-    for mu, reb in [(0,0),(0.05,0),(0.15,0),(0.3,0),(0,0.3),(0.15,0.3),(0.3,1.0)]:
-        V, sn, th, k = best(8, mu, reb, d)
-        Vc = best(8, mu, reb, d, numb_ok=False)[0]
-        Vn = best(8, mu, reb, d, clean_ok=False)
-        V0 = sim(8, 99, 99, mu, reb, d)[0]
-        print(f"{mu:>5} {reb:>4} | {V:7.1f} {sn:>6} {th:>6} {k:>4} | {Vc:10.1f} {Vn[0]:9.1f} {V0:8.1f}")
-    print()
+if __name__ == "__main__":
+    for d in [0.0, 0.03]:
+        print(f"=== natural fading d={d}, S0=8")
+        print(f"{'mu':>5} {'reb':>4} | {'best':>7} numb>S clean>S #numb | {'clean only':>10} {'numb only':>9} {'nothing':>8}")
+        for mu, reb in [(0,0),(0.05,0),(0.15,0),(0.3,0),(0,0.3),(0.15,0.3),(0.3,1.0)]:
+            V, sn, th, k = best(8, mu, reb, d)
+            Vc = best(8, mu, reb, d, numb_ok=False)[0]
+            Vn = best(8, mu, reb, d, clean_ok=False)
+            V0 = sim(8, 99, 99, mu, reb, d)[0]
+            print(f"{mu:>5} {reb:>4} | {V:7.1f} {sn:>6} {th:>6} {k:>4} | {Vc:10.1f} {Vn[0]:9.1f} {V0:8.1f}")
+        print()

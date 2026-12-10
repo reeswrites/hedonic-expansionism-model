@@ -37,21 +37,31 @@ def coarse(ell, D, r):
     n = min(n, len(ell))
     return np.array([c.mean() for c in np.array_split(ell, n)])
 
-def run(r, e, seed, days=40):
+def slots(A_, k, rng):
+    """Attention slots this hour: the module constant A, a fixed int, or a callable (k, rng) -> int,
+    where k is the waking-hour index within the day (hook for hx_sizes.py; default unchanged)."""
+    if A_ is None:
+        return A
+    return max(1, int(A_(k, rng))) if callable(A_) else int(A_)
+
+def run(r, e, seed, days=40, A_=None):
     rng = np.random.default_rng(seed)
+    arng = np.random.default_rng(seed + 7919)   # separate stream, so a random A leaves the world unchanged
     world = make_world(rng)
     feats = {name: coarse(world[name], D, r) for name, D, _, _ in ACTIVITIES}
     fresh = {k: np.ones(len(v)) for k, v in feats.items()}
     log = []
     for _ in range(days):
+        k = 0
         for name, D, _, hours in ACTIVITIES:
             ell, h = feats[name], fresh[name]
             for _ in range(hours):
+                a_ = slots(A_, k, arng); k += 1
                 intrude = np.where(ell < -TAU)[0]
-                intrude = intrude[np.argsort(ell[intrude])][:A]
-                slots = A - len(intrude)
+                intrude = intrude[np.argsort(ell[intrude])][:a_]
+                free = a_ - len(intrude)
                 liked = np.where(ell > 0)[0]
-                pick = liked[np.argsort(-(ell[liked] * h[liked]))][:slots]
+                pick = liked[np.argsort(-(ell[liked] * h[liked]))][:free]
                 pos = (ell[pick] * h[pick]).sum()
                 neg = -ell[intrude].sum()
                 v = CAP * np.tanh(pos / CAP) - (1 - e) * CAP * np.tanh(neg / CAP)
