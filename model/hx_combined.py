@@ -30,6 +30,12 @@ Opt-in, off by default (hx_anticipation.py): savoring and dread (savor = L, drea
   scheduled every k periods (cfg sched) is anticipated in each of the min(k, L) periods before it,
   ANT * cached value per period, negative values (dread) weighted by dread; replaces the same-period
   ANT credit for planned uses, which unscheduled plans (relief, social, numbing habit) then lose.
+Opt-in, off by default (hx_equanimity_skill.py): equanimity as a costly skill (esk = dict): a practice
+  policy takes one slot per practiced period (worth `value`, default 0), trains its own capacity
+  XE += gain*g(S)*c*(cap-XE) (st["XE"], separate from the inner-work module's st["X"]), which decays by
+  `decay` per unpracticed period; XE is aimed at calm (it IS e), expansion (acquired taste's initial
+  dislike x (1-0.5XE); learning on skill, sensitizing, acquired x (1+0.5XE)) or needing less (reference
+  points x (1-0.5XE) where shortfalls are scored), or nothing (aim none: the time cost alone).
 Felt yield of a use = g(S) * capacity * dull * attention(arousal, S, e) * base + competence.
   dull = 1 - K0*x*(1-cr) (categorizing load from expertise x) dulls positives AND felt suffering.
   attention = engagement(a) * (1+0.3a) / (1 + CAPT*S*(1-e)*(1+a))   (capture, inverted U)
@@ -262,7 +268,8 @@ def base_yield(s, st):
     if k == "acquired":
         if s.get("cand"):
             return _cand_base(s, st)
-        return s["l"] + P["ACQ_A"] * (1 - np.exp(-s["F"] / P["ACQ_SIG"])) * s["ha"] * s["ma"]
+        l = s["l"] * (1 - 0.5 * st["xp"]) if st.get("xp") and s["l"] < 0 else s["l"]   # opt-in esk, aim expand
+        return l + P["ACQ_A"] * (1 - np.exp(-s["F"] / P["ACQ_SIG"])) * s["ha"] * s["ma"]
     if k == "practice":
         return s["l"]
     nov = 1.0 if k == "feed" else 0.7 + 0.6 * s["m"]
@@ -596,6 +603,10 @@ def run(cfg, seed=0):
     for s in W:
         if s["kind"] == "skill":
             s["l_base"] = s["l"]
+    esk = cfg.get("esk")                                 # opt-in: equanimity as a costly skill
+    if esk:
+        st.update(XE=0.0, xp=0.0, xl=0.0)
+        log_x, log_p = np.zeros(T), np.zeros(T, bool)
     R = {k: 0.0 for k in P["PHI"]}
     carry, pend, build, pi = 0.0, 0.0, 0.0, cfg.get("pi", 0.0)
     rho_al, motf = cfg.get("rho_al", P["RHO_AL"]), cfg.get("motf", P["MOTF"])
@@ -623,10 +634,12 @@ def run(cfg, seed=0):
         if cfg.get("probe_at") == t:
             log["probe"] = {s["name"]: felt(s, st, False) for s in W if s.get("name")}
         nsrch = _search_slots(t, W, st, cfg, mrng) if cfg.get("discover") is not None else 0
-        planned = plan(t, W, st, cfg)[:SL - nsrch]
+        prac = bool(esk) and bool(esk["policy"](t, st))  # opt-in esk: a practice slot comes out of this period's uses
+        nsl = SL - nsrch - prac
+        planned = plan(t, W, st, cfg)[:nsl]
         chosen = list(planned)
         ban = set(cfg.get("ban", ())) | {"material", "practice"}
-        while len(chosen) < SL - nsrch:
+        while len(chosen) < nsl:
             pool = [s for s in W if s["kind"] not in ban and all(s is not c for c in chosen)
                     and not (s["kind"] == "acquired" and not s.get("cand")
                              and (s["quit"] or (s["n"] < P["ACQ_N"] and cfg.get("ant") is None)))
@@ -667,14 +680,17 @@ def run(cfg, seed=0):
                 v += y; st["S"] -= P["RHO_N"] * st["S"]; st["c"] *= 1 - P["MU"]
                 pend += P["REB"] * (1 + build); build += P["BUILD"]
             else:
-                v += y - R[k] if y >= R[k] else P["LOSS"] * (y - R[k])
+                Rk = R[k] * (1 - 0.5 * st["xl"]) if esk else R[k]   # opt-in esk, aim less: need less
+                v += y - Rk if y >= Rk else P["LOSS"] * (y - Rk)
                 R[k] += P["K_REF"] * (P["PHI"][k] * y + rc * s["w"] - R[k])
                 pos += max(y, 0)
                 if y > 0 and not bg:                     # savoring relieves (undoing effect)
                     st["S"] -= min(0.5, P["RHO_P"] * y) * st["S"]
             s["v"] += P["ETA"] * (y - s["v"]); s["w"] += P["SENS"].get(k, P["SENS0"]) * cfg.get("sens_on", 1)
             learn = g(st["S"]) * st["c"]
-            drop = min(0.95, P["ALPHA"].get(k, 0.0) * (0.6 if bg else 1.0))
+            if esk and k in ("skill", "sensitizing", "acquired"):
+                learn *= 1 + 0.5 * st["xp"]              # opt-in esk, aim expand: learning sticks faster
+            drop =min(0.95, P["ALPHA"].get(k, 0.0) * (0.6 if bg else 1.0))
             s["ov"] = 6 if s["h"] < 0.2 else s["ov"]
             s["h"] -= drop * s["h"]; s["mot"] -= min(0.95, motf * drop) * s["mot"]
             if s["prof"] is not None:
@@ -718,11 +734,14 @@ def run(cfg, seed=0):
         mat = sum(s["l"] * (0.7 + 0.6 * s["m"]) * rng.uniform(0.9, 1.1) for s in W if s["kind"] == "material")
         if mat:
             y = mat * g(st["S"]) * st["dull"]
-            v += y - R["material"] if y >= R["material"] else P["LOSS"] * (y - R["material"])
+            Rm = R["material"] * (1 - 0.5 * st["xl"]) if esk else R["material"]
+            v += y - Rm if y >= Rm else P["LOSS"] * (y - Rm)
             R["material"] += P["K_REF"] * (P["PHI"]["material"] * y - R["material"]); pos += y
         for k in R:
             if all(c["kind"] != k for c in chosen) and k != "material":
                 R[k] -= 0.5 * P["K_REF"] * R[k]          # deprivation lowers the reference
+        if esk and prac:
+            v += esk.get("value", 0.0)                   # felt value of the practice slot itself
         keep = 0.6 * (1 - st["a"]) + 0.2 * st["a"]
         Sfelt = st["S"] * (1 - st["e"]) * st["dull"] * (1 + 0.3 * st["a"])
         V[t] = v + carry + 0.2 * (1 - abs(st["a"] - 0.5)) - P["LAM"] * (Sfelt + tau * unmet)
@@ -735,6 +754,22 @@ def run(cfg, seed=0):
                     st["pslow"] += PM["P_SLOW"] * (y - st["pslow"])
         log["pl"][t] = v + carry; log["su"][t] = Sfelt + tau * unmet; log["tens"][t] = tau * unmet
         carry = keep * 0.5 * pos
+        if esk:                                          # train the capacity, or let it fade
+            if prac:
+                lr = g(st["S"]) * st["c"] if esk.get("block", True) else 1.0
+                st["XE"] += esk.get("gain", 0.02) * lr * (esk.get("cap", 0.9) - st["XE"])
+            else:
+                st["XE"] -= esk.get("decay", 0.005) * st["XE"]
+            aim = esk.get("aim", "calm")
+            if aim == "calm":
+                st["e"] = st["XE"]
+            elif aim == "expand":
+                st["xp"] = st["XE"]
+            elif aim == "less":
+                st["xl"] = st["XE"]
+            elif aim != "none":                          # "none": the practice does nothing (time cost only)
+                raise ValueError(aim)
+            log_x[t], log_p[t] = st["XE"], prac
         # relationship loss: convex grief in the share of (recent) time the person carried
         for s in W:
             if s["kind"] == "social":
@@ -774,6 +809,8 @@ def run(cfg, seed=0):
     log["W"], log["st"] = W, st
     if cfg.get("cands"):
         log.update(liked=liked(W, st), liked_all=liked(W, st, False), looks=st["looks"], curve=curve)
+    if esk:
+        log["X"], log["prac"] = log_x, log_p
     return V, log
 
 

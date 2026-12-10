@@ -88,4 +88,6 @@ run hx_anticipation.py
 # Ninth round: body state (~2 min) and fixed sizes (~1 min): attention slots and two kinds of suffering.
 run hx_body_state.py
 run hx_sizes.py
+# Tenth round: equanimity as a costly skill (~25 min on 2 cores; HX_SEEDS, HX_FSEEDS, HX_PROCS shrink it).
+run hx_equanimity_skill.py
 echo done
