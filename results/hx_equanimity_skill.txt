@@ -1,0 +1,200 @@
+Equanimity as a costly skill: when does paying to build calm pay back, and do the findings that
+compared levels of e as if free survive?
+Calibrated time course: GAIN 0.02, DECAY 0.005, CAP 0.9; practice slot worth 0.0; one period = one day (invented); base world: liking-driven, one acquired taste every 3rd day.
+
+A. PAYBACK BY POLICY AND STARTING DISTRESS (aim calm; calibrated GAIN 0.02, DECAY 0.005; 8 seeds, 720 periods)
+   gain = paired mean V gain over no practice in the window; payback = first period after which the cumulative gain stays positive
+  [ordinary] no practice: V 2.405, periods below 0 2%
+   policy                           share   X@100 X@300 X@end   gain t<100      t<300        t<end     last 240   payback  dips | time cost alone t<end
+   daily                             33%   0.75  0.90  0.90  -0.546±0.041 -0.434±0.015 -0.447±0.024 -0.501±0.025    >720    0% | -0.788±0.009
+   every 3rd day                     11%   0.36  0.55  0.59  -0.185±0.026 -0.085±0.014 -0.058±0.014 -0.065±0.022    >720    1% | -0.265±0.009
+   every 6th day                      6%   0.20  0.34  0.38  -0.089±0.026 -0.024±0.010 -0.011±0.011 -0.026±0.021    >720    1% | -0.136±0.011
+   8-week course, then stop           3%   0.46  0.17  0.02  -0.258±0.039 +0.008±0.011 +0.016±0.010 -0.003±0.020     279    1% | -0.068±0.003
+   8-week course, then every 6th      8%   0.52  0.41  0.39  -0.298±0.037 -0.040±0.015 -0.014±0.015 -0.028±0.024    >720    1% | -0.194±0.010
+   until X>=0.5, then every 6th      10%   0.50  0.50  0.50  -0.279±0.034 -0.056±0.012 -0.024±0.011 -0.035±0.025    >720    1% | -0.245±0.012
+   only when distressed (S>1.5)       1%   0.02  0.04  0.04  -0.029±0.013 -0.018±0.006 -0.020±0.002 -0.023±0.011    >720    2% | -0.034±0.004
+  [elevated] no practice: V 1.855, periods below 0 3%
+   policy                           share   X@100 X@300 X@end   gain t<100      t<300        t<end     last 240   payback  dips | time cost alone t<end
+   daily                             33%   0.74  0.89  0.90  -0.404±0.028 -0.242±0.012 -0.174±0.026 -0.114±0.034    >720    1% | -0.875±0.017
+   every 3rd day                     11%   0.35  0.53  0.57  -0.104±0.009 +0.047±0.018 +0.130±0.026 +0.168±0.049     217    1% | -0.255±0.026
+   every 6th day                      6%   0.19  0.32  0.37  -0.043±0.010 +0.022±0.012 +0.099±0.026 +0.191±0.054     201    2% | -0.125±0.022
+   8-week course, then stop           3%   0.44  0.16  0.02  -0.141±0.023 +0.100±0.013 +0.052±0.024 -0.017±0.049     152    2% | -0.078±0.022
+   8-week course, then every 6th      8%   0.50  0.40  0.37  -0.180±0.022 +0.074±0.018 +0.154±0.015 +0.225±0.038     195    1% | -0.167±0.012
+   until X>=0.5, then every 6th      10%   0.50  0.50  0.50  -0.173±0.019 +0.059±0.018 +0.150±0.015 +0.222±0.031     207    1% | -0.226±0.017
+   only when distressed (S>1.5)       1%   0.03  0.07  0.07  -0.026±0.012 -0.019±0.007 +0.002±0.005 +0.020±0.006     706    4% | -0.035±0.007
+  [chronic] no practice: V 0.766, periods below 0 10%
+   policy                           share   X@100 X@300 X@end   gain t<100      t<300        t<end     last 240   payback  dips | time cost alone t<end
+   daily                             33%   0.70  0.89  0.90  -0.212±0.039 +0.067±0.047 +0.257±0.053 +0.423±0.080     238    4% | -1.115±0.047
+   every 3rd day                     11%   0.31  0.50  0.54  -0.087±0.020 +0.128±0.027 +0.211±0.048 +0.255±0.076     163    6% | -0.451±0.054
+   every 6th day                      6%   0.17  0.30  0.34  -0.010±0.011 +0.135±0.033 +0.221±0.059 +0.278±0.108     115    7% | -0.173±0.064
+   8-week course, then stop           3%   0.41  0.15  0.02  -0.014±0.024 +0.210±0.033 +0.125±0.067 +0.010±0.108     103    9% | -0.105±0.068
+   8-week course, then every 6th      8%   0.47  0.37  0.34  -0.034±0.024 +0.253±0.031 +0.278±0.066 +0.246±0.117     111    7% | -0.288±0.074
+   until X>=0.5, then every 6th      12%   0.50  0.50  0.50  -0.068±0.030 +0.253±0.035 +0.278±0.047 +0.240±0.076     127    6% | -0.431±0.047
+   only when distressed (S>1.5)       4%   0.12  0.24  0.23  -0.082±0.023 -0.004±0.018 +0.052±0.029 +0.049±0.073     308   14% | -0.244±0.036
+  [acute, fading] no practice: V 2.354, periods below 0 2%
+   policy                           share   X@100 X@300 X@end   gain t<100      t<300        t<end     last 240   payback  dips | time cost alone t<end
+   daily                             33%   0.74  0.90  0.90  -0.491±0.023 -0.396±0.007 -0.417±0.017 -0.469±0.032    >720    1% | -0.774±0.011
+   every 3rd day                     11%   0.35  0.55  0.58  -0.074±0.010 -0.052±0.011 -0.030±0.012 -0.009±0.027    >720    1% | -0.267±0.009
+   every 6th day                      6%   0.19  0.33  0.38  -0.027±0.010 -0.029±0.010 -0.013±0.015 -0.017±0.026    >720    2% | -0.142±0.007
+   8-week course, then stop           3%   0.44  0.16  0.02  -0.222±0.016 +0.003±0.009 +0.015±0.010 +0.008±0.033     293    2% | -0.080±0.010
+   8-week course, then every 6th      8%   0.50  0.41  0.38  -0.251±0.017 -0.042±0.011 -0.014±0.010 -0.023±0.023    >720    2% | -0.183±0.007
+   until X>=0.5, then every 6th      10%   0.50  0.50  0.50  -0.244±0.017 -0.067±0.012 -0.038±0.016 -0.037±0.026    >720    2% | -0.250±0.006
+   only when distressed (S>1.5)       1%   0.05  0.05  0.05  -0.084±0.014 -0.031±0.008 -0.019±0.007 -0.011±0.017    >720    3% | -0.028±0.009
+
+B. SENSITIVITY TO THE CALIBRATION (aim calm): payback period / gain over 720 periods
+  [ordinary]  rows: DECAY; columns: GAIN 0.01 / 0.02 / 0.04
+   every 3rd day
+     decay 0.002   >720 -0.091    >720 -0.024     221 +0.031
+     decay 0.005   >720 -0.125    >720 -0.058    >720 -0.004
+     decay 0.01    >720 -0.160    >720 -0.100    >720 -0.044
+     decay 0.02    >720 -0.201    >720 -0.153    >720 -0.087
+   8-week course, then every 6th
+     decay 0.002   >720 -0.032     307 +0.051     194 +0.113
+     decay 0.005   >720 -0.074    >720 -0.014     217 +0.045
+     decay 0.01    >720 -0.110    >720 -0.063    >720 -0.008
+     decay 0.02    >720 -0.140    >720 -0.107    >720 -0.058
+   distress does not block learning (block=False), calibrated rates: every 3rd day: >720 -0.053  8-week course, then every 6th: >720 -0.010  only when distressed (S>1.5): >720 -0.009
+  [elevated]  rows: DECAY; columns: GAIN 0.01 / 0.02 / 0.04
+   every 3rd day
+     decay 0.002    392 +0.086     194 +0.212      76 +0.314
+     decay 0.005    577 +0.012     217 +0.130      82 +0.251
+     decay 0.01    >720 -0.063     343 +0.050     100 +0.170
+     decay 0.02    >720 -0.129    >720 -0.047     194 +0.067
+   8-week course, then every 6th
+     decay 0.002    344 +0.124     171 +0.268      97 +0.385
+     decay 0.005    527 +0.036     195 +0.154     100 +0.282
+     decay 0.01    >720 -0.038     367 +0.048     107 +0.173
+     decay 0.02    >720 -0.083    >720 -0.020     182 +0.065
+   distress does not block learning (block=False), calibrated rates: every 3rd day: 191 +0.158  8-week course, then every 6th: 160 +0.184  only when distressed (S>1.5): 382 +0.010
+  [chronic]  rows: DECAY; columns: GAIN 0.01 / 0.02 / 0.04
+   every 3rd day
+     decay 0.002    379 +0.114     145 +0.375      56 +0.583
+     decay 0.005   >720 -0.024     163 +0.211      58 +0.448
+     decay 0.01    >720 -0.155     215 +0.046      67 +0.281
+     decay 0.02    >720 -0.256    >720 -0.125      86 +0.083
+   8-week course, then every 6th
+     decay 0.002    220 +0.221     105 +0.481      57 +0.697
+     decay 0.005    269 +0.041     111 +0.278      57 +0.508
+     decay 0.01    >720 -0.047     135 +0.108      57 +0.317
+     decay 0.02    >720 -0.132    >720 -0.026      57 +0.133
+   distress does not block learning (block=False), calibrated rates: every 3rd day: 106 +0.309  8-week course, then every 6th: 79 +0.388  only when distressed (S>1.5): 151 +0.163
+  [acute, fading]  rows: DECAY; columns: GAIN 0.01 / 0.02 / 0.04
+   every 3rd day
+     decay 0.002   >720 -0.063     469 +0.020      88 +0.084
+     decay 0.005   >720 -0.108    >720 -0.030      97 +0.043
+     decay 0.01    >720 -0.150    >720 -0.085    >720 -0.008
+     decay 0.02    >720 -0.192    >720 -0.138    >720 -0.068
+   8-week course, then every 6th
+     decay 0.002   >720 -0.036     313 +0.039     177 +0.111
+     decay 0.005   >720 -0.074    >720 -0.014     214 +0.058
+     decay 0.01    >720 -0.131    >720 -0.069     667 +0.004
+     decay 0.02    >720 -0.158    >720 -0.110    >720 -0.064
+   distress does not block learning (block=False), calibrated rates: every 3rd day: >720 -0.018  8-week course, then every 6th: >720 -0.007  only when distressed (S>1.5): >720 -0.006
+
+C. FINDING 2 AS A POLICY: noticing more (concept release cr 0 -> 1, given free) at full expertise x=1, with calm bought by practice (720 periods)
+  [ordinary] noticing more with no calm practice: +1.848±0.019
+   every 3rd day                  noticing more with practice +1.768±0.031;  practice pays, noticing more: -0.110±0.026 (payback >720); noticing less: -0.031±0.007 (payback >720); interaction -0.080±0.023
+   8-week course, then every 6th  noticing more with practice +1.824±0.023;  practice pays, noticing more: -0.031±0.026 (payback >720); noticing less: -0.007±0.007 (payback >720); interaction -0.024±0.021
+   daily                          noticing more with practice +1.458±0.029;  practice pays, noticing more: -0.713±0.044 (payback >720); noticing less: -0.323±0.013 (payback >720); interaction -0.390±0.035
+  [chronic] noticing more with no calm practice: +0.572±0.060
+   every 3rd day                  noticing more with practice +1.143±0.084;  practice pays, noticing more: +0.709±0.080 (payback 124); noticing less: +0.137±0.038 (payback 208); interaction +0.571±0.070
+   8-week course, then every 6th  noticing more with practice +0.880±0.097;  practice pays, noticing more: +0.482±0.168 (payback 125); noticing less: +0.173±0.042 (payback 170); interaction +0.309±0.138
+   daily                          noticing more with practice +0.831±0.041;  practice pays, noticing more: +0.412±0.085 (payback 272); noticing less: +0.153±0.040 (payback 329); interaction +0.259±0.060
+
+D. FINDING 6 AS A POLICY: one acquired taste (spaced, every 3rd day) under distress; 300 periods.
+   'now' = exposures start at once; 'after 8 wk' = exposures held back 56 days. liked = still trying and rested liking > 0 at the end; V = mean over 300 periods
+  [ordinary]
+   now        none: liked  58% rested +0.53 V 2.380 | daily/calm: liked  50% rested +0.58 V 1.961 | daily/expand: liked  50% rested +0.71 V 1.651 | 8-week course, then every 6th/calm: liked  50% rested +0.49 V 2.324 | 8-week course, then every 6th/expand: liked  50% rested +0.57 V 2.165
+   after 8 wk none: liked  71% rested +0.73 V 2.364 | daily/calm: liked  42% rested +0.48 V 1.960 | daily/expand: liked  71% rested +0.93 V 1.671 | 8-week course, then every 6th/calm: liked  46% rested +0.43 V 2.331 | 8-week course, then every 6th/expand: liked  62% rested +0.70 V 2.186
+  [chronic]
+   now        none: liked  12% rested +0.06 V 0.825 | daily/calm: liked  42% rested +0.51 V 0.880 | daily/expand: liked  42% rested +0.65 V -0.289 | 8-week course, then every 6th/calm: liked  42% rested +0.42 V 1.057 | 8-week course, then every 6th/expand: liked  42% rested +0.50 V 0.513
+   after 8 wk none: liked  50% rested +0.53 V 0.831 | daily/calm: liked  29% rested +0.30 V 0.894 | daily/expand: liked  67% rested +1.00 V -0.278 | 8-week course, then every 6th/calm: liked  33% rested +0.28 V 1.076 | 8-week course, then every 6th/expand: liked  54% rested +0.64 V 0.520
+  [acute, fading]
+   now        none: liked   0% rested -0.43 V 2.255 | daily/calm: liked   0% rested -0.43 V 1.853 | daily/expand: liked   0% rested -0.20 V 1.509 | 8-week course, then every 6th/calm: liked   0% rested -0.43 V 2.202 | 8-week course, then every 6th/expand: liked   0% rested -0.32 V 2.042
+   after 8 wk none: liked  50% rested +0.46 V 2.260 | daily/calm: liked  54% rested +0.57 V 1.827 | daily/expand: liked  67% rested +0.87 V 1.545 | 8-week course, then every 6th/calm: liked  50% rested +0.48 V 2.205 | 8-week course, then every 6th/expand: liked  67% rested +0.76 V 2.059
+
+E. FINDING 9 AS A POLICY: arousal a with calm bought by practice (720 periods)
+  [ordinary]
+   a=0.2: no practice V 1.765 | every 3rd day: gain +0.010±0.010 payback 466 (V 1.776) | 8-week course, then every 6th: gain +0.020±0.010 payback 412 (V 1.785)
+   a=0.5: no practice V 2.405 | every 3rd day: gain -0.058±0.014 payback >720 (V 2.346) | 8-week course, then every 6th: gain -0.014±0.015 payback >720 (V 2.390)
+   a=0.8: no practice V 1.708 | every 3rd day: gain +0.023±0.014 payback 298 (V 1.731) | 8-week course, then every 6th: gain +0.031±0.017 payback 277 (V 1.739)
+   calm without practice (a=0.5) vs keyed-up with the better practice (a=0.8): +0.665±0.011
+  [chronic]
+   a=0.2: no practice V 0.400 | every 3rd day: gain +0.243±0.040 payback 170 (V 0.643) | 8-week course, then every 6th: gain +0.241±0.049 payback 157 (V 0.641)
+   a=0.5: no practice V 0.766 | every 3rd day: gain +0.211±0.048 payback 163 (V 0.977) | 8-week course, then every 6th: gain +0.278±0.066 payback 111 (V 1.044)
+   a=0.8: no practice V 0.148 | every 3rd day: gain +0.337±0.043 payback 142 (V 0.485) | 8-week course, then every 6th: gain +0.334±0.051 payback 119 (V 0.482)
+   calm without practice (a=0.5) vs keyed-up with the better practice (a=0.8): +0.281±0.039
+
+F. FINDING 23'S AIM IN THE COMBINED MODEL: the same practice aimed at calm, expansion or needing less (720 periods)
+   gain and payback vs no practice; dips = share of periods below 0; liked = acquired taste liked at the end (rested = its rested liking); 'over time cost' = gain over the same practice doing nothing (aim none)
+  [ordinary] none: V 2.405 dips 2% liked 75% rested +0.70
+   every 3rd day                  none    gain -0.265±0.009 payback  >720 | over time cost              | dips   3% liked  75% rested +0.76
+   every 3rd day                  calm    gain -0.058±0.014 payback  >720 | over time cost +0.207±0.012 | dips   1% liked  75% rested +0.76
+   every 3rd day                  expand  gain -0.244±0.008 payback  >720 | over time cost +0.021±0.005 | dips   3% liked  75% rested +0.81
+   every 3rd day                  less    gain -0.108±0.009 payback  >720 | over time cost +0.158±0.001 | dips   2% liked  75% rested +0.76
+   8-week course, then every 6th  none    gain -0.194±0.010 payback  >720 | over time cost              | dips   3% liked  62% rested +0.65
+   8-week course, then every 6th  calm    gain -0.014±0.015 payback  >720 | over time cost +0.179±0.010 | dips   1% liked  62% rested +0.65
+   8-week course, then every 6th  expand  gain -0.144±0.012 payback  >720 | over time cost +0.049±0.003 | dips   3% liked  62% rested +0.68
+   8-week course, then every 6th  less    gain -0.063±0.011 payback  >720 | over time cost +0.130±0.001 | dips   2% liked  62% rested +0.65
+   daily                          none    gain -0.788±0.009 payback  >720 | over time cost              | dips   5% liked  62% rested +0.64
+   daily                          calm    gain -0.447±0.024 payback  >720 | over time cost +0.341±0.023 | dips   0% liked  62% rested +0.64
+   daily                          expand  gain -0.722±0.010 payback  >720 | over time cost +0.067±0.006 | dips   5% liked  62% rested +0.78
+   daily                          less    gain -0.571±0.009 payback  >720 | over time cost +0.218±0.003 | dips   4% liked  62% rested +0.64
+  [elevated] none: V 1.855 dips 3% liked 38% rested +0.37
+   every 3rd day                  none    gain -0.255±0.026 payback  >720 | over time cost              | dips   5% liked  62% rested +0.64
+   every 3rd day                  calm    gain +0.130±0.026 payback   217 | over time cost +0.385±0.012 | dips   1% liked  62% rested +0.64
+   every 3rd day                  expand  gain -0.220±0.026 payback  >720 | over time cost +0.034±0.003 | dips   5% liked  62% rested +0.72
+   every 3rd day                  less    gain -0.118±0.027 payback  >720 | over time cost +0.137±0.002 | dips   4% liked  62% rested +0.64
+   8-week course, then every 6th  none    gain -0.167±0.012 payback  >720 | over time cost              | dips   5% liked  50% rested +0.53
+   8-week course, then every 6th  calm    gain +0.154±0.015 payback   195 | over time cost +0.321±0.012 | dips   1% liked  50% rested +0.52
+   8-week course, then every 6th  expand  gain -0.149±0.026 payback  >720 | over time cost +0.018±0.020 | dips   5% liked  50% rested +0.57
+   8-week course, then every 6th  less    gain -0.053±0.013 payback  >720 | over time cost +0.113±0.001 | dips   4% liked  50% rested +0.53
+   daily                          none    gain -0.875±0.017 payback  >720 | over time cost              | dips   9% liked  50% rested +0.55
+   daily                          calm    gain -0.174±0.026 payback  >720 | over time cost +0.700±0.019 | dips   1% liked  50% rested +0.53
+   daily                          expand  gain -0.818±0.017 payback  >720 | over time cost +0.056±0.007 | dips   9% liked  50% rested +0.70
+   daily                          less    gain -0.691±0.017 payback  >720 | over time cost +0.184±0.002 | dips   8% liked  50% rested +0.55
+  [chronic] none: V 0.766 dips 10% liked 12% rested +0.04
+   every 3rd day                  none    gain -0.451±0.054 payback  >720 | over time cost              | dips  19% liked  62% rested +0.63
+   every 3rd day                  calm    gain +0.211±0.048 payback   163 | over time cost +0.662±0.021 | dips   6% liked  62% rested +0.61
+   every 3rd day                  expand  gain -0.456±0.050 payback  >720 | over time cost -0.006±0.018 | dips  18% liked  62% rested +0.70
+   every 3rd day                  less    gain -0.357±0.054 payback  >720 | over time cost +0.094±0.001 | dips  16% liked  62% rested +0.63
+   8-week course, then every 6th  none    gain -0.288±0.074 payback  >720 | over time cost              | dips  17% liked  38% rested +0.38
+   8-week course, then every 6th  calm    gain +0.278±0.066 payback   111 | over time cost +0.565±0.021 | dips   7% liked  38% rested +0.37
+   8-week course, then every 6th  expand  gain -0.284±0.075 payback  >720 | over time cost +0.004±0.021 | dips  16% liked  38% rested +0.44
+   8-week course, then every 6th  less    gain -0.208±0.075 payback  >720 | over time cost +0.079±0.001 | dips  15% liked  38% rested +0.38
+   daily                          none    gain -1.115±0.047 payback  >720 | over time cost              | dips  81% liked  38% rested +0.55
+   daily                          calm    gain +0.257±0.053 payback   238 | over time cost +1.372±0.023 | dips   4% liked  38% rested +0.47
+   daily                          expand  gain -1.118±0.046 payback  >720 | over time cost -0.003±0.005 | dips  82% liked  38% rested +0.70
+   daily                          less    gain -0.981±0.048 payback  >720 | over time cost +0.134±0.003 | dips  54% liked  38% rested +0.55
+  [acute, fading] none: V 2.354 dips 2% liked 0% rested -0.43
+   every 3rd day                  none    gain -0.267±0.009 payback  >720 | over time cost              | dips   4% liked   0% rested -0.43
+   every 3rd day                  calm    gain -0.030±0.012 payback  >720 | over time cost +0.237±0.006 | dips   1% liked   0% rested -0.43
+   every 3rd day                  expand  gain -0.242±0.010 payback  >720 | over time cost +0.025±0.002 | dips   4% liked   0% rested -0.28
+   every 3rd day                  less    gain -0.111±0.009 payback  >720 | over time cost +0.156±0.001 | dips   3% liked   0% rested -0.43
+   8-week course, then every 6th  none    gain -0.183±0.007 payback  >720 | over time cost              | dips   4% liked   0% rested -0.43
+   8-week course, then every 6th  calm    gain -0.014±0.010 payback  >720 | over time cost +0.169±0.011 | dips   2% liked   0% rested -0.43
+   8-week course, then every 6th  expand  gain -0.137±0.007 payback  >720 | over time cost +0.046±0.004 | dips   3% liked   0% rested -0.33
+   8-week course, then every 6th  less    gain -0.057±0.007 payback  >720 | over time cost +0.126±0.001 | dips   3% liked   0% rested -0.43
+   daily                          none    gain -0.774±0.011 payback  >720 | over time cost              | dips   6% liked   0% rested -0.43
+   daily                          calm    gain -0.417±0.017 payback  >720 | over time cost +0.357±0.017 | dips   1% liked   0% rested -0.43
+   daily                          expand  gain -0.728±0.010 payback  >720 | over time cost +0.045±0.004 | dips   6% liked   0% rested -0.20
+   daily                          less    gain -0.566±0.012 payback  >720 | over time cost +0.208±0.002 | dips   5% liked   0% rested -0.43
+
+G. FINDING 23 IN ITS OWN FORAGER (hx_search_inner.py, default durability, 6 seeds, H=3000 slots): same total practice (10% of slots), spread differently
+   capacity decay per slot: 0.0005 (the repo's) and 0.0017 (the calibrated 0.005 per day at 3 slots a day). Forager capacity decays every slot, practised or not (its own form).
+  [decay 0.0005] none: LIKED 7.67 pleasure +1.318 dips 2.3%
+   general  even 10%                                 share 10.0% X end 0.66 | LIKED +3.17±0.48 | pleasure -0.104±0.026 | payback  >3000 | dips 1.9%
+   general  front-loaded (30% for the first third)   share 10.0% X end 0.31 | LIKED +1.67±0.56 | pleasure -0.056±0.026 | payback  >3000 | dips 1.7%
+   general  front 25% for a fifth, then 6.25%        share 10.0% X end 0.57 | LIKED +3.17±0.65 | pleasure -0.069±0.028 | payback  >3000 | dips 1.8%
+   aim      even 10%                                 share 10.0% X end 0.66 | LIKED -0.17±0.17 | pleasure +0.024±0.016 | payback    425 | dips 1.7%
+   aim      front-loaded (30% for the first third)   share 10.0% X end 0.31 | LIKED -0.33±0.21 | pleasure +0.079±0.015 | payback   1266 | dips 1.7%
+   aim      front 25% for a fifth, then 6.25%        share 10.0% X end 0.57 | LIKED -0.17±0.17 | pleasure +0.062±0.015 | payback    745 | dips 1.6%
+  [decay 0.0017] none: LIKED 7.67 pleasure +1.318 dips 2.3%
+   general  even 10%                                 share 10.0% X end 0.37 | LIKED +2.33±0.33 | pleasure -0.115±0.022 | payback  >3000 | dips 2.1%
+   general  front-loaded (30% for the first third)   share 10.0% X end 0.02 | LIKED +0.17±0.31 | pleasure -0.072±0.020 | payback  >3000 | dips 2.2%
+   general  front 25% for a fifth, then 6.25%        share 10.0% X end 0.27 | LIKED +1.50±0.22 | pleasure -0.087±0.021 | payback  >3000 | dips 2.1%
+   aim      even 10%                                 share 10.0% X end 0.37 | LIKED -0.17±0.17 | pleasure -0.035±0.016 | payback  >3000 | dips 1.9%
+   aim      front-loaded (30% for the first third)   share 10.0% X end 0.02 | LIKED -0.33±0.21 | pleasure -0.002±0.015 | payback  >3000 | dips 1.9%
+   aim      front 25% for a fifth, then 6.25%        share 10.0% X end 0.27 | LIKED -0.17±0.17 | pleasure -0.011±0.015 | payback  >3000 | dips 1.9%
+
+(runtime 521s on 2 processes)

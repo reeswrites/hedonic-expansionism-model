@@ -156,7 +156,7 @@ def world(seed, near=None):
 
 def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
         H=None, full=False, expand=True, reset=0.0, intr=0.0,
-        adapt=0.0, sq=None, exit=0.0, gate=None, floor=0.0, grow_esc=False, prompt=0, ntry=None):
+        adapt=0.0, sq=None, exit=0.0, gate=None, floor=0.0, grow_esc=False, prompt=0, ntry=None, qfn=None):
     """One life. pol: steady | schedule | pleasure | pleasure_mvt | growth. inner: None | general |
     domain | aim, practised a share q of slots. look: any | local | long | mixed (stretch).
     b3 (general only): expand=False switches off the entry and upkeep effects; reset multiplies the
@@ -165,7 +165,8 @@ def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
     status-quo premium for adopting (None: absolute cue rule); exit = felt cost of each trial slot; gate =
     None | "abs" | "rel" (search only when discontent); floor = search share the gate cannot switch off;
     grow_esc = add finding 22's growth dial on top of the gate; prompt = slots between external prompts;
-    ntry overrides N_TRY (1 = the leave rule)."""
+    ntry overrides N_TRY (1 = the leave rule).
+    qfn (opt-in, hx_equanimity_skill.py): practice share as a function of (slot, horizon), in place of q."""
     w = world(seed, near)
     K, l0b, patch = w["K"], w["l0"], w["patch"]
     n = len(K)
@@ -288,8 +289,9 @@ def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
         # ---- what this slot is spent on
         act = 0
         if not sample:
-            if inner and q > 0:
-                pdebt += q
+            qt = qfn(t, H) if qfn else q
+            if inner and qt > 0:
+                pdebt += qt
             if left:
                 sdebt += r
             if inner and pdebt >= 1:
@@ -391,7 +393,7 @@ def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
                level=c[-1] / max(half, 1) - 1, last=c[-1], X=X if inner != "domain" else Xp.max(), r=np.mean(rlog),
                home=float(np.mean(home_use[-len(home_use) // 3:])))
     if full:
-        out["curve"] = c
+        out["curve"], out["vals"] = c, vals
     return out
 
 
