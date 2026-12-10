@@ -27,6 +27,14 @@ acquired over spaced exposure) or raise a skill source's structure.
 import numpy as np
 
 T, SLOTS, ALPHA, REC, K_REF = 400, 2, 0.45, 0.35, 0.03
+DEFICIT_RATE, RELIEF_FRAME = 0.5, 0.8   # deficit regrowth per period; relief yield per unit deficit
+
+
+def relief_yield(D, frame=RELIEF_FRAME):
+    """Relief from meeting a deficit D (hunger, fatigue, stiffness): frame * D. Measured against the
+    deficit state, so exempt from the reference point. Reused by hx_body_state.py."""
+    return frame * D
+
 
 def make_sources(kind, rng):
     S = []
@@ -94,8 +102,8 @@ def run(kind="high_floor", phi=0.8, loss=2.0, expand=False, relief=False, threat
         # relief: deficit regenerates; one relief per period if available
         rel = 0.0
         if relief:
-            D += 0.5
-            rel = 0.8 * D * 1.0
+            D += DEFICIT_RATE
+            rel = relief_yield(D)
             D = 0.0
         exp_val = rel + gain(raw - R, loss)
         V += exp_val

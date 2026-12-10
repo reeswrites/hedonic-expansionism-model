@@ -18,8 +18,10 @@ pleasure change daily totals?
 import numpy as np
 import hx_model_v1 as m
 
-def run(a, e, r=3.0, ideal=0.5, seed=0, days=30, keep=None, eng_on=True):
+def run(a, e, r=3.0, ideal=0.5, seed=0, days=30, keep=None, eng_on=True, A_=None):
+    """A_: attention slots, None (m.A), an int, or a callable (k, rng) -> int (see m.slots)."""
     rng = np.random.default_rng(seed)
+    arng = np.random.default_rng(seed + 7919)
     world = m.make_world(rng)
     feats = {n: m.coarse(world[n], D, r) for n, D, _, _ in m.ACTIVITIES}
     fresh = {k: np.ones(len(v)) for k, v in feats.items()}
@@ -28,12 +30,14 @@ def run(a, e, r=3.0, ideal=0.5, seed=0, days=30, keep=None, eng_on=True):
     eng = (1 - 0.8 * (2 * a - 1) ** 2) if eng_on else 1.0
     carry, total, neg_hours, n = 0.0, 0.0, 0, 0
     for _ in range(days):
+        k = 0
         for name, D, _, hours in m.ACTIVITIES:
             for _ in range(hours):
+                a_ = m.slots(A_, k, arng); k += 1
                 ell, h = feats[name], fresh[name]
-                intr = np.where(ell < -tau)[0]; intr = intr[np.argsort(ell[intr])][:m.A]
+                intr = np.where(ell < -tau)[0]; intr = intr[np.argsort(ell[intr])][:a_]
                 liked = np.where(ell > 0)[0]
-                pick = liked[np.argsort(-(ell[liked] * h[liked]))][:m.A - len(intr)]
+                pick = liked[np.argsort(-(ell[liked] * h[liked]))][:a_ - len(intr)]
                 vals_pos = list(ell[pick] * h[pick]); vals_neg = list(-ell[intr])
                 # narrowing: whatever wins attention (largest magnitude) gets more weight
                 items = [(v, +1) for v in vals_pos] + [(v, -1) for v in vals_neg]
@@ -56,8 +60,8 @@ def run(a, e, r=3.0, ideal=0.5, seed=0, days=30, keep=None, eng_on=True):
                     fresh[k2][~used] += m.RHO * (1 - fresh[k2][~used])
     return total / n, neg_hours / n
 
-def avg(**kw):
-    r = np.array([run(seed=s, **kw) for s in range(20)])
+def avg(seeds=20, **kw):
+    r = np.array([run(seed=s, **kw) for s in range(seeds)])
     return r.mean(axis=0)
 
 if __name__ == "__main__":
