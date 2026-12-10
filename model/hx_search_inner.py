@@ -64,6 +64,19 @@ on general practice, each usable alone; the expansion effects (entry, upkeep) ca
             model's existing satiation/adaptation recovery) are multiplied by (1 + RESET X), so liked
             sources feel fresh sooner. No change to entry or upkeep.
 
+Contentment traps (t; run with the argument "traps", off by default) [assumed unless cited]. The idea (reeswrites):
+liking adapts to a mediocre situation and can keep one at a local maximum. Three candidate mechanisms (Claude's):
+  (a) adaptation  each use of a source whose base liking is below REF moves it a share `adapt` of the way to REF;
+            real felt liking, every source, never reversed (partial adaptation, Lucas 2007; adaptive preferences).
+  (b) leaving     adopt only if the cue beats the status quo (habitat average E) by `sq`; each trial slot costs
+            `exit` felt (status quo bias, Samuelson and Zeckhauser 1988; Rusbult 1983).
+  (c) gate        search at r0 only while the fast average of felt value is below G ("abs"), or below its own
+            slow average by REL_DROP ("rel"; finding 22's pleasure dial with no floor); else no search (Simon 1955).
+Escapes: a search floor the gate can't switch off; finding 22's growth dial on top of the gate; general inner
+work; an external prompt every PROMPT slots that adopts one random undiscovered candidate (bypassing gate and
+premium). A quiet trap: long-run pleasure >= DELTA below a same-world benchmark (committed returns, steady R_B,
+absolute adoption, no gate; adaptation and exit cost kept) while long-run felt pleasure >= G; below G, a felt rut.
+
 Measures (hx_discovery). LIKED = known candidates whose rested liking l0 + G_K(S) m (with the current
 entry effect) stays >= THETA at every checkpoint (every 50 slots) of the last third; split into
 acquired (l0 < 0 before any inner work) and easy. Liked curve = number of known candidates whose
@@ -111,6 +124,7 @@ P = dict(
 )
 NOISE, BIAS = 0.1, 0.0             # growth-sense noise: per-use sd, per-source log-sd (experiment variables)
 THETA = HD.THETA                   # LIKED threshold 0.3 (measurement choice, hx_discovery)
+TP = dict(REF=0.6, G=0.7, REL_DROP=0.05, PROMPT=150.0, DELTA=0.2)   # part (t), traps [assumed]; see section_t
 FAM, NPATCH, NPER = 3, 60, 5
 CURVE_EVERY = 250
 STEADY = [0.02, 0.05, 0.1, 0.2]
@@ -139,11 +153,17 @@ def world(seed, near=None):
 
 
 def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
-        H=None, full=False, expand=True, reset=0.0, intr=0.0):
+        H=None, full=False, expand=True, reset=0.0, intr=0.0,
+        adapt=0.0, sq=None, exit=0.0, gate=None, floor=0.0, grow_esc=False, prompt=0, ntry=None):
     """One life. pol: steady | schedule | pleasure | pleasure_mvt | growth. inner: None | general |
     domain | aim, practised a share q of slots. look: any | local | long | mixed (stretch).
     b3 (general only): expand=False switches off the entry and upkeep effects; reset multiplies the
-    freshness/novelty recovery rates by (1 + reset X); intr is the felt value of a practice slot."""
+    freshness/novelty recovery rates by (1 + reset X); intr is the felt value of a practice slot.
+    Traps (part t; all off by default): adapt = rate at which used liking adapts up toward TP["REF"]; sq =
+    status-quo premium for adopting (None: absolute cue rule); exit = felt cost of each trial slot; gate =
+    None | "abs" | "rel" (search only when discontent); floor = search share the gate cannot switch off;
+    grow_esc = add finding 22's growth dial on top of the gate; prompt = slots between external prompts;
+    ntry overrides N_TRY (1 = the leave rule)."""
     w = world(seed, near)
     K, l0b, patch = w["K"], w["l0"], w["patch"]
     n = len(K)
@@ -155,7 +175,8 @@ def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
     h, m = np.ones(n), np.ones(n)
     rng = np.random.default_rng(seed)
     H = int(P["H"] if H is None else H)
-    ntry, gap, maxtrial = (max(1, int(round(P[k]))) for k in ("N_TRY", "GAP", "MAXTRIAL"))
+    ntry_, gap, maxtrial = (max(1, int(round(P[k]))) for k in ("N_TRY", "GAP", "MAXTRIAL"))
+    ntry = ntry_ if ntry is None else int(ntry)
     rh, rm = np.exp(-P["RHO"]), np.exp(-P["EPS"])
     cand = np.arange(n) >= FAM
     neg = cand & (l0b < 0)
@@ -178,6 +199,8 @@ def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
     g_hat = P["G_REF"]
     adopted = 0
     rlog = []
+    ad = np.zeros(n)                                         # traps (a): adaptation added to base liking
+    home_use = []                                            # traps: exploit slot on a familiar source?
 
     def eff():
         if inner == "general":
@@ -187,7 +210,8 @@ def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
         return np.zeros(n)
 
     def l0eff(e):
-        return np.where(l0b < 0, l0b * (1 - P["ENTRY"] * e), l0b) if inner in ("general", "domain") else l0b
+        b = np.where(l0b < 0, l0b * (1 - P["ENTRY"] * e), l0b) if inner in ("general", "domain") else l0b
+        return b + ad if adapt else b
 
     def predict(l0e):
         return l0e + A * (1 - np.exp(-(S + 1) / sig)) * h * (1 - a) * m * (1 - d)
@@ -207,7 +231,7 @@ def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
         seen[j] = True
         e = eff()
         cue = U[j] + (l0eff(e)[j] - l0b[j]) + P["N_CUE"] * rng.normal()
-        if cue >= P["ADOPT"]:
+        if cue >= P["ADOPT"] and (sq is None or E is None or cue >= E + sq):   # traps (b): beat the status quo
             known[j] = True
             adopted += 1
             queue.append(j)
@@ -240,6 +264,24 @@ def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
             else:
                 raise ValueError(pol)
             r = r0 if s is None else P["R_LO"] * (P["R_HI"] / P["R_LO"]) ** s
+        if gate is not None:                                 # traps (c): search only when discontent
+            if pf is None:
+                on = True
+            elif gate == "abs":
+                on = pf < TP["G"]
+            else:
+                on = ps - pf > TP["REL_DROP"]
+            rg = r0 if on else 0.0
+            if grow_esc:                                     # escape: finding 22's growth dial on top
+                rg = max(rg, P["R_LO"] * (P["R_HI"] / P["R_LO"]) ** float(np.clip(1 - g_hat / P["G_REF"], 0, 1)))
+            r = max(rg, floor)
+        if prompt and t > 0 and t % prompt == 0:             # escape: someone brings a candidate; you go along
+            und = np.where(cand & ~seen)[0]
+            if len(und):
+                j = rng.choice(und)
+                seen[j] = known[j] = True
+                adopted += 1
+                queue.append(j)
         rlog.append(r)
         # ---- what this slot is spent on
         act = 0
@@ -293,7 +335,7 @@ def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
                         good = ok & (pr >= E)
                         pool = good if good.any() else ok
                         i = int(np.argmax(np.where(pool, pr, -np.inf)))
-            if pol == "growth":                              # sensed growth: anticipation x bias + noise
+            if pol == "growth" or grow_esc:                  # sensed growth: anticipation x bias + noise
                 o = A[i] * (np.exp(-S[i] / sig[i]) - np.exp(-(S[i] + 1) / sig[i])) * bias[i]
                 g_hat += P["SIG_RATE"] * (o + NOISE * rng.normal() - g_hat)
             S[i] += 1
@@ -302,6 +344,11 @@ def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
             v = l0e[i] + A[i] * (1 - np.exp(-S[i] / sig[i])) * h[i] * m[i]
             if i != cur:
                 v -= P["SW"]
+            if exit and trial_open[i]:                       # traps (b): felt cost of a trial away from the status quo
+                v -= exit
+            if adapt and l0b[i] + ad[i] < TP["REF"]:        # traps (a): liking adapts up to what you use
+                ad[i] += adapt * (TP["REF"] - l0b[i] - ad[i])
+            home_use.append(i < FAM)
             tries[i] += 1
             last[i] = t
             if trial_open[i] and tries[i] >= ntry:
@@ -339,18 +386,19 @@ def run(pol="steady", r0=0.05, seed=0, inner=None, q=0.0, look="any", near=None,
     out = dict(liked=liked.sum(), acq=(liked & neg).sum(), easy=(liked & ~neg).sum(),
                pl=vals.mean(), late=vals[-H // 3:].mean(), dips=np.mean(vals < 0),
                search=np.mean(kind == 1), practice=np.mean(kind == 2), adopted=adopted,
-               level=c[-1] / max(half, 1) - 1, last=c[-1], X=X if inner != "domain" else Xp.max(), r=np.mean(rlog))
+               level=c[-1] / max(half, 1) - 1, last=c[-1], X=X if inner != "domain" else Xp.max(), r=np.mean(rlog),
+               home=float(np.mean(home_use[-len(home_use) // 3:])))
     if full:
         out["curve"] = c
     return out
 
 
-KEYS_OUT = ("liked", "acq", "easy", "pl", "late", "dips", "search", "practice", "adopted", "level", "last", "X", "r")
+KEYS_OUT = ("liked", "acq", "easy", "pl", "late", "dips", "search", "practice", "adopted", "level", "last", "X", "r", "home")
 _CACHE = {}
 
 
 def runs(seeds, **kw):
-    key = (seeds, tuple(sorted(kw.items())), tuple(P.values()), NOISE, BIAS, AT.A0, AT.params)
+    key = (seeds, tuple(sorted(kw.items())), tuple(P.values()), tuple(TP.values()), NOISE, BIAS, AT.A0, AT.params)
     if key not in _CACHE:
         _CACHE[key] = [run(seed=s, **kw) for s in range(seeds)]
     return _CACHE[key]
@@ -721,7 +769,193 @@ def section_b3_rob(NW, procs):
             f" to {np.percentile(res[vn][:, j], 75):+.2f})" for vn in VNAMES))
 
 
-if __name__ == "__main__" and sys.argv[1:] == ["pleasure"]:
+# ------------------------------------------------------------ t: contentment traps
+# Mechanism strengths [assumed]: (a) adaptation rate per use toward TP["REF"]; (b) status-quo premium and
+# felt cost per trial slot; (c) the search gate. World facts (adaptation, exit cost) stay on in the benchmark;
+# decision habits (gate, premium) are what the benchmark drops.
+TA = dict(adapt=0.01)
+TB = dict(sq=0.3, exit=0.2)
+MECHS = [("none", {}), ("(a) adaptation", TA), ("(b) leaving costs", TB), ("(c) gate, good enough", dict(gate="abs")),
+         ("(c') gate, no drop (rel)", dict(gate="rel")), ("(a)+(b)", {**TA, **TB}),
+         ("(a)+(c)", {**TA, "gate": "abs"}), ("(b)+(c)", {**TB, "gate": "abs"}), ("(a)+(b)+(c)", {**TA, **TB, "gate": "abs"}),
+         ("(a)+(c')", {**TA, "gate": "rel"}),
+         ("leave rule", dict(ntry=1)), ("leave rule + (a)", dict(ntry=1, **TA)),
+         ("never search", dict(r0=0.0)), ("never search + (a)", dict(r0=0.0, **TA))]
+ABC = {**TA, **TB, "gate": "abs"}
+ESCAPES = [("none", {}), ("scheduled floor 0.02", dict(floor=0.02)), ("growth dial (finding 22)", dict(grow_esc=True)),
+           ("inner work q=0.1 (finding 23)", dict(inner="general", q=0.1)),
+           ("prompts every 150 (company)", dict(prompt=150)), ("prompts + floor", dict(prompt=150, floor=0.02))]
+
+
+def bench_kw(kw):
+    """The benchmark in the same world: committed returns, steady search R_B, absolute adoption, no gate;
+    the world facts (adaptation, exit cost) kept."""
+    return {k: v for k, v in kw.items() if k in ("adapt", "exit")}
+
+
+def trap_stats(seeds, kw):
+    late = per_seed(seeds, "late", **kw)
+    bl = per_seed(seeds, "late", pol="steady", r0=P["R_B"], **bench_kw(kw))
+    gap = bl - late
+    stuck = gap >= TP["DELTA"]
+    content = late >= TP["G"]
+    return dict(late=late, bench=bl, gap=gap, trap=np.mean(stuck & content), rut=np.mean(stuck & ~content))
+
+
+def trow(lab, seeds, kw):
+    r, t = avg(seeds, **kw), trap_stats(seeds, kw)
+    se = t["gap"].std(ddof=1) / np.sqrt(len(t["gap"]))
+    return (f"   {lab:32s} late {r['late']:+.3f} (bench {t['bench'].mean():+.3f}, depth {t['gap'].mean():+.3f} ± {se:.3f})"
+            f" | quiet trap {t['trap']:4.0%} felt rut {t['rut']:4.0%} | LIKED {r['liked']:5.2f} home {r['home']:4.0%}"
+            f" search {r['search']:5.1%} adopted {r['adopted']:5.1f} | whole-life {r['pl']:+.3f}")
+
+
+def t_variant(args):
+    vn, SEEDS = args
+    out = []
+    with DU.variant(DU.VARIANTS[vn]):
+        out.append(f"  [{vn}] mechanisms")
+        for lab, kw in MECHS:
+            out.append(trow(lab, SEEDS, dict(pol="steady", r0=P["R_B"], **kw) if "r0" not in kw else dict(pol="steady", **kw)))
+        out.append(f"  [{vn}] escapes, added to (a)+(b)+(c)")
+        for lab, kw in ESCAPES:
+            out.append(trow(lab, SEEDS, dict(pol="steady", r0=P["R_B"], **ABC, **kw)))
+        out.append(f"  [{vn}] escapes, added to (a)+(c)")
+        for lab, kw in ESCAPES[1:5]:
+            out.append(trow(lab, SEEDS, dict(pol="steady", r0=P["R_B"], **TA, gate="abs", **kw)))
+    return "\n".join(out)
+
+
+def section_t(SEEDS, PROCS=2):
+    print("\n(t) CONTENTMENT TRAPS. A trap = the forager's long-run (last third) pleasure is at least DELTA = %g per slot below"
+          % TP["DELTA"])
+    print("    the benchmark in the same world (committed returns, steady search %g, adoption by cue alone, no gate; world"
+          % P["R_B"])
+    print("    facts kept: adaptation and exit cost), AND its own long-run felt pleasure is at or above the good-enough bar")
+    print("    G = %g (it doesn't feel bad: 'quiet trap'). Stuck but below G = 'felt rut'. Depth = benchmark - own late"
+          % TP["G"])
+    print("    pleasure (paired ± SE). home = share of last-third exploit slots on the original familiar sources.")
+    print("    Mechanisms: (a) liking of what you use adapts up toward REF %g at rate %g per use (felt: real pleasure);"
+          % (TP["REF"], TA["adapt"]))
+    print("    (b) adopt only if the cue beats the status quo (habitat average E) by %g, and each trial slot costs %g felt;"
+          % (TB["sq"], TB["exit"]))
+    print("    (c) search (share %g) only while the fast average of felt pleasure is below G; (c') only while it is %g below"
+          % (P["R_B"], TP["REL_DROP"]))
+    print("    its own slow average (finding 22's pleasure dial with its floor removed).")
+    import multiprocessing as mp
+    with mp.Pool(PROCS) as pool:
+        for txt in pool.map(t_variant, [(vn, SEEDS) for vn in VNAMES]):
+            print(txt, flush=True)
+    print("  Sweeps (default durability):")
+    base = dict(pol="steady", r0=P["R_B"])
+    old = dict(TP)
+    for G in [0.5, 0.7, 1.0, 1.3, 1.6, 2.0]:
+        TP["G"] = G
+        c, ac = avg(SEEDS, gate="abs", **base), avg(SEEDS, gate="abs", **TA, **base)
+        print(f"   G {G:3.1f}: (c) late {c['late']:+.2f} LIKED {c['liked']:4.1f} home {c['home']:4.0%} | (a)+(c) late "
+              f"{ac['late']:+.2f} LIKED {ac['liked']:4.1f} home {ac['home']:4.0%}  (benchmarks {avg(SEEDS, **base)['late']:+.2f}"
+              f" / {avg(SEEDS, **TA, **base)['late']:+.2f})")
+    TP.update(old)
+    for ref in [0.3, 0.45, 0.6, 0.9]:
+        TP["REF"] = ref
+        ac, b = avg(SEEDS, gate="abs", **TA, **base), avg(SEEDS, **TA, **base)
+        st = avg(SEEDS, pol="steady", r0=0.0, **TA)
+        print(f"   REF {ref:4.2f}: (a)+(c) late {ac['late']:+.2f} LIKED {ac['liked']:4.1f} home {ac['home']:4.0%} | never search + (a)"
+              f" {st['late']:+.2f} | benchmark {b['late']:+.2f}")
+    TP.update(old)
+    for ad in [0.001, 0.003, 0.01, 0.03]:
+        ac = avg(SEEDS, gate="abs", adapt=ad, **base)
+        print(f"   adapt {ad:5.3f}: (a)+(c) late {ac['late']:+.2f} LIKED {ac['liked']:4.1f} home {ac['home']:4.0%}")
+    for sq, ex in [(0.1, 0.1), (0.3, 0.2), (0.6, 0.4), (1.0, 0.6)]:
+        rb, ra = trap_stats(SEEDS, dict(sq=sq, exit=ex, **base)), trap_stats(SEEDS, dict(sq=sq, exit=ex, **TA, **base))
+        lb, la = avg(SEEDS, sq=sq, exit=ex, **base), avg(SEEDS, sq=sq, exit=ex, **TA, **base)
+        print(f"   premium {sq:3.1f} exit {ex:3.1f}: (b) depth {rb['gap'].mean():+.2f} LIKED {lb['liked']:4.1f} | (a)+(b) depth"
+              f" {ra['gap'].mean():+.2f} LIKED {la['liked']:4.1f} home {la['home']:4.0%}")
+    for fl in [0.005, 0.01, 0.02, 0.05]:
+        t = trap_stats(SEEDS, dict(floor=fl, **ABC, **base))
+        print(f"   floor {fl:5.3f} on (a)+(b)+(c): depth {t['gap'].mean():+.2f}, quiet trap {t['trap']:4.0%}")
+    for pe in [50, 150, 500]:
+        t = trap_stats(SEEDS, dict(prompt=pe, **ABC, **base))
+        print(f"   prompt every {pe:3d} on (a)+(b)+(c): depth {t['gap'].mean():+.2f}, quiet trap {t['trap']:4.0%}")
+    for q in [0.1, 0.3]:
+        t = trap_stats(SEEDS, dict(inner="general", q=q, **ABC, **base))
+        print(f"   inner work q={q:g} on (a)+(b)+(c): depth {t['gap'].mean():+.2f}, quiet trap {t['trap']:4.0%}")
+
+
+T_KEYS = ["G", "REF", "PROMPT"]
+
+
+def t_world(args):
+    wi, vn = args
+    _CACHE.clear()
+    rng, r2 = np.random.default_rng(9300 + wi), np.random.default_rng(9500 + wi)
+    f = lambda: 3.0 ** r2.uniform(-1, 1)  # noqa: E731
+    ta, tb = dict(adapt=TA["adapt"] * f()), dict(sq=TB["sq"] * f(), exit=TB["exit"] * f())
+    with DU.variant(DU.VARIANTS[vn]), ST.perturbed(P, rng, ROB_KEYS, 3.0), ST.perturbed(TP, r2, T_KEYS, 3.0):
+        P["R_HI"] = max(P["R_HI"], P["R_LO"])
+        b = dict(pol="steady", r0=P["R_B"])
+        pr = int(round(TP["PROMPT"]))
+        d = lambda **kw: float(trap_stats(NS, dict(b, **kw))["gap"].mean())  # noqa: E731
+        abc = dict(ta, **tb, gate="abs")
+        dc, dac, dabc = d(gate="abs"), d(gate="abs", **ta), d(**abc)
+        out = [TP["DELTA"] - d(**ta), TP["DELTA"] - d(**tb), dc - TP["DELTA"], dc, dac - dc,
+               m1("home", gate="abs", **ta, **b) - m1("home", gate="abs", **b),
+               m1("late", **abc, **b) - TP["G"],
+               abs(m1("late", gate="abs", **b) - m1("late", **b)) - abs(m1("late", gate="abs", **b) - TP["G"]),
+               dabc / 2 - d(floor=0.02, **abc), dabc / 2 - d(grow_esc=True, **abc),
+               dabc / 2 - d(prompt=pr, **abc), dabc / 2 - d(inner="general", q=0.1, **abc),
+               m1("liked", ntry=1, **b) - m1("liked", ntry=1, **ta, **b),
+               m1("liked", **b) - m1("liked", **ta, **b)]
+    _CACHE.clear()
+    return out
+
+
+T_TESTS = ["(a) adaptation alone: no trap (depth < DELTA)",
+           "(b) leaving costs alone: no trap (depth < DELTA)",
+           "(c) gate alone: a trap (depth >= DELTA)",
+           "(c) gate alone: lower long-run pleasure than the benchmark",
+           "(a)+(c) deeper than (c) alone",
+           "(a)+(c) stays home more than (c) alone",
+           "(a)+(b)+(c) feels fine: long-run pleasure >= G",
+           "(c): long-run pleasure nearer G than the benchmark",
+           "escape: floor 0.02 at least halves the (a)+(b)+(c) depth",
+           "escape: growth dial at least halves it",
+           "escape: prompts (every PROMPT slots) at least halve it",
+           "escape: inner work q=0.1 at least halves it",
+           "(a) under the leave rule lowers LIKED (finding 13's mechanism)",
+           "(a) under committed returns lowers LIKED"]
+
+
+def section_t_rob(NW, procs):
+    import multiprocessing as mp
+    print(f"\n(t robustness) Invented parameters redrawn as in (c) (same worlds); G, REF, PROMPT and the mechanism strengths")
+    print(f"   (adapt, premium, exit) also redrawn within 3x; DELTA fixed. {NW} worlds, {NS} seeds each")
+    with mp.Pool(procs) as pool:
+        res = {vn: np.array(pool.map(t_world, [(w_, vn) for w_ in range(NW)])) for vn in VNAMES}
+    print(f"   {'test (holds = share of worlds > 0)':66s}" + "".join(f" | {vn:30s}" for vn in VNAMES))
+    for j, name in enumerate(T_TESTS):
+        cells = []
+        for vn in VNAMES:
+            v = res[vn][:, j]
+            cells.append(f"{100 * np.mean(v > 1e-12):3.0f}% (tie {100 * np.mean(np.abs(v) <= 1e-12):2.0f}%) med {np.median(v):+.3f}")
+        print(f"   {name:66s}" + "".join(f" | {c:30s}" for c in cells))
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["traps"]:
+    T0 = time.time()
+    SEEDS = int(os.environ.get("HX_SEEDS", 20))
+    NW = int(os.environ.get("HX_WORLDS", 20))
+    PROCS = int(os.environ.get("HX_PROCS", 2))
+    print(__doc__.split("\n")[0])
+    print("Part (t) only: contentment traps. Run with the argument 'traps'.")
+    print("Invented parameters:", ", ".join(f"{k}={v:g}" for k, v in P.items()), f"NOISE={NOISE} BIAS={BIAS} THETA={THETA}")
+    print(f"New (t): {', '.join(f'{k}={v:g}' for k, v in TP.items())}; (a) {TA}; (b) {TB}; {SEEDS} seeds;"
+          f" durability variants {DU.VARIANTS}")
+    section_t(SEEDS, PROCS)
+    print(f"   [{time.time() - T0:.0f}s]", flush=True)
+    section_t_rob(NW, PROCS)
+    print(f"   [{time.time() - T0:.0f}s]")
+elif __name__ == "__main__" and sys.argv[1:] == ["pleasure"]:
     T0 = time.time()
     SEEDS = int(os.environ.get("HX_SEEDS", 20))
     NW = int(os.environ.get("HX_WORLDS", 20))
