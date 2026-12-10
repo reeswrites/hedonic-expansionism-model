@@ -74,6 +74,8 @@ run hx_consistency_modules.py "--drift 3 --first-find" "_drift3"
 run hx_consistency_modules.py "--dur wears --no-budget --no-diagnose --first-find" "_wears"
 (export HX_SEEDS=100; run hx_consistency_modules.py "--no-diagnose --first-find" "_seeds100")   # slow: the higher-seed rerun
 (export HX_SEEDS=100; run hx_consistency_modules.py "--only 18,22 --no-diagnose" "_sessions")   # 18 and 22 under full sessions (~6 min)
+(export HX_SEEDS=100 HX_PROCS=2; run hx_consistency_modules.py "--only 13,14,16,20,23,24 --no-budget --no-diagnose" "_full900")   # full sessions at 900 slots (~20 min)
+(export HX_SEEDS=100 HX_PROCS=2; run hx_consistency_modules.py "--T 1000 --no-budget --no-diagnose" "_T1000")   # the reference: 3,000 slots (~2.5 h on 2 busy cores)
 # Sixth round: the bar (~16 min on one core; HX_SEEDS and HX_WORLDS shrink it for smoke tests).
 run hx_bar.py
 run hx_bar.py "revision" "_revision"   # capped bar and company-raised tau (~4 min)

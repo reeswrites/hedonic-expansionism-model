@@ -23,8 +23,9 @@ not significantly positive. Comparing all on with alone:
   weakens  all on is a tie
   flips    all on FAILS
   n/r      not reproduced with the module alone (a tie there), and a tie with everything on
-Seed noise only: invented parameters are not redrawn here. A period is 3 slots and the horizon is 900
-slots, shorter than the isolated scripts' 2000-5000, so counts are smaller; directions are compared.
+Seed noise only: invented parameters are not redrawn here. A period is 3 slots and the default horizon is
+900 slots, shorter than the isolated scripts' 2000-5000, so counts are smaller; directions are compared.
+The full-length run (--T 1000, 3,000 slots, 100 seeds, --no-budget) is the reference since Dec 2026.
 Environment: HX_SEEDS (default 10) shrinks or grows the run (about 25 minutes on one core at 10).
 --drift d sets the drift module's rate multiplier in ALL_ON and in finding 19's checks (default 1 =
 hx_drift's per-slot rates; results/hx_consistency_modules_drift3.txt is --drift 3).
@@ -247,7 +248,7 @@ def f19():
         return e(0.0) - e(DRIFT)
     check(19, "19a change shrinks the returns' pleasure edge: edge(static) - edge(drift)",
           "+0.4 static vs +0.11 moving (results/hx_drift.txt)", b, None, fn=edge,
-          note=f"drift={DRIFT:g} x hx_drift's per-slot rates; the horizon is 900 slots, not 5000")
+          note=f"drift={DRIFT:g} x hx_drift's per-slot rates; the horizon is {BASE.get('T', H.P['T']) * H.P['SLOTS']} slots, not 5000")
 
     def level(back, s):
         g = lambda up: (lambda c: c[-1] - c[len(c) // 2 - 1])(run(dict(back, forage="returns", upkeep=up), s)["curve"])
